@@ -2367,6 +2367,7 @@
   "#civ=pacificwar&event=evt_pw_fall_of_singapore_1942": "bb54b4ff23e3b62a",
   "#civ=pacificwar&event=evt_pw_bataan_death_march_1942": "47e0c44aebbc5611",
   "#civ=pacificwar&event=evt_pw_doolittle_raid_1942": "d10a187dae3a84c1",
+  "#civ=pacificwar&event=evt_pw_yamamoto_shot_down_1943": "b25f4ba2f7d801f2",
   "#civ=pacificwar&figure=fig_pw_nagumo_chuichi": "73259751289f4918",
   "#civ=pacificwar&figure=fig_pw_yamashita_tomoyuki": "ef49aba68784186c",
   "#civ=pacificwar&figure=fig_pw_homma_masaharu": "28d77abbca55d0f7",
@@ -2375,6 +2376,11 @@
   "#civ=pacificwar&figure=fig_pw_wainwright": "3a1674f7945f5010",
   "#civ=pacificwar&figure=fig_pw_percival": "867a43c4d6497dcc",
   "#civ=pacificwar&figure=fig_pw_doorman": "5f85e077f25c52a5",
+  "#civ=pacificwar&figure=fig_pw_nimitz": "ec6a948289fe6ac4",
+  "#civ=pacificwar&figure=fig_pw_spruance": "270a77a39af55baa",
+  "#civ=pacificwar&figure=fig_pw_halsey": "54c9ebacaa566970",
+  "#civ=pacificwar&figure=fig_pw_vandegrift": "a9b9525a25202008",
+  "#civ=pacificwar&figure=fig_pw_blamey": "3efecf26389ad703",
   "#civ=pacificwar&figure=fig_jp_showa_emperor": "9ac881637bd4b652",
   "#civ=pacificwar&figure=fig_jp_tojo_hideki": "5bd62dfa8da94f87",
   "#civ=pacificwar&figure=fig_jp_yamamoto_isoroku": "ea31e0341cca691a",
@@ -2388,6 +2394,9 @@
   "#civ=pacificwar&battle=bat_pw_singapore_1942": "e9d40c168dc0e573",
   "#civ=pacificwar&battle=bat_pw_java_sea_1942": "e6e9571f7f3c90a6",
   "#civ=pacificwar&battle=bat_pw_coral_sea_1942": "998f85af21ec3d42",
-  "#civ=pacificwar&battle=bat_pw_midway_1942": "f52183794594ad88"
+  "#civ=pacificwar&battle=bat_pw_midway_1942": "2d2e8cb2ec56c022",
+  "#civ=pacificwar&battle=bat_pw_kokoda_1942": "23bb27740068a4b6",
+  "#civ=pacificwar&battle=bat_pw_guadalcanal_1942": "b9d51d9d73cb2f4f",
+  "#civ=pacificwar&battle=bat_pw_bismarck_sea_1943": "1bf5e88229a7601b"
  }
 }

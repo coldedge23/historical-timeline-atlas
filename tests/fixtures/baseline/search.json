@@ -3341,6 +3341,14 @@
     ],
     [
      "battle",
+     "pacificWarAtlas",
+     "bat_pw_guadalcanal_1942",
+     "瓜達康納爾島戰役",
+     "1942 年 8 月 7 日 – 1943 年 2 月 7 日 · 英屬所羅門群島瓜達康納爾島",
+     30
+    ],
+    [
+     "battle",
      "japanAtlas",
      "bat_jp_guadalcanal_1942",
      "瓜達康納爾島戰役 (南太平洋的消耗戰)",
@@ -3413,18 +3421,10 @@
     ],
     [
      "battle",
-     "europeWarAtlas",
-     "bat_ew_tunisian_campaign_1942",
-     "突尼西亞戰役",
-     "1942 年 11 月 17 日 – 1943 年 5 月 13 日 · 突尼西亞",
-     30
-    ],
-    [
-     "battle",
-     "europeWarAtlas",
-     "bat_ew_norwegian_campaign_1940",
-     "挪威戰役",
-     "1940 年 4 月 9 日 – 6 月 10 日 · 挪威",
+     "pacificWarAtlas",
+     "bat_pw_kokoda_1942",
+     "科科達小徑戰役",
+     "1942 年 7 月 21 日 – 11 月 16 日 · 巴布亞領地科科達小徑",
      30
     ]
    ],
@@ -8074,6 +8074,14 @@
     ],
     [
      "battle",
+     "pacificWarAtlas",
+     "bat_pw_guadalcanal_1942",
+     "瓜達康納爾島戰役",
+     "1942 年 8 月 7 日 – 1943 年 2 月 7 日 · 英屬所羅門群島瓜達康納爾島",
+     30
+    ],
+    [
+     "battle",
      "japanAtlas",
      "bat_jp_guadalcanal_1942",
      "瓜達康納爾島戰役 (南太平洋的消耗戰)",
@@ -8126,14 +8134,6 @@
      "bat_pw_wake_1941",
      "威克島戰役",
      "1941 年 12 月 8 日 – 12 月 23 日 · 威克島",
-     30
-    ],
-    [
-     "battle",
-     "europeWarAtlas",
-     "bat_ew_battle_of_berlin_1945",
-     "柏林戰役",
-     "1945 年 4 月 16 日 – 5 月 2 日 · 柏林",
      30
     ]
    ],
@@ -12783,6 +12783,14 @@
     ],
     [
      "battle",
+     "pacificWarAtlas",
+     "bat_pw_guadalcanal_1942",
+     "瓜達康納爾島戰役",
+     "1942 年 8 月 7 日 – 1943 年 2 月 7 日 · 英屬所羅門群島瓜達康納爾島",
+     30
+    ],
+    [
+     "battle",
      "europeWarAtlas",
      "bat_ew_dodecanese_campaign_1943",
      "多德卡尼斯群島戰役",
@@ -12835,14 +12843,6 @@
      "bat_ew_battle_of_berlin_1945",
      "柏林戰役",
      "1945 年 4 月 16 日 – 5 月 2 日 · 柏林",
-     30
-    ],
-    [
-     "battle",
-     "europeWarAtlas",
-     "bat_ew_tunisian_campaign_1942",
-     "突尼西亞戰役",
-     "1942 年 11 月 17 日 – 1943 年 5 月 13 日 · 突尼西亞",
      30
     ]
    ],

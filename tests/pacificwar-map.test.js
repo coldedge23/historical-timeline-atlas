@@ -63,6 +63,28 @@ test('anchors: records placed at a city lie within 1° of its Natural Earth poin
   }
 });
 
+// 第 2 批的代表位置（有 locationNote）不在城市上，改查和鄰近錨點城市的距離與方向（規劃 4.5）。
+test('batch 2: Solomons and New Guinea records sit beside their anchor cities', () => {
+  const near = [
+    ['bat_pw_guadalcanal_1942', 'Honiara', 0.5],
+    ['bat_pw_kokoda_1942', 'Port Moresby', 1.5],
+    ['bat_pw_bismarck_sea_1943', 'Port Moresby', 3],
+  ];
+  for (const [id, name, maxDeg] of near) {
+    const r = byId(id);
+    assert.ok(r, id);
+    assert.ok(offBy(r.coordinates, city(name)) <= maxDeg, `${id} 離 ${name} 超過 ${maxDeg}°`);
+    assert.ok(offBy([r.coordinates[1], r.coordinates[0]], city(name)) > maxDeg, `${id} 座標顛倒時要抓得到`);
+  }
+  const [kokodaX, kokodaY] = project(byId('bat_pw_kokoda_1942').coordinates);
+  const [bismarckX, bismarckY] = project(byId('bat_pw_bismarck_sea_1943').coordinates);
+  assert.ok(bismarckY < kokodaY, '俾斯麥海在科科達以北');
+  assert.ok(project(byId('bat_pw_guadalcanal_1942').coordinates)[0] > Math.max(kokodaX, bismarckX), '瓜島在新幾內亞以東');
+  // 山本座機殘骸在布干維爾島南部：Port Moresby 以東、Honiara 西北。
+  const [yX, yY] = project(byId('evt_pw_yamamoto_shot_down_1943').coordinates);
+  assert.ok(yX > at('Port Moresby')[0] && yX < at('Honiara')[0] && yY < at('Honiara')[1]);
+});
+
 test('swapped coordinates ([lat, lng]) fail the bounds check', () => {
   for (const r of records) assert.equal(insideBounds([r.coordinates[1], r.coordinates[0]], PACIFICWAR_MAP_BOUNDS), false, r.id);
 });

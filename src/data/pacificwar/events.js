@@ -33,7 +33,40 @@ const WP_BATAAN = {
   claims: ['date', 'endDate'],
 };
 
+// 階段 2 第 2 批（2026-12-05 查閱）。
+const NHHC_VENGEANCE = {
+  title: "Naval History and Heritage Command: H-Gram 018-2, Operation Vengeance—Admiral Yamamoto Shot Down, 18 April 1943 (Samuel J. Cox)",
+  url: 'https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-018/h-018-2.html', ...REVIEWED,
+  claimScope: '4 月 14 日美方截收並破譯日本海軍 JN-25D 密電，內有山本五十六 4 月 18 日飛往布干維爾島的行程。尼米茲決定擊落山本，交由南太平洋區域司令海爾賽中將執行；'
+    + '從瓜島起飛的陸軍航空隊第 339 戰鬥機中隊 P-38 共 18 架執行任務。4 月 18 日兩架一式陸攻都被擊落，同機出發的參謀長宇垣纏是另一架的三名倖存者之一；美方損失 P-38 一架。'
+    + '日方到 5 月 21 日才公布山本死訊',
+  claims: ['date'],
+};
+const WP_VENGEANCE = {
+  title: 'Wikipedia (English): Operation Vengeance',
+  url: 'https://en.wikipedia.org/w/index.php?title=Operation_Vengeance&oldid=1381012560', ...REVIEWED, auxiliary: true, accessedAt: '2026-12-05',
+  claimScope: '山本座機殘骸位於布干維爾島叢林，距潘古納約 14 公里，座標 6.786°S 155.552°E；日方 20 人死亡（含山本）',
+  claims: [],
+};
+
 export const PACIFICWAR_EVENTS = [
+  {
+    id: 'evt_pw_yamamoto_shot_down_1943',
+    year: 1943,
+    date: '1943-04-18',
+    title: '山本五十六座機遭擊落',
+    summary: '美方破譯日本海軍密電，得知聯合艦隊司令長官山本五十六的視察行程，派 P-38 戰鬥機在布干維爾島上空攔截，擊落山本的座機，山本身亡。',
+    detail: '4 月 14 日美方截收並破譯日本海軍密電，內容包括山本 4 月 18 日飛往布干維爾島的時刻與護航架數。尼米茲決定擊落山本，交由南太平洋區域司令海爾賽執行，'
+      + '由從瓜島起飛的陸軍航空隊第 339 戰鬥機中隊 P-38 共 18 架出擊。兩架一式陸攻都被擊落，參謀長宇垣纏所乘的另一架墜海，宇垣倖存；美方損失 P-38 一架。日方到 5 月 21 日才公布山本死訊。',
+    locationNameAncient: '布干維爾島',
+    locationNameModern: '巴布亞紐幾內亞布干維爾島',
+    coordinates: [155.55, -6.79],
+    locationNote: '地圖座標取座機殘骸所在地（維基百科），距潘古納約 14 公里',
+    faction: 'allies',
+    figureIds: ['fig_jp_yamamoto_isoroku', 'fig_pw_nimitz', 'fig_pw_halsey'],
+    tags: ['山本五十六', '復仇行動', '尼米茲', '海爾賽', '密碼破譯'],
+    sources: [NHHC_VENGEANCE, WP_VENGEANCE],
+  },
   {
     id: 'evt_pw_fall_of_singapore_1942',
     year: 1942,
@@ -80,7 +113,7 @@ export const PACIFICWAR_EVENTS = [
     locationNameModern: '日本東京',
     coordinates: [139.75, 35.69],
     faction: 'allies',
-    figureIds: [],
+    figureIds: ['fig_pw_halsey'],
     tags: ['杜立德', '海爾賽', '大黃蜂號'],
     sources: [NHHC_DOOLITTLE],
   },

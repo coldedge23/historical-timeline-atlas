@@ -71,4 +71,37 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     shortBio: '荷蘭海軍將領，盟軍（ABDA）打擊部隊指揮官，1942 年 2 月 28 日在爪哇海海戰中戰死。生於烏特勒支。',
     source: wikipediaFigure('Karel Doorman', 1373547056, 'Born 23 April 1889, Utrecht — Died 28 February 1942, Java Sea'),
   }),
+  // 第 2 批：中途島、所羅門與新幾內亞（2026-12-05）。
+  figure({
+    id: 'fig_pw_nimitz', name: '尼米茲', faction: 'allies', role: '美國海軍將領',
+    birth: '1885', death: '1966', birthDeathDisplay: '1885 年 2 月 24 日 – 1966 年 2 月 20 日', birthplace: '美國德州弗雷德里克斯堡',
+    shortBio: '美國海軍將領，二戰期間任美國太平洋艦隊總司令與太平洋區域總司令。生於德州弗雷德里克斯堡，1966 年 2 月 20 日死於加州舊金山。',
+    participatedEventIds: ['evt_pw_yamamoto_shot_down_1943'],
+    source: wikipediaFigure('Chester W. Nimitz', 1388044547, 'Born 24 February 1885, Fredericksburg, Texas — Died 20 February 1966, San Francisco, California'),
+  }),
+  figure({
+    id: 'fig_pw_spruance', name: '史普魯恩斯', faction: 'allies', role: '美國海軍將領',
+    birth: '1886', death: '1969', birthDeathDisplay: '1886 年 7 月 3 日 – 1969 年 12 月 13 日', birthplace: '美國馬里蘭州巴爾的摩',
+    shortBio: '美國海軍將領，中途島海戰時任第 16 特遣艦隊司令，後任第 5 艦隊司令。生於馬里蘭州巴爾的摩，1969 年 12 月 13 日死於加州圓石灘。',
+    source: wikipediaFigure('Raymond A. Spruance', 1387498938, 'Born July 3, 1886, Baltimore, Maryland — Died December 13, 1969, Pebble Beach, California'),
+  }),
+  figure({
+    id: 'fig_pw_halsey', name: '海爾賽', faction: 'allies', role: '美國海軍將領',
+    birth: '1882', death: '1959', birthDeathDisplay: '1882 年 10 月 30 日 – 1959 年 8 月 16 日', birthplace: '美國紐澤西州伊莉莎白',
+    shortBio: '美國海軍將領，杜立德空襲時率第 16 特遣艦隊護送，後任南太平洋區域司令與第 3 艦隊司令。生於紐澤西州伊莉莎白，1959 年 8 月 16 日死於紐約州費雪斯島。',
+    participatedEventIds: ['evt_pw_doolittle_raid_1942', 'evt_pw_yamamoto_shot_down_1943'],
+    source: wikipediaFigure('William Halsey Jr.', 1388933774, 'Born 30 October 1882, Elizabeth, New Jersey — Died 16 August 1959, Fishers Island, New York'),
+  }),
+  figure({
+    id: 'fig_pw_vandegrift', name: '范德格里夫特', faction: 'allies', role: '美國陸戰隊將領',
+    birth: '1887', death: '1973', birthDeathDisplay: '1887 年 3 月 13 日 – 1973 年 5 月 8 日', birthplace: '美國維吉尼亞州夏洛特維爾',
+    shortBio: '美國陸戰隊將領，瓜達康納爾島戰役時任陸戰隊第 1 師師長，後任陸戰隊司令。生於維吉尼亞州夏洛特維爾，1973 年 5 月 8 日死於馬里蘭州貝塞斯達。',
+    source: wikipediaFigure('Alexander Vandegrift', 1389157933, 'Born March 13, 1887, Charlottesville, Virginia — Died May 8, 1973, Bethesda, Maryland'),
+  }),
+  figure({
+    id: 'fig_pw_blamey', name: '布雷米', faction: 'allies', role: '澳洲陸軍將領',
+    birth: '1884', death: '1951', birthDeathDisplay: '1884 年 1 月 24 日 – 1951 年 5 月 27 日', birthplace: '澳洲新南威爾斯殖民地沃加沃加',
+    shortBio: '澳洲陸軍將領，1942 至 1945 年任澳洲陸軍總司令與盟軍西南太平洋地面部隊總司令，是唯一晉升陸軍元帥的澳洲人。生於新南威爾斯殖民地沃加沃加，1951 年 5 月 27 日死於維多利亞州海德堡。',
+    source: wikipediaFigure('Thomas Blamey', 1379823205, 'Born 24 January 1884, Wagga Wagga, Colony of New South Wales — Died 27 May 1951, Heidelberg, Victoria'),
+  }),
 ];

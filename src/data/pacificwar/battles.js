@@ -101,6 +101,49 @@ const WP_CORAL = wikipedia('Battle of the Coral Sea', 1389460980,
   + '損失：美方 715 人陣亡、飛機 69 架；日方 966 人陣亡、飛機 69–97 架',
   ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
 
+// 階段 2 第 2 批（中途島、所羅門與新幾內亞，2026-12-05 查閱）。
+// 澳洲退伍軍人事務部 Anzac Portal 是澳洲政府的官方網站，列為主要來源。
+const DVA = 'https://anzacportal.dva.gov.au/wars-and-missions/ww2/where/swpa/png/';
+const dva = (title, path, claimScope, claims) => ({ title: `Anzac Portal (Australian Department of Veterans' Affairs): ${title}`, url: DVA + path, ...REVIEWED, claimScope, claims });
+
+const NHHC_GUADALCANAL = nhhc('The Solomons Campaign: Guadalcanal', '1942/guadalcanal.html',
+  '標題期間 August 1942–February 1943：1942 年 8 月 7 日至 8 日陸戰隊第 1 師登陸瓜達康納爾島與圖拉吉，是美國海軍在太平洋的第一次兩棲攻勢，隨後演變成長達六個月的拉鋸戰。'
+  + '頁首照片說明范德格里夫特少將為陸戰隊第 1 師師長', ['startDate', 'attacker.commanders']);
+const NHHC_GUADALCANAL_END = nhhc('Japanese Withdrawal, February 1943', '1942/guadalcanal/japanese-withdrawal.html',
+  '日軍撤離行動（ケ號作戰）1943 年 1 月下旬開始，最後一批日軍在 2 月 7 日夜間由驅逐艦部隊撤出。整個戰役美軍約 7,100 人死亡、近 8,000 人受傷；日軍至少 19,200 人死亡，受傷人數不明。'
+  + '連同中途島海戰，瓜島的勝利可能是太平洋戰爭的轉捩點，日本自此轉入守勢',
+  ['endDate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const WP_GUADALCANAL = wikipedia('Guadalcanal campaign', 1389485151,
+  '資訊框日期 7 August 1942 – 9 February 1943（本模組採 NHHC：最後一批日軍 2 月 7 日夜間撤出）。指揮官列美方尼米茲、戈姆利、海爾賽、特納、弗萊徹、范德格里夫特、帕奇等，日方山本五十六、今村均、百武晴吉等。'
+  + '兵力（地面部隊）：盟軍 60,000 人以上，日方 36,200 人。損失：盟軍 7,100 人陣亡、7,789 人以上受傷、4 人被俘，艦艇 29 艘、飛機 615 架；'
+  + '日方 19,200 人死亡（其中 8,500 人戰死）、1,000 人被俘，艦艇 38 艘、飛機 683 架，10,652 人撤出',
+  ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+
+const DVA_KOKODA = dva('Kokoda Track Campaign 1942', 'kokoda-1942',
+  '日軍橫山與助大佐的先遣部隊 1942 年 7 月 21 日在戈納以東的巴沙布亞登陸，7 月 23 日在阿瓦拉發生戰役的第一次交戰；日軍南海支隊由堀井富太郎指揮，上級為第 17 軍司令官百武晴吉。'
+  + '澳方由第 7 師師長艾倫少將兼任馬魯布拉部隊指揮官，之後由瓦西接任；麥克阿瑟與布雷米曾施壓要求加速推進。澳軍 11 月 2 日收復科科達，11 月 10 日在奧伊維—戈拉里獲勝，日軍放棄攻取莫士比港，退守布納—戈納',
+  ['startDate', 'attacker.commanders', 'defender.commanders']);
+const AWM_KOKODA = {
+  title: 'Australian War Memorial: Kokoda (encyclopedia)',
+  url: 'https://www.awm.gov.au/articles/encyclopedia/kokoda', ...REVIEWED,
+  claimScope: '科科達可說是澳洲在第二次世界大戰最重要的戰役：在巴布亞七個月的戰鬥中死亡的澳洲人比其他戰役都多，日軍也在這裡最接近澳洲',
+  claims: [],
+};
+const WP_KOKODA = wikipedia('Kokoda Track campaign', 1388151442,
+  '資訊框日期 21 July – 16 November 1942。指揮官列盟軍麥克阿瑟、莫里斯、布雷米、羅威爾、赫林、艾倫、瓦西，日方百武晴吉、堀井富太郎。兵力：盟軍 30,000 人，日方 13,500 人。'
+  + '損失：盟軍 625 人陣亡、1,055 人受傷、4,000 人以上患病；日方約 2,050 人，含患病約 4,500 人',
+  ['endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+
+const DVA_BISMARCK = dva('Battle of Bismarck Sea 1943', 'bismarck-sea-1943',
+  '1943 年 2 月 28 日午夜日軍船團 8 艘運輸船自拉包爾出發，載第 51 師團約 7,000 人與約 400 名海軍陸戰隊，由木村昌福少將指揮的 8 艘驅逐艦護航，另有約 100 架戰鬥機掩護。'
+  + '肯尼將軍指揮的盟軍航空部隊有戰鬥機 154 架、輕轟炸機 34 架、中型轟炸機 41 架、重轟炸機 39 架。3 月 2 日至 4 日盟軍擊沉運輸船 8 艘、驅逐艦 4 艘，另 4 艘重創，擊落零戰約 50 至 60 架；'
+  + '日方約 2,890 人陣亡或溺斃，約 3,800 人獲救。盟軍約 13 名機組員陣亡、飛機 6 架損失。戰後盟軍飛機奉命搜索海面消滅日軍救生艇與木筏上的倖存者',
+  ['startDate', 'endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const WP_BISMARCK = wikipedia('Battle of the Bismarck Sea', 1382437639,
+  '資訊框日期 2–4 March 1943，地點萊城附近的俾斯麥海。兵力：盟軍重轟炸機 39、中型轟炸機 41、輕轟炸機 34、戰鬥機 54 架（和 Anzac Portal 的 154 架不同，本模組採 Anzac Portal），魚雷艇 10 艘。'
+  + '損失：日方運輸船 8 艘、驅逐艦 4 艘沉沒，戰鬥機 15 架（和 Anzac Portal 的約 50 至 60 架不同，兩說並列），2,890 人以上死亡；盟軍轟炸機 2 架、戰鬥機 4 架，13 人陣亡',
+  ['defender.casualtiesEstimate']);
+
 const side = (factionName, faction, commanders, forcesEstimate, casualtiesEstimate) => ({ factionName, faction, commanders, forcesEstimate, casualtiesEstimate });
 const cmd = (name, title) => ({ name, title });
 const pair = (attacker, defender) => ({
@@ -298,5 +341,65 @@ export const PACIFICWAR_BATTLES = [
     significance: '日方失去四艘參加過珍珠港作戰的航艦與百名以上無法補充的熟練飛行員，太平洋的海上力量平衡開始轉變',
     relatedBattleIds: [],
     sources: [NHHC_MIDWAY, WP_MIDWAY],
+  },
+  {
+    // 日本文明也有本戰役（bat_jp_guadalcanal_1942）：攻方美國、指揮官范德格里夫特，守方指揮官百武晴吉，兵力與損失「待確認」，只有年份。
+    // 兩邊各自保留（規劃第 5.1 節）；本筆的日期與數字來自 NHHC 與維基百科，和日本頁沒有矛盾。
+    id: 'bat_pw_guadalcanal_1942', name: '瓜達康納爾島戰役', year: 1942, startDate: '1942-08-07', endDate: '1943-02-07',
+    scale: 'campaign', modes: ['land', 'naval', 'air', 'amphibious'], theaters: ['south'],
+    locationAncient: '英屬所羅門群島瓜達康納爾島', locationModern: '索羅門群島瓜達康納爾島',
+    coordinates: [160.02, -9.45],
+    locationNote: '戰役範圍包括瓜島與周邊海域；地圖座標取維基百科資訊框的位置（瓜島北岸）',
+    summary: '1942 年 8 月 7 日陸戰隊第 1 師登陸瓜達康納爾島與圖拉吉，這是美國海軍在太平洋的第一次兩棲攻勢。雙方在島上與周邊海域反覆爭奪六個月，'
+      + '日軍多次增援與奪回機場的行動都失敗，1943 年 2 月 7 日夜間最後一批日軍撤離。',
+    attacker: side('美國、澳洲、紐西蘭等', 'allies', [cmd('范德格里夫特', '陸戰隊第 1 師師長'), cmd('海爾賽', '南太平洋區域司令')],
+      '地面部隊 60,000 人以上',
+      '約 7,100 人死亡、近 8,000 人受傷（NHHC）；艦艇 29 艘、飛機 615 架損失（維基百科資訊框）'),
+    defender: side('日本', 'axis', [cmd('百武晴吉', '第 17 軍司令官')],
+      '地面部隊 36,200 人',
+      '至少 19,200 人死亡（維基百科資訊框：其中約 8,500 人戰死）、1,000 人被俘；艦艇 38 艘、飛機 683 架損失；10,652 人撤出'),
+    ...pair('美國、澳洲、紐西蘭等', '日本'),
+    victor: 'attacker', victorStatement: '日軍撤出瓜達康納爾島',
+    strategicOutcome: '日本在南太平洋轉入守勢（NHHC）',
+    significance: 'NHHC 認為連同中途島海戰，瓜島的勝利可能是太平洋戰爭的轉捩點',
+    relatedBattleIds: [], sources: [NHHC_GUADALCANAL, NHHC_GUADALCANAL_END, WP_GUADALCANAL],
+  },
+  {
+    id: 'bat_pw_kokoda_1942', name: '科科達小徑戰役', year: 1942, startDate: '1942-07-21', endDate: '1942-11-16',
+    scale: 'campaign', modes: ['land'], theaters: ['south'],
+    locationAncient: '巴布亞領地科科達小徑', locationModern: '巴布亞紐幾內亞科科達小徑',
+    coordinates: [147.74, -8.88],
+    locationNote: '戰役沿翻越歐文史坦利山脈的科科達小徑展開；地圖座標取科科達村（維基百科資訊框的位置）',
+    summary: '珊瑚海海戰後，日軍改由陸路進攻莫士比港，7 月 21 日在巴布亞北岸登陸，沿科科達小徑翻越歐文史坦利山脈南下，一路擊退澳軍。'
+      + '日軍其後奉命後撤，澳軍從伊奧里拜瓦一路追擊，11 月 2 日收復科科達，11 月 10 日在奧伊維—戈拉里獲勝，日軍退回北岸的布納—戈納。',
+    attacker: side('日本', 'axis', [cmd('堀井富太郎', '南海支隊長'), cmd('百武晴吉', '第 17 軍司令官')],
+      '13,500 人', '約 2,050 人，含患病約 4,500 人'),
+    defender: side('澳洲、美國', 'allies', [cmd('布雷米', '澳洲陸軍總司令、盟軍西南太平洋地面部隊總司令'), cmd('艾倫', '澳洲第 7 師師長'), cmd('瓦西', '收復科科達時的第 7 師師長與馬魯布拉部隊指揮官')],
+      '30,000 人', '625 人陣亡、1,055 人受傷、4,000 人以上患病'),
+    ...pair('日本', '澳洲、美國'),
+    victor: 'defender', victorStatement: '日軍由陸路奪取莫士比港的攻勢失敗，退回巴布亞北岸（Anzac Portal）',
+    strategicOutcome: '日軍放棄攻取莫士比港，轉為固守布納—戈納（Anzac Portal）',
+    significance: '澳洲戰爭紀念館稱之為澳洲在二戰中可說最重要的戰役：澳洲人在此死亡最多，日軍也在此最接近澳洲',
+    relatedBattleIds: [], sources: [DVA_KOKODA, AWM_KOKODA, WP_KOKODA],
+  },
+  {
+    id: 'bat_pw_bismarck_sea_1943', name: '俾斯麥海海戰', year: 1943, startDate: '1943-03-02', endDate: '1943-03-04',
+    scale: 'battle', modes: ['air', 'naval'], theaters: ['south'],
+    locationAncient: '俾斯麥海（新幾內亞萊城附近）', locationModern: '巴布亞紐幾內亞萊城附近海域',
+    coordinates: [148.25, -7.25],
+    locationNote: '交戰海域在新幾內亞萊城附近，地圖座標取維基百科條目的位置',
+    summary: '日軍從拉包爾派出運輸船團增援新幾內亞的萊城。盟軍事先截獲情報，美澳航空部隊以低空掠海轟炸等戰術連續攻擊三天，8 艘運輸船全數沉沒。'
+      + '戰後盟軍飛機奉命搜索海面，攻擊日軍救生艇與木筏上的倖存者。',
+    attacker: side('美國、澳洲', 'allies', [cmd('肯尼', '盟軍西南太平洋航空部隊司令')],
+      '戰鬥機 154 架、輕轟炸機 34 架、中型轟炸機 41 架、重轟炸機 39 架（Anzac Portal）',
+      '約 13 名機組員陣亡、飛機 6 架損失'),
+    defender: side('日本', 'axis', [cmd('木村昌福', '護航驅逐艦部隊指揮官')],
+      '運輸船 8 艘、驅逐艦 8 艘，載陸軍約 7,000 人與海軍陸戰隊約 400 人；戰鬥機約 100 架掩護',
+      '運輸船 8 艘、驅逐艦 4 艘沉沒，另 4 艘重創；約 2,890 人陣亡或溺斃，約 3,800 人獲救；戰鬥機損失 Anzac Portal 記約 50 至 60 架，維基百科資訊框記 15 架'),
+    ...pair('美國、澳洲', '日本'),
+    victor: 'attacker', victorStatement: '日軍運輸船 8 艘全數沉沒（Anzac Portal）',
+    strategicOutcome: '日軍從拉包爾經海路增援萊城的船團遭殲滅',
+    significance: '麥克阿瑟稱之為「決定性的空中交戰」；Anzac Portal 稱之為西南太平洋區域的關鍵戰役之一',
+    relatedBattleIds: [], sources: [DVA_BISMARCK, WP_BISMARCK],
   },
 ];

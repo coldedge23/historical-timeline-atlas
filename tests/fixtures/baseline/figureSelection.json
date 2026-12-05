@@ -8515,6 +8515,36 @@
     "pacificwar",
     "pwar_expansion",
     "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_nimitz": [
+    "pacificWarAtlas:fig_pw_nimitz",
+    "pacificwar",
+    "pwar_attrition",
+    "pacificWarAtlas:evt_pw_yamamoto_shot_down_1943"
+   ],
+   "pacificWarAtlas:fig_pw_spruance": [
+    "pacificWarAtlas:fig_pw_spruance",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_halsey": [
+    "pacificWarAtlas:fig_pw_halsey",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_doolittle_raid_1942"
+   ],
+   "pacificWarAtlas:fig_pw_vandegrift": [
+    "pacificWarAtlas:fig_pw_vandegrift",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_blamey": [
+    "pacificWarAtlas:fig_pw_blamey",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
    ]
   },
   "taiwanPage": {
