@@ -22,6 +22,10 @@ const figure = ({ id, name, faction, role, birth, death, birthDeathDisplay, birt
 const crossCheck = (title, url, claimScope, auxiliary) => ({
   title, url, externalReviewed: true, reviewedAt: '2026-12-05', ...(auxiliary ? { auxiliary: true, accessedAt: '2026-12-05' } : {}), claimScope, claims: [],
 });
+// 官方或學術機構頁面的生卒，和維基百科資訊框一致時列為主要來源（第一批補來源，2026-12-05）；維基百科來源保留。
+const officialBirthDeath = (title, url, claimScope) => ({
+  title, url, externalReviewed: true, reviewedAt: '2026-12-05', claimScope, claims: ['birthDeathDisplay'],
+});
 
 export const PACIFICWAR_FIGURE_RECORDS = [
   // 第 1 批：日軍南進與擴張（2026-12-05）。
@@ -55,6 +59,8 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     birth: '1880', death: '1964', birthDeathDisplay: '1880 年 1 月 26 日 – 1964 年 4 月 5 日', birthplace: '美國阿肯色州小岩城',
     shortBio: '美國陸軍將領，菲律賓戰役時任美國遠東陸軍司令。生於阿肯色州小岩城，1964 年 4 月 5 日死於華盛頓特區。',
     source: wikipediaFigure('Douglas MacArthur', 1389493673, 'Born 26 January 1880, Little Rock, Arkansas — Died 5 April 1964, Washington, D.C.'),
+    moreSources: [officialBirthDeath('Naval History and Heritage Command: MacArthur, Douglas', 'https://www.history.navy.mil/our-collections/photography/us-people/m/macarthur-douglas.html',
+      'NHHC 照片館人物說明：1880 年 1 月 26 日生於阿肯色州，1964 年 4 月 5 日去世')],
   }),
   figure({
     id: 'fig_pw_wainwright', name: '溫萊特', faction: 'allies', role: '美國陸軍將領',
@@ -82,12 +88,16 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     shortBio: '美國海軍將領，二戰期間任美國太平洋艦隊總司令與太平洋區域總司令。生於德州弗雷德里克斯堡，1966 年 2 月 20 日死於加州舊金山。',
     participatedEventIds: ['evt_pw_yamamoto_shot_down_1943'],
     source: wikipediaFigure('Chester W. Nimitz', 1388044547, 'Born 24 February 1885, Fredericksburg, Texas — Died 20 February 1966, San Francisco, California'),
+    moreSources: [officialBirthDeath('Naval History and Heritage Command: Nimitz, Chester William', 'https://www.history.navy.mil/research/library/biographical-files/modern-biographical-files-ndl/modern-bios-n/nimitz-chester-william.html',
+      'NHHC 海軍部圖書館人物檔：1885 年 2 月 24 日生，1966 年 2 月 20 日去世')],
   }),
   figure({
     id: 'fig_pw_spruance', name: '史普魯恩斯', faction: 'allies', role: '美國海軍將領',
     birth: '1886', death: '1969', birthDeathDisplay: '1886 年 7 月 3 日 – 1969 年 12 月 13 日', birthplace: '美國馬里蘭州巴爾的摩',
     shortBio: '美國海軍將領，中途島海戰時任第 16 特遣艦隊司令，後任第 5 艦隊司令。生於馬里蘭州巴爾的摩，1969 年 12 月 13 日死於加州圓石灘。',
     source: wikipediaFigure('Raymond A. Spruance', 1387498938, 'Born July 3, 1886, Baltimore, Maryland — Died December 13, 1969, Pebble Beach, California'),
+    moreSources: [officialBirthDeath('Naval History and Heritage Command: Spruance, Raymond Ames', 'https://www.history.navy.mil/research/library/biographical-files/modern-biographical-files-ndl/modern-bios-s/spruance-raymond-a.html',
+      'NHHC 海軍部圖書館人物檔：1886 年 7 月 3 日生，1969 年 12 月 13 日去世')],
   }),
   figure({
     id: 'fig_pw_halsey', name: '海爾賽', faction: 'allies', role: '美國海軍將領',
@@ -95,18 +105,24 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     shortBio: '美國海軍將領，杜立德空襲時率第 16 特遣艦隊護送，後任南太平洋區域司令與第 3 艦隊司令。生於紐澤西州伊莉莎白，1959 年 8 月 16 日死於紐約州費雪斯島。',
     participatedEventIds: ['evt_pw_doolittle_raid_1942', 'evt_pw_yamamoto_shot_down_1943'],
     source: wikipediaFigure('William Halsey Jr.', 1388933774, 'Born 30 October 1882, Elizabeth, New Jersey — Died 16 August 1959, Fishers Island, New York'),
+    moreSources: [officialBirthDeath('Naval History and Heritage Command: Halsey, William Frederick', 'https://www.history.navy.mil/research/library/biographical-files/modern-biographical-files-ndl/modern-bios-h/halsey-william-f.html',
+      'NHHC 海軍部圖書館人物檔：1882 年 10 月 30 日生，1959 年 8 月 16 日去世')],
   }),
   figure({
     id: 'fig_pw_vandegrift', name: '范德格里夫特', faction: 'allies', role: '美國陸戰隊將領',
     birth: '1887', death: '1973', birthDeathDisplay: '1887 年 3 月 13 日 – 1973 年 5 月 8 日', birthplace: '美國維吉尼亞州夏洛特維爾',
     shortBio: '美國陸戰隊將領，瓜達康納爾島戰役時任陸戰隊第 1 師師長，後任陸戰隊司令。生於維吉尼亞州夏洛特維爾，1973 年 5 月 8 日死於馬里蘭州貝塞斯達。',
     source: wikipediaFigure('Alexander Vandegrift', 1389157933, 'Born March 13, 1887, Charlottesville, Virginia — Died May 8, 1973, Bethesda, Maryland'),
+    moreSources: [officialBirthDeath('Naval History and Heritage Command: Vandegrift, Alexander A.', 'https://www.history.navy.mil/our-collections/photography/us-people/v/vandergrift-alexander-a.html',
+      'NHHC 照片館人物說明：1887 年 3 月 13 日生於維吉尼亞州夏洛特維爾，1973 年 5 月 8 日去世')],
   }),
   figure({
     id: 'fig_pw_blamey', name: '布雷米', faction: 'allies', role: '澳洲陸軍將領',
     birth: '1884', death: '1951', birthDeathDisplay: '1884 年 1 月 24 日 – 1951 年 5 月 27 日', birthplace: '澳洲新南威爾斯殖民地沃加沃加',
     shortBio: '澳洲陸軍將領，1942 至 1945 年任澳洲陸軍總司令與盟軍西南太平洋地面部隊總司令，是唯一晉升陸軍元帥的澳洲人。生於新南威爾斯殖民地沃加沃加，1951 年 5 月 27 日死於維多利亞州海德堡。',
     source: wikipediaFigure('Thomas Blamey', 1379823205, 'Born 24 January 1884, Wagga Wagga, Colony of New South Wales — Died 27 May 1951, Heidelberg, Victoria'),
+    moreSources: [officialBirthDeath('Australian Dictionary of Biography: Blamey, Sir Thomas Albert (1884–1951)', 'https://adb.anu.edu.au/biography/blamey-thomas-albert-9523',
+      '澳洲傳記辭典（澳洲國立大學國家傳記中心）：1884 年 1 月 24 日生，1951 年 5 月 27 日死於墨爾本海德堡')],
   }),
   // 第 3 批：跳島推進（2026-12-05）。霍蘭·史密斯的間隔號用「·」，和日本文明硫磺島戰役的指揮官欄一致；
   // 不寫成「史密斯」：二戰歐洲德國投降事件的標籤「史密斯」是代表盟軍最高統帥簽字的另一人。
@@ -121,6 +137,8 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     birth: '1882', death: '1967', birthDeathDisplay: '1882 年 4 月 20 日 – 1967 年 1 月 12 日', birthplace: '美國阿拉巴馬州哈奇楚比',
     shortBio: '美國陸戰隊將領，指揮第 5 兩棲部隊參與塔拉瓦、瓜加林、塞班等登陸作戰，有時被稱為現代美國兩棲作戰之父。生於阿拉巴馬州哈奇楚比，1967 年 1 月 12 日死於加州聖地牙哥。',
     source: wikipediaFigure('Holland Smith', 1379816946, 'Born April 20, 1882, Hatchechubbee, Alabama — Died January 12, 1967, San Diego, California'),
+    moreSources: [officialBirthDeath('Marine Corps University: General Holland McTyeire Smith', 'https://www.usmcu.edu/Research/Marine-Corps-History-Division/People/Whos-Who-in-Marine-Corps-History/Scannell-Upshur/General-Holland-McTyeire-Smith/',
+      '美國陸戰隊歷史處人物簡歷：1882 年 4 月 20 日生，1967 年 1 月 12 日去世')],
   }),
   // 階段 2 第 4a 批（2026-12-05）。
   figure({
@@ -161,6 +179,8 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     shortBio: '美國第 33 任總統（1945–1953），1945 年 4 月羅斯福去世後以副總統繼任，在任內發表《波茨坦宣言》並批准對日使用原子彈。生於密蘇里州拉馬爾，1972 年 12 月 26 日死於密蘇里州堪薩斯市。',
     participatedEventIds: ['evt_pw_potsdam_declaration_1945', 'evt_pw_hiroshima_1945'],
     source: wikipediaFigure('Harry S. Truman', 1389503742, 'Born May 8, 1884, Lamar, Missouri — Died December 26, 1972, Kansas City, Missouri'),
+    moreSources: [officialBirthDeath('Harry S. Truman Library: Biographical Sketch: Harry S. Truman, 33rd President of the United States', 'https://www.trumanlibrary.gov/education/trivia/biographical-sketch-harry-truman',
+      '杜魯門總統圖書館簡歷：1884 年 5 月 8 日生於密蘇里州拉馬爾，1972 年 12 月 26 日去世')],
   }),
   figure({
     id: 'fig_pw_suzuki_kantaro', name: '鈴木貫太郎', faction: 'axis', role: '日本首相',
@@ -168,5 +188,7 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     shortBio: '日本海軍將領、政治家，1945 年 4 月 7 日至 8 月 17 日任首相，日本在 8 月 15 日宣布投降時在任。生於和泉國久世，1948 年 4 月 17 日死於千葉縣野田。',
     participatedEventIds: ['evt_pw_gyokuon_broadcast_1945'],
     source: wikipediaFigure('Kantarō Suzuki', 1386976378, 'Born 18 January 1868, Kuze, Izumi — Died 17 April 1948, Noda, Chiba; Prime Minister 7 April – 17 August 1945'),
+    moreSources: [officialBirthDeath('国立国会図書館「近代日本人の肖像」: 鈴木貫太郎', 'https://www.ndl.go.jp/portrait/datas/113',
+      '生沒年：慶應 3 年 12 月 24 日（1868 年 1 月 18 日）– 昭和 23 年 4 月 17 日（1948 年 4 月 17 日）')],
   }),
 ];
