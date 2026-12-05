@@ -51,6 +51,10 @@ const ANCHORS = [
   ['evt_pw_doolittle_raid_1942', 'Tokyo'],
   ['bat_pw_tarawa_1943', 'Tarawa'],
   ['evt_pw_tojo_cabinet_resigns_1944', 'Tokyo'],
+  ['evt_pw_tokyo_air_raid_1945', 'Tokyo'],
+  ['evt_pw_gyokuon_broadcast_1945', 'Tokyo'],
+  ['evt_pw_hiroshima_1945', 'Hiroshima'],
+  ['evt_pw_nagasaki_1945', 'Nagasaki'],
 ];
 const byId = (id) => records.find((r) => r.id === id);
 const offBy = ([lng, lat], c) => Math.hypot(lng - c.lng, lat - c.lat);
@@ -131,6 +135,16 @@ test('batch 4a: Philippines and Japan approaches sit beside their anchor cities'
   const [iwoX, iwoY] = p('bat_pw_iwo_jima_1945');
   assert.ok(iwoY > at('Tokyo')[1] && iwoY < at('Agana')[1], '硫磺島在東京以南、關島以北');
   assert.ok(iwoX > at('Naha')[0], '硫磺島在那霸以東');
+});
+
+// 第 4b 批：波茨坦與莫斯科的代表位置都在西北角，要在圖內、不被切掉，也不能互相重疊（規劃 4.3）。
+test('batch 4b: Potsdam and Moscow representative positions stay inside the map and apart', () => {
+  const [px, py] = project(byId('evt_pw_potsdam_declaration_1945').coordinates);
+  const [mx, my] = project(byId('evt_pw_soviet_declares_war_1945').coordinates);
+  for (const [x, y] of [[px, py], [mx, my]]) assert.ok(x > 10 && y > 10 && x < PACIFICWAR_MAP.width / 4 && y < PACIFICWAR_MAP.height / 4, `${x}, ${y}`);
+  assert.ok(mx - px > 30, `莫斯科與波茨坦的標記太近：${mx - px}`);
+  // 投降書在東京灣：東京以南。
+  assert.ok(project(byId('evt_pw_surrender_missouri_1945').coordinates)[1] > at('Tokyo')[1]);
 });
 
 test('swapped coordinates ([lat, lng]) fail the bounds check', () => {

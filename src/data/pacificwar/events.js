@@ -77,6 +77,67 @@ const JAWP_TOJO_CABINET = {
   claims: ['date'],
 };
 
+// 階段 2 第 4b 批（2026-12-05 查閱）。
+const NHHC_VICTORY_URL = 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1945/victory-in-pacific.html';
+const nhhcVictory = (claimScope, claims) => ({
+  title: "Naval History and Heritage Command: Victory in the Pacific: Japan's Surrender and Aftermath (Carsten Fries)", url: NHHC_VICTORY_URL, ...REVIEWED, claimScope, claims,
+});
+const wpEvent = (article, oldid, claimScope) => ({
+  title: `Wikipedia (English): ${article}`,
+  url: `https://en.wikipedia.org/w/index.php?title=${encodeURIComponent(article.replace(/ /g, '_'))}&oldid=${oldid}`, ...REVIEWED, auxiliary: true, accessedAt: '2026-12-05',
+  claimScope, claims: [],
+});
+const NDL_POTSDAM = {
+  title: 'National Diet Library (Japan), Birth of the Constitution of Japan: Potsdam Declaration',
+  url: 'https://www.ndl.go.jp/constitution/e/etc/c06.html', ...REVIEWED,
+  claimScope: '標題：Proclamation Defining Terms for Japanese Surrender Issued, at Potsdam, July 26, 1945。由美國總統、中華民國國民政府主席、英國首相發表；'
+    + '第 8 條規定《開羅宣言》的條款必須履行；最後一條要求日本政府立即宣布所有武裝部隊無條件投降，否則日本將遭到迅速而徹底的毀滅',
+  claims: ['date'],
+};
+const NDL_CHRONOLOGY = {
+  title: 'National Diet Library (Japan), Birth of the Constitution of Japan: Chronological Table',
+  url: 'https://www.ndl.go.jp/constitution/e/etc/history.html', ...REVIEWED,
+  claimScope: '1945 年 7 月 26 日美、英、中發表《波茨坦宣言》；8 月 15 日正午廣播終戰詔書（玉音放送）；9 月 2 日在密蘇里號甲板上簽署降伏文書',
+  claims: ['date'],
+};
+const NDL_RESCRIPT = {
+  title: 'National Diet Library (Japan), Birth of the Constitution of Japan: 1-7 Imperial Rescript of the Termination of the War, August 14, 1945',
+  url: 'https://www.ndl.go.jp/constitution/e/shiryo/01/017shoshi.html', ...REVIEWED,
+  claimScope: '終戰詔書表達天皇接受《波茨坦宣言》的意思，1945 年 8 月 14 日頒布，正式宣告戰爭結束；天皇當天錄音，次日 8 月 15 日正午向全國廣播。原件藏日本國立公文書館',
+  claims: ['date'],
+};
+const NDL_SURRENDER = {
+  title: 'National Diet Library (Japan), Birth of the Constitution of Japan: 1-10 Imperial Rescript on the Signing of the Instrument of Surrender, September 2, 1945',
+  url: 'https://www.ndl.go.jp/constitution/e/shiryo/01/021shoshi.html', ...REVIEWED,
+  claimScope: '1945 年 9 月 2 日在美國戰艦密蘇里號甲板上簽署降伏文書：日方由外務大臣重光葵、參謀總長梅津美治郎代表，同盟國由最高司令官麥克阿瑟代表，日本投降就此確定',
+  claims: ['date'],
+};
+const NHHC_SAMAR = {
+  title: 'Naval History and Heritage Command: The Battle off Samar: The Sacrifice of "Taffy 3"',
+  url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1944/samar.html', ...REVIEWED,
+  claimScope: '1944 年 10 月 25 日 7 時 40 分，護航航艦群 Taffy 1 遭新編成的「特別攻擊隊」（第一個正式的神風特攻部隊）6 架岸基飛機攻擊，桑提號被撞中起火；'
+    + '同日聖羅號在薩馬島外海被神風特攻機撞中後爆炸',
+  claims: ['date'],
+};
+const NHHC_ST_LO = {
+  title: '"Calmness, Courage, and Efficiency": Remembering the Battle of Leyte Gulf (Martin Waldman), Naval History and Heritage Command',
+  url: 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1944/battle-of-leyte-gulf/calmness-courage-and-efficiency.html', ...REVIEWED,
+  claimScope: '聖羅號成為第一艘被神風特攻擊沉的艦艇',
+  claims: [],
+};
+const HIROSHIMA_CITY = {
+  title: '広島市：死者数',
+  url: 'https://www.city.hiroshima.lg.jp/atomicbomb-peace/fukko/1026918/1020948.html', ...REVIEWED,
+  claimScope: '原爆造成的死亡人數至今仍無法確知；廣島市推估到 1945 年 12 月底約 14 萬人死亡。8 月 6 日原爆投下時市內約有 35 萬人，包括日本人以外的朝鮮、臺灣、中國大陸人士、日裔美國人與美軍戰俘等',
+  claims: [],
+};
+const NAGASAKI_CITY = {
+  title: 'ながさきの平和（長崎市）：原爆の威力',
+  url: 'https://nagasakipeace.jp/search/about_abm/scene/iryoku.html', ...REVIEWED,
+  claimScope: '被害狀況：死者 73,884 人、重輕傷者 74,909 人，合計 148,793 人（長崎市原爆資料保存委員會 1950 年 7 月發表，為今日通說）',
+  claims: [],
+};
+
 export const PACIFICWAR_EVENTS = [
   {
     // 華夏（近現代中華）已有 evt_1943_cairo_conference「開羅會議宣告臺灣歸還中華民國」，依 P14 做法 B 另建；兩邊的時間與地點一致。
@@ -196,5 +257,155 @@ export const PACIFICWAR_EVENTS = [
     figureIds: [],
     tags: ['羅斯福', '珍珠港事件'],
     sources: [NARA_DECLARATION],
+  },
+  {
+    id: 'evt_pw_first_kamikaze_1944',
+    year: 1944,
+    date: '1944-10-25',
+    title: '神風特攻首次出擊',
+    summary: '雷伊泰灣海戰期間，日本海軍第一個正式的神風特攻部隊以飛機衝撞美軍護航航艦，聖羅號成為第一艘被神風特攻擊沉的艦艇。',
+    detail: 'NHHC 記載 10 月 25 日 7 時 40 分，新編成的「特別攻擊隊」6 架岸基飛機攻擊護航航艦群 Taffy 1，桑提號被撞中起火；同日在薩馬島外海，聖羅號被撞中後爆炸沉沒。'
+      + '此後神風特攻成為日軍常用的戰法，在雷伊泰島與沖繩戰役中造成美國海軍重大損失。',
+    locationNameAncient: '薩馬島外海',
+    locationNameModern: '菲律賓薩馬島東方海域',
+    coordinates: [125.355, 10.37],
+    locationNote: '地點在薩馬島東方外海，和雷伊泰灣海戰的代表位置重疊：掛在該戰役，地圖上由戰役標記進入',
+    faction: 'axis',
+    figureIds: [],
+    battleId: 'bat_pw_leyte_gulf_1944',
+    tags: ['神風特攻', '雷伊泰灣海戰', '聖羅號'],
+    sources: [NHHC_SAMAR, NHHC_ST_LO],
+  },
+  {
+    // 日本文明已有 evt_jp_tokyo_air_raid_1945（3 月 10 日凌晨），依 P14 做法 B 另建；NHHC 記為 9 日至 10 日夜間，本模組照錄為起訖兩天。
+    id: 'evt_pw_tokyo_air_raid_1945',
+    year: 1945,
+    date: '1945-03-09',
+    endDate: '1945-03-10',
+    title: '東京大轟炸',
+    summary: '3 月 9 日夜間至 10 日，美軍 B-29 轟炸機對東京發動第一次燃燒彈轟炸，估計約 10 萬人死亡。',
+    detail: 'NHHC 記這次是對東京的第一次燃燒彈轟炸，在 9 日至 10 日夜間進行，估計奪走約 100,000 人的生命；此後各大城市的工業與住宅混合區多被夷平。'
+      + '維基百科資訊框記出動轟炸機 325 架（279 架飛抵目標），超過 100 萬人無家可歸。',
+    locationNameAncient: '東京',
+    locationNameModern: '日本東京',
+    coordinates: [139.8, 35.7],
+    faction: 'allies',
+    figureIds: [],
+    tags: ['東京大轟炸', 'B-29', '燃燒彈'],
+    sources: [
+      nhhcVictory('對東京的第一次燃燒彈轟炸在 1945 年 3 月 9 日至 10 日夜間進行，估計奪走約 100,000 人的生命', ['date', 'endDate']),
+      wpEvent('Bombing of Tokyo (10 March 1945)', 1382017037, '資訊框日期 9/10 March 1945；座標 35.699°N 139.796°E；美方轟炸機 325 架（279 架飛抵目標），損失 14 架；日方 90,000 至 100,000 人死亡（最常見的估計），超過 100 萬人無家可歸'),
+    ],
+  },
+  {
+    id: 'evt_pw_potsdam_declaration_1945',
+    year: 1945,
+    date: '1945-07-26',
+    title: '波茨坦宣言',
+    summary: '美國、英國、中國在波茨坦發表宣言，提出日本投降的條件，要求日本立即宣布所有武裝部隊無條件投降，否則將遭到迅速而徹底的毀滅。',
+    detail: '宣言由美國總統、中華民國國民政府主席、英國首相發表，規定《開羅宣言》的條款必須履行。NHHC 記日本在 7 月 27 日拒絕宣言條件，杜魯門已在 25 日批准使用原子彈的時程。'
+      + '8 月 14 日頒布的終戰詔書表達日本接受宣言。',
+    locationNameAncient: '波茨坦',
+    locationNameModern: '德國波茨坦',
+    coordinates: [92, 44],
+    locationNote: '實際地點在德國波茨坦，在地圖範圍外；緯度超出地圖北界，標在地圖西北角的代表位置',
+    faction: 'allies',
+    figureIds: ['fig_pw_truman'],
+    tags: ['波茨坦宣言', '杜魯門', '無條件投降', '開羅宣言'],
+    sources: [NDL_POTSDAM, NDL_CHRONOLOGY,
+      nhhcVictory('7 月 17 日至 8 月 2 日波茨坦會議；7 月 27 日日本拒絕《波茨坦宣言》的條件；杜魯門已在 7 月 25 日批准使用原子彈的時程', [])],
+  },
+  {
+    // 日本文明已有 evt_jp_hiroshima_1945，依 P14 做法 B 另建；日期一致，死亡人數同為廣島市推估的約 14 萬人。
+    id: 'evt_pw_hiroshima_1945',
+    year: 1945,
+    date: '1945-08-06',
+    title: '廣島原子彈轟炸',
+    summary: '美軍在廣島投下第一顆原子彈，廣島市推估到 1945 年底約 14 萬人死亡。',
+    detail: 'NHHC 記這是美國的第一顆原子彈，投在本州西部的工業中心廣島；日本領導層認為美國只剩一兩顆，決定繼續作戰。'
+      + '廣島市說明原爆死亡人數至今無法確知，推估到 1945 年 12 月底約 14 萬人；投彈時市內約有 35 萬人，包括朝鮮、臺灣、中國大陸人士與美軍戰俘。NHHC 的估計是 90,000 至 120,000 人。',
+    locationNameAncient: '廣島',
+    locationNameModern: '日本廣島縣廣島市',
+    coordinates: [132.45, 34.39],
+    faction: 'allies',
+    figureIds: ['fig_pw_truman'],
+    tags: ['廣島原子彈', '杜魯門', '原子彈'],
+    sources: [nhhcVictory('8 月 6 日美國第一顆原子彈投在本州西部的工業中心廣島，估計 90,000 至 120,000 人死亡；日本領導層估計美國只剩一兩顆，決定繼續作戰', ['date']),
+      HIROSHIMA_CITY,
+      wpEvent('Atomic bombings of Hiroshima and Nagasaki', 1388332727, '資訊框座標：廣島 34.395°N 132.455°E，長崎 32.774°N 129.863°E；日期 6 and 9 August 1945')],
+  },
+  {
+    id: 'evt_pw_soviet_declares_war_1945',
+    year: 1945,
+    date: '1945-08-08',
+    title: '蘇聯對日宣戰',
+    summary: '蘇聯對日宣戰，次日出兵攻入滿洲。',
+    detail: 'NHHC 記蘇聯在 8 月 8 日對日宣戰，次日攻入滿洲。日本原本希望透過仍屬中立的蘇聯斡旋和談，蘇聯只是敷衍日本外交官，沒有具體回應。'
+      + '日期依規劃採莫斯科的當地日期；日本與臺灣常記為 8 月 9 日，是因為越境進攻在滿洲當地 9 日開始。蘇聯在滿洲的戰役不在本模組範圍。',
+    locationNameAncient: '莫斯科',
+    locationNameModern: '俄羅斯莫斯科',
+    coordinates: [97, 44],
+    locationNote: '實際地點在蘇聯莫斯科，在地圖範圍外；緯度超出地圖北界，標在地圖西北角附近，比波茨坦宣言的代表位置往東移 5 度，避免兩個標記重疊',
+    faction: 'allies',
+    figureIds: [],
+    tags: ['蘇聯對日宣戰', '滿洲'],
+    sources: [nhhcVictory('8 月 8 日蘇聯對日宣戰，次日攻入滿洲；此前日本請蘇聯居中斡旋，蘇聯只是敷衍日本外交官，沒有具體回應', ['date']),
+      wpEvent('Soviet–Japanese War', 1389416853, '資訊框日期 8 August – 2 September 1945；地點中國東北、內蒙古、庫頁島、千島群島與朝鮮北部')],
+  },
+  {
+    // 日本文明把長崎原子彈與蘇聯參戰合成 evt_jp_nagasaki_soviet_1945，本模組拆成兩筆（規劃 9.4）；死亡人數同為約 7 萬人（長崎市 73,884 人）。
+    id: 'evt_pw_nagasaki_1945',
+    year: 1945,
+    date: '1945-08-09',
+    title: '長崎原子彈轟炸',
+    summary: '美軍在長崎投下第二顆原子彈，長崎市的通說是死者 73,884 人。',
+    detail: '長崎市「ながさきの平和」引用長崎市原爆資料保存委員會 1950 年 7 月的報告：死者 73,884 人、重輕傷者 74,909 人，這是今日的通說。'
+      + 'NHHC 記這之後日本最高戰爭指導會議與內閣仍無法一致同意接受《波茨坦宣言》，昭和天皇召開御前會議，10 日決定投降。',
+    locationNameAncient: '長崎',
+    locationNameModern: '日本長崎縣長崎市',
+    coordinates: [129.86, 32.77],
+    faction: 'allies',
+    figureIds: ['fig_jp_showa_emperor'],
+    tags: ['長崎原子彈', '原子彈', '昭和天皇'],
+    sources: [nhhcVictory('8 月 9 日美國第二顆原子彈投在九州的港口城市長崎；最高戰爭指導會議與內閣仍無法一致同意接受《波茨坦宣言》，天皇召開御前會議，8 月 10 日決定投降。'
+      + '頁面記長崎死亡 129,000 至 226,000 人，和長崎市的數字差距很大，本模組不採用', ['date']), NAGASAKI_CITY,
+      wpEvent('Atomic bombings of Hiroshima and Nagasaki', 1388332727, '資訊框座標：長崎 32.774°N 129.863°E；長崎死亡 60,000 至 80,000 人')],
+  },
+  {
+    // 日本文明已有 evt_jp_gyokuon_broadcast_1945，依 P14 做法 B 另建；日期一致。
+    id: 'evt_pw_gyokuon_broadcast_1945',
+    year: 1945,
+    date: '1945-08-15',
+    title: '玉音放送',
+    summary: '昭和天皇宣讀的終戰詔書在 8 月 15 日正午向全國廣播，宣告日本接受《波茨坦宣言》。',
+    detail: '終戰詔書在 8 月 14 日頒布，表達天皇接受《波茨坦宣言》的意思，天皇當天錄音，次日正午廣播。NHHC 記錄音後有激進軍人企圖在最後一刻發動政變，廣播仍照常播出。'
+      + '鈴木貫太郎是當時的首相。',
+    locationNameAncient: '東京',
+    locationNameModern: '日本東京',
+    coordinates: [139.75, 35.69],
+    faction: 'axis',
+    figureIds: ['fig_jp_showa_emperor', 'fig_pw_suzuki_kantaro'],
+    tags: ['玉音放送', '終戰詔書', '昭和天皇', '鈴木貫太郎', '波茨坦宣言'],
+    sources: [NDL_RESCRIPT, NDL_CHRONOLOGY,
+      nhhcVictory('8 月 14 日錄下天皇向國民宣布投降的談話，激進軍人企圖在最後一刻發動政變，廣播仍照常播出', [])],
+  },
+  {
+    // 日本文明已有 evt_jp_surrender_missouri_1945，依 P14 做法 B 另建；日期與簽署人一致。
+    id: 'evt_pw_surrender_missouri_1945',
+    year: 1945,
+    date: '1945-09-02',
+    title: '密蘇里號簽署投降書',
+    summary: '日本代表在東京灣的美國戰艦密蘇里號甲板上簽署降伏文書，日本投降就此確定。',
+    detail: '日方由外務大臣重光葵、參謀總長梅津美治郎代表簽署，同盟國由最高司令官麥克阿瑟代表。',
+    locationNameAncient: '東京灣',
+    locationNameModern: '日本東京灣',
+    coordinates: [139.76, 35.35],
+    locationNote: '地圖座標取維基百科條目的位置（東京灣）',
+    faction: 'allies',
+    figureIds: ['fig_pw_macarthur'],
+    tags: ['密蘇里號', '降伏文書', '麥克阿瑟', '重光葵', '梅津美治郎'],
+    sources: [NDL_SURRENDER, NDL_CHRONOLOGY,
+      nhhcVictory('9 月 2 日同盟國與日本政府代表在東京灣的密蘇里號上簽署投降書', ['date']),
+      wpEvent('Japanese Instrument of Surrender', 1382009788, '資訊框：1945 年 9 月 2 日在東京灣簽署；座標 35.355°N 139.76°E')],
   },
 ];

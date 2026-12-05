@@ -8495,8 +8495,8 @@
    "pacificWarAtlas:fig_pw_macarthur": [
     "pacificWarAtlas:fig_pw_macarthur",
     "pacificwar",
-    "pwar_expansion",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+    "pwar_endgame",
+    "pacificWarAtlas:evt_pw_surrender_missouri_1945"
    ],
    "pacificWarAtlas:fig_pw_wainwright": [
     "pacificWarAtlas:fig_pw_wainwright",
@@ -8575,6 +8575,18 @@
     "pacificwar",
     "pwar_expansion",
     "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_truman": [
+    "pacificWarAtlas:fig_pw_truman",
+    "pacificwar",
+    "pwar_endgame",
+    "pacificWarAtlas:evt_pw_potsdam_declaration_1945"
+   ],
+   "pacificWarAtlas:fig_pw_suzuki_kantaro": [
+    "pacificWarAtlas:fig_pw_suzuki_kantaro",
+    "pacificwar",
+    "pwar_endgame",
+    "pacificWarAtlas:evt_pw_gyokuon_broadcast_1945"
    ]
   },
   "taiwanPage": {

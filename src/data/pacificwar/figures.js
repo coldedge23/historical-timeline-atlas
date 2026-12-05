@@ -154,4 +154,19 @@ export const PACIFICWAR_FIGURE_RECORDS = [
         '資訊框：1887 年 7 月 31 日生於鹿兒島縣鹿兒島市，1945 年 6 月 23 日死於沖繩縣島尻郡摩文仁村', true),
     ],
   }),
+  // 階段 2 第 4b 批（2026-12-05）。杜魯門是第一次建立，依規劃 5.2 放本模組。
+  figure({
+    id: 'fig_pw_truman', name: '杜魯門', faction: 'allies', role: '美國總統',
+    birth: '1884', death: '1972', birthDeathDisplay: '1884 年 5 月 8 日 – 1972 年 12 月 26 日', birthplace: '美國密蘇里州拉馬爾',
+    shortBio: '美國第 33 任總統（1945–1953），1945 年 4 月羅斯福去世後以副總統繼任，在任內發表《波茨坦宣言》並批准對日使用原子彈。生於密蘇里州拉馬爾，1972 年 12 月 26 日死於密蘇里州堪薩斯市。',
+    participatedEventIds: ['evt_pw_potsdam_declaration_1945', 'evt_pw_hiroshima_1945'],
+    source: wikipediaFigure('Harry S. Truman', 1389503742, 'Born May 8, 1884, Lamar, Missouri — Died December 26, 1972, Kansas City, Missouri'),
+  }),
+  figure({
+    id: 'fig_pw_suzuki_kantaro', name: '鈴木貫太郎', faction: 'axis', role: '日本首相',
+    birth: '1868', death: '1948', birthDeathDisplay: '1868 年 1 月 18 日 – 1948 年 4 月 17 日', birthplace: '日本和泉國久世',
+    shortBio: '日本海軍將領、政治家，1945 年 4 月 7 日至 8 月 17 日任首相，日本在 8 月 15 日宣布投降時在任。生於和泉國久世，1948 年 4 月 17 日死於千葉縣野田。',
+    participatedEventIds: ['evt_pw_gyokuon_broadcast_1945'],
+    source: wikipediaFigure('Kantarō Suzuki', 1386976378, 'Born 18 January 1868, Kuze, Izumi — Died 17 April 1948, Noda, Chiba; Prime Minister 7 April – 17 August 1945'),
+  }),
 ];

@@ -587,6 +587,14 @@
   "pacificWarAtlas>evt_pw_doolittle_raid_1942": "ca9b0d9e08401e93",
   "pacificWarAtlas>evt_pw_yamamoto_shot_down_1943": "a8af82985dd32b3f",
   "pacificWarAtlas>evt_pw_cairo_declaration_1943": "4c55ec4fe618bf89",
-  "pacificWarAtlas>evt_pw_tojo_cabinet_resigns_1944": "092e8f3b0226ef86"
+  "pacificWarAtlas>evt_pw_tojo_cabinet_resigns_1944": "092e8f3b0226ef86",
+  "pacificWarAtlas>evt_pw_first_kamikaze_1944": "53176f91d0b8889a",
+  "pacificWarAtlas>evt_pw_tokyo_air_raid_1945": "b9b58a997ee25ac3",
+  "pacificWarAtlas>evt_pw_potsdam_declaration_1945": "f0b7a1576541b811",
+  "pacificWarAtlas>evt_pw_hiroshima_1945": "f0b7a1576541b811",
+  "pacificWarAtlas>evt_pw_soviet_declares_war_1945": "b9b58a997ee25ac3",
+  "pacificWarAtlas>evt_pw_nagasaki_1945": "499587c10df0ee7e",
+  "pacificWarAtlas>evt_pw_gyokuon_broadcast_1945": "1033f664afce1b99",
+  "pacificWarAtlas>evt_pw_surrender_missouri_1945": "039f2f12835e9263"
  }
 }

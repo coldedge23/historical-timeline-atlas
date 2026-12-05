@@ -2812,6 +2812,50 @@
    "東條英機": "japanAtlas:fig_jp_tojo_hideki",
    "小磯國昭": null,
    "塞班島": null
+  },
+  "pacificWarAtlas>evt_pw_first_kamikaze_1944": {
+   "神風特攻": null,
+   "雷伊泰灣海戰": null,
+   "聖羅號": null
+  },
+  "pacificWarAtlas>evt_pw_tokyo_air_raid_1945": {
+   "東京大轟炸": null,
+   "B-29": null,
+   "燃燒彈": null
+  },
+  "pacificWarAtlas>evt_pw_potsdam_declaration_1945": {
+   "波茨坦宣言": null,
+   "杜魯門": "pacificWarAtlas:fig_pw_truman",
+   "無條件投降": null,
+   "開羅宣言": null
+  },
+  "pacificWarAtlas>evt_pw_hiroshima_1945": {
+   "廣島原子彈": null,
+   "杜魯門": "pacificWarAtlas:fig_pw_truman",
+   "原子彈": null
+  },
+  "pacificWarAtlas>evt_pw_soviet_declares_war_1945": {
+   "蘇聯對日宣戰": null,
+   "滿洲": "qingDynasty:fig_aobai"
+  },
+  "pacificWarAtlas>evt_pw_nagasaki_1945": {
+   "長崎原子彈": null,
+   "原子彈": null,
+   "昭和天皇": "japanAtlas:fig_jp_showa_emperor"
+  },
+  "pacificWarAtlas>evt_pw_gyokuon_broadcast_1945": {
+   "玉音放送": null,
+   "終戰詔書": null,
+   "昭和天皇": "japanAtlas:fig_jp_showa_emperor",
+   "鈴木貫太郎": "pacificWarAtlas:fig_pw_suzuki_kantaro",
+   "波茨坦宣言": null
+  },
+  "pacificWarAtlas>evt_pw_surrender_missouri_1945": {
+   "密蘇里號": null,
+   "降伏文書": null,
+   "麥克阿瑟": "pacificWarAtlas:fig_pw_macarthur",
+   "重光葵": null,
+   "梅津美治郎": null
   }
  }
 }
