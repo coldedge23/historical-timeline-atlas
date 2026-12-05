@@ -110,6 +110,29 @@ test('batch 3: central Pacific islands sit beside their anchor cities', () => {
   assert.ok(cairoX > 10, `開羅代表位置離西緣太近：${cairoX}`);
 });
 
+// 第 4a 批：菲律賓與日本外圍，查和鄰近錨點的距離與方向。
+test('batch 4a: Philippines and Japan approaches sit beside their anchor cities', () => {
+  const near = [
+    ['bat_pw_luzon_1945', 'Manila', 2],
+    ['bat_pw_okinawa_1945', 'Naha', 1],
+  ];
+  for (const [id, name, maxDeg] of near) {
+    const r = byId(id);
+    assert.ok(r, id);
+    assert.ok(offBy(r.coordinates, city(name)) <= maxDeg, `${id} 離 ${name} 超過 ${maxDeg}°`);
+    assert.ok(offBy([r.coordinates[1], r.coordinates[0]], city(name)) > maxDeg, `${id} 座標顛倒時要抓得到`);
+  }
+  const p = (id) => project(byId(id).coordinates);
+  for (const id of ['bat_pw_leyte_gulf_1944', 'bat_pw_leyte_1944']) {
+    const [x, y] = p(id);
+    assert.ok(x > at('Manila')[0], `${id} 在馬尼拉以東`);
+    assert.ok(y > at('Manila')[1] && y < at('Davao')[1], `${id} 在馬尼拉與納卯之間`);
+  }
+  const [iwoX, iwoY] = p('bat_pw_iwo_jima_1945');
+  assert.ok(iwoY > at('Tokyo')[1] && iwoY < at('Agana')[1], '硫磺島在東京以南、關島以北');
+  assert.ok(iwoX > at('Naha')[0], '硫磺島在那霸以東');
+});
+
 test('swapped coordinates ([lat, lng]) fail the bounds check', () => {
   for (const r of records) assert.equal(insideBounds([r.coordinates[1], r.coordinates[0]], PACIFICWAR_MAP_BOUNDS), false, r.id);
 });

@@ -8557,6 +8557,24 @@
     "pacificwar",
     "pwar_expansion",
     "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_kurita_takeo": [
+    "pacificWarAtlas:fig_pw_kurita_takeo",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_kuribayashi_tadamichi": [
+    "pacificWarAtlas:fig_pw_kuribayashi_tadamichi",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_ushijima_mitsuru": [
+    "pacificWarAtlas:fig_pw_ushijima_mitsuru",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
    ]
   },
   "taiwanPage": {

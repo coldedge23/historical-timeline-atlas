@@ -197,7 +197,72 @@ const WP_PELELIU = wikipedia('Battle of Peleliu', 1386484018,
   '資訊框日期 15 September – 27 November 1944。指揮官列美方魯珀特斯、蓋格等，日方井上貞衛、中川州男（自殺）等。兵力：美方 47,561 人；日方南帛琉群島 12,393 人，其中貝里琉與恩格塞布斯約 10,900 人',
   ['defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate']);
 
-const side = (factionName, faction, commanders, forcesEstimate, casualtiesEstimate) => ({ factionName, faction, commanders, forcesEstimate, casualtiesEstimate });
+// 階段 2 第 4a 批（收復菲律賓與日本外圍，2026-12-05 查閱）。
+const NHHC_LEYTE_GULF = nhhc('The Battle of Leyte Gulf', '1944/battle-of-leyte-gulf.html',
+  '標題期間 23–26 October 1944：日本海軍發動「捷號作戰」，北方部隊（航艦主力）把海爾賽的第 3 艦隊誘離雷伊泰灣；南方部隊在蘇里高海峽被金凱德第 7 艦隊的砲擊與火力支援群擊潰；'
+  + '中央部隊（第一游擊部隊）23 日在巴拉望水道遭潛艦攻擊、24 日在錫布延海遭空襲，25 日穿過聖貝納迪諾海峽，在薩馬島外海只遇上第 7 艦隊的護航航艦群，最後撤退。26 日捷號作戰被擊退，日本海軍的戰略威脅就此消失',
+  ['startDate', 'endDate', 'defender.commanders']);
+const NHHC_LEYTE_GULF_WALDMAN = nhhc('"Calmness, Courage, and Efficiency": Remembering the Battle of Leyte Gulf (Martin Waldman)', '1944/battle-of-leyte-gulf/calmness-courage-and-efficiency.html',
+  '雷伊泰灣海戰（23–26 October 1944）是史上最大的海戰之一，雙方近 200,000 人、282 艘艦艇，在 100,000 平方英里海域分四場交戰。'
+  + '日方：航艦主力由小澤治三郎中將率領，第一游擊部隊（中央部隊）由栗田健男中將率領，西村祥治中將率分遣隊經蘇里高海峽，志摩清英中將的第二游擊部隊隨後跟進。'
+  + '10 月 20 日金凱德、麥克阿瑟與第 7 艦隊進入雷伊泰灣，開始登陸雷伊泰島。武藏號 24 日中彈 20 至 30 枚後沉沒，1,100 人隨艦喪生；蘇里高海峽一戰扶桑、山城兩艘戰艦共 3,500 人沉沒',
+  ['attacker.commanders']);
+const WP_LEYTE_GULF = wikipedia('Battle of Leyte Gulf', 1389548294,
+  '資訊框日期 23–26 October 1944。兵力：盟軍約 300 艘艦艇（艦隊航艦 8、輕航艦 9、護航航艦 18、戰艦 12）、飛機約 1,500 架；日方約 70 艘艦艇（艦隊航艦 1、輕航艦 3、戰艦 7 等）、飛機 300 架以上（含岸基）。'
+  + '損失：盟軍約 3,000 人死亡，11 艘艦艇沉沒（輕航艦 1、護航航艦 2 等），飛機 255 架；日方約 12,000 人死亡，26 艘艦艇沉沒（艦隊航艦 1、輕航艦 3、戰艦 3、重巡洋艦 6、輕巡洋艦 4、驅逐艦 9），飛機約 300 架',
+  ['attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+
+const NHHC_LEYTE_LANDING = { ...NHHC_LEYTE_GULF_WALDMAN, claims: ['startDate'] };
+const HGRAM_LEYTE = hgram('H-Gram 040-2, Leyte, Ormoc Bay, and Mindoro (Samuel J. Cox)', 'h-gram-040/h-040-2.html',
+  '雷伊泰灣海戰後島上的戰鬥仍未結束，確保雷伊泰花了兩個月（1944 年 10 月至 12 月）；這段期間被神風特攻擊中、擊沉與受損的美國艦艇比雷伊泰灣海戰本身還多。'
+  + '日軍在菲律賓的陸軍司令官山下奉文，被東京的大本營推翻原判斷，下令增援雷伊泰，海軍以驅逐艦把部隊從呂宋運到雷伊泰西岸的奧爾莫克灣',
+  ['defender.commanders']);
+const WP_LEYTE = wikipedia('Battle of Leyte', 1381229724,
+  '資訊框日期 17 October – 26 December 1944（第 6 軍團負責的初期階段；第 8 軍團的掃蕩持續到 1945 年 3 月）。17 日是外圍小島的先期登陸，本模組起日採雷伊泰島本島登陸的 10 月 20 日。'
+  + '指揮官列美方麥克阿瑟、克呂格等，日方寺內壽一、山下奉文、鈴木宗作等。兵力：美方第 6 軍團約 200,000 人、空中與海上部隊約 120,000 人；日方 70,100 人（含增援）。'
+  + '損失：美方 3,504 人陣亡、11,991 人受傷、183 人失蹤；日方 65,000 人死亡、714–828 人被俘',
+  ['endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+
+const CMH_LEYTE = {
+  title: 'U.S. Army Center of Military History: Leyte: The Return to the Philippines (M. Hamlin Cannon, CMH Pub 5-9) 出版目錄頁',
+  url: 'https://history.army.mil/Publications/Publications-Catalog/Leyte/', ...REVIEWED,
+  claimScope: '目錄簡介：美軍登陸雷伊泰並成功結束這場戰役，使日本本土與其南方帝國之間被切斷。只用於戰役意義，未讀全書',
+  claims: [],
+};
+const HGRAM_LINGAYEN = hgram('H-Gram 040-3, The Invasion of Luzon—Battle of Lingayen Gulf, January 1945 (Samuel J. Cox)', 'h-gram-040/h-040-3.html',
+  '呂宋登陸在 1945 年 1 月 9 日照預定進行，第 6 軍團首日 68,000 人在仁牙因灣南端上岸，數日內超過 200,000 人，全部由麥克阿瑟統一指揮；第 6 軍團司令克呂格。'
+  + '日軍指揮官山下奉文決定不在灘頭防守，退到內陸山區作戰，所以登陸幾乎沒有遭遇抵抗。收復菲律賓最後讓美國陸軍超過 16,000 人死亡或失蹤（指整個菲律賓，不只呂宋）',
+  ['startDate', 'attacker.commanders', 'defender.commanders']);
+const WP_LUZON = wikipedia('Battle of Luzon', 1389548318,
+  '資訊框日期 January 9 – August 15, 1945。指揮官列美方麥克阿瑟、克呂格、艾克爾柏格等，日方山下奉文、武藤章、橫山靜雄等。'
+  + '兵力：美方第 6 軍團 1945 年 2 月 12 日在編 232,925 人；日方依美國陸軍官方戰史 275,685 人（含 23,500 名平民）。'
+  + '損失：美國陸軍 8,436 人陣亡與失蹤、32,129 人受傷；日方依美方估計 192,561 人死亡、9,656 人被俘',
+  ['endDate', 'attacker.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+
+const NHHC_IWO_JIMA = nhhc('Battle of Iwo Jima', '1945/battle-of-iwo-jima.html',
+  '標題期間 19 February–26 March 1945（分離行動）：第 5 艦隊（史普魯恩斯上將）負責運輸、砲火與空中支援，遠征部隊（第 56 特遣部隊）由霍蘭·史密斯將軍指揮，主力是施密特少將的第 5 兩棲軍（陸戰隊第 3、4、5 師）。'
+  + '約 60,000 名美軍對約 21,000 名日軍。日軍指揮官栗林忠道記取貝里琉的教訓，以坑道與碉堡逐步消耗美軍，3 月 23 日在指揮所自殺。3 月 14 日宣布佔領，26 日宣告「安全」。'
+  + '美軍 6,871 人陣亡、19,217 人受傷；日軍約 21,000 名守軍中只有 216 人被俘',
+  ['startDate', 'endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const WP_IWO_JIMA = wikipedia('Battle of Iwo Jima', 1389485248,
+  '資訊框日期 19 February – 26 March 1945。兵力：美方 110,000 人（各軍種）、艦艇 500 艘以上；日方 20,933 人（陸軍 13,586、海軍 7,347）。'
+  + '損失：美方主要戰鬥階段 6,821 人死亡、19,217 人受傷；日方 17,845–18,375 人陣亡或失蹤、216 人被俘（和 NHHC 的美軍陣亡數略有不同，本模組採 NHHC）',
+  []);
+
+const NHHC_OKINAWA = nhhc('Battle of Okinawa', '1945/battle-of-okinawa.html',
+  '標題期間 1 April–22 June 1945：第 5 艦隊司令史普魯恩斯與米契爾的第 58 特遣艦隊前往琉球，1,600 艘以上艦艇與 350,000 名海軍人員組成二戰最大的兩棲攻擊部隊，4 月 1 日美軍地面部隊登陸。'
+  + '美軍傷亡 49,151 人，其中 12,520 人陣亡或失蹤',
+  ['startDate', 'endDate', 'attacker.forcesEstimate', 'attacker.casualtiesEstimate']);
+const NHHC_OKINAWA_OVERVIEW = nhhc('Battle of Okinawa: Historic Overview & Importance (Richard Hulver, Martin R. Waldman)', '1945/battle-of-okinawa/okinawa-historic-overview-importance.html',
+  '巴克納中將的第 10 軍團（陸軍第 7、96 師與陸戰隊第 1、6 師）4 月 1 日在沖繩西岸登陸，未遇抵抗；之後在首里防線傷亡慘重。'
+  + '大和號率輕巡洋艦矢矧與 8 艘驅逐艦 6 日出擊，7 日遭米契爾的艦載機攻擊沉沒。海軍因神風特攻有近 5,000 人死亡、同數受傷，36 艘艦艇沉沒、350 艘以上受損，是海軍在二戰中代價最高的一戰',
+  ['attacker.commanders', 'attacker.casualtiesEstimate']);
+const WP_OKINAWA = wikipedia('Battle of Okinawa', 1389461024,
+  '資訊框日期 1 April – 22 June 1945。指揮官列美方尼米茲、巴克納（陣亡）、史普魯恩斯、米契爾等，日方第 32 軍牛島滿（自殺）、長勇、八原博通等。兵力：美方第 10 軍團約 541,000 人（戰鬥部隊約 183,000 人，增至約 250,000 人）；'
+  + '日方約 76,000 名以上士兵與約 40,000 名以上沖繩徵召人員與防衛隊。損失：日方 94,136 名軍人死亡（各種原因），7,401 人被俘（至 6 月 30 日）；平民 40,000–150,000 人死亡',
+  ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'defender.casualtiesEstimate']);
+
+const side =(factionName, faction, commanders, forcesEstimate, casualtiesEstimate) => ({ factionName, faction, commanders, forcesEstimate, casualtiesEstimate });
 const cmd = (name, title) => ({ name, title });
 const pair = (attacker, defender) => ({
   participants: [{ name: attacker, role: '進攻方', side: 'attacker' }, { name: defender, role: '防守方', side: 'defender' }],
@@ -548,5 +613,101 @@ export const PACIFICWAR_BATTLES = [
     strategicOutcome: '美軍取得帛琉南部，確保進攻雷伊泰的側翼（NHHC）',
     significance: '日軍放棄灘頭決戰、改以坑道縱深防禦的轉變，在此戰中充分展現（NHHC）',
     relatedBattleIds: [], sources: [NHHC_PELELIU, WP_PELELIU],
+  },
+  {
+    id: 'bat_pw_leyte_gulf_1944', name: '雷伊泰灣海戰', year: 1944, startDate: '1944-10-23', endDate: '1944-10-26',
+    scale: 'battle', modes: ['naval', 'air'], theaters: ['philippines'],
+    locationAncient: '菲律賓雷伊泰灣及周邊海域', locationModern: '菲律賓雷伊泰灣、錫布延海、蘇里高海峽、薩馬島外海、恩加尼奧角外海',
+    coordinates: [125.355, 10.37],
+    locationNote: '四場交戰分散在菲律賓中部與東北方約 100,000 平方英里的海域，地圖座標取維基百科資訊框的位置（雷伊泰灣）',
+    summary: '美軍登陸雷伊泰島後，日本海軍發動「捷號作戰」，兵分三路：小澤治三郎的航艦主力從北方誘敵，把海爾賽的第 3 艦隊引開；西村祥治的部隊在蘇里高海峽被第 7 艦隊擊潰；'
+      + '栗田健男的中央部隊在錫布延海損失戰艦武藏號，穿過聖貝納迪諾海峽後在薩馬島外海只遇上護航航艦群，最後撤退。NHHC 記雙方近 200,000 人、282 艘艦艇參戰，是史上最大的海戰之一。',
+    attacker: side('日本', 'axis', [cmd('栗田健男', '中央部隊指揮官'), cmd('小澤治三郎', '北方部隊（航艦主力）指揮官'), cmd('西村祥治', '南方分遣隊指揮官')],
+      '約 70 艘艦艇（艦隊航艦 1、輕航艦 3、戰艦 7 等）、飛機 300 架以上（含岸基）',
+      '約 12,000 人死亡；26 艘艦艇沉沒（艦隊航艦 1、輕航艦 3、戰艦 3、重巡洋艦 6、輕巡洋艦 4、驅逐艦 9），飛機約 300 架'),
+    defender: side('美國', 'allies', [cmd('海爾賽', '第 3 艦隊司令'), cmd('金凱德', '第 7 艦隊司令')],
+      '約 300 艘艦艇（艦隊航艦 8、輕航艦 9、護航航艦 18、戰艦 12 等）、飛機約 1,500 架',
+      '約 3,000 人死亡；11 艘艦艇沉沒（輕航艦 1、護航航艦 2 等），飛機 255 架'),
+    ...pair('日本', '美國'),
+    victor: 'defender', victorStatement: '捷號作戰被擊退，日本海軍的戰略威脅就此消失（NHHC）',
+    strategicOutcome: '美軍繼續收復菲律賓，日本海軍不再能以艦隊阻止盟軍登陸',
+    significance: 'NHHC 稱之為美國海軍史上最重要、也最具爭議的海戰之一',
+    relatedBattleIds: ['bat_pw_leyte_1944'], sources: [NHHC_LEYTE_GULF, NHHC_LEYTE_GULF_WALDMAN, WP_LEYTE_GULF],
+  },
+  // 美國第 6 軍團司令 Walter Krueger 譯「克呂格」：戰役以指揮官名稱的子字串連到人物卡，譯「克魯格」會誤連二戰歐洲的德軍元帥克魯格（fig_ew_kluge）。
+  {
+    id: 'bat_pw_leyte_1944', name: '雷伊泰島戰役', year: 1944, startDate: '1944-10-20', endDate: '1944-12-26',
+    scale: 'campaign', modes: ['land', 'amphibious'], theaters: ['philippines'],
+    locationAncient: '菲律賓雷伊泰島', locationModern: '菲律賓雷伊泰島',
+    coordinates: [125.01, 11.17],
+    summary: '美國第 6 軍團 10 月 20 日登陸雷伊泰島，麥克阿瑟隨部隊涉水上岸。日軍大本營推翻山下奉文的判斷，下令增援雷伊泰，以驅逐艦把部隊運到西岸的奧爾莫克灣。'
+      + '惡劣天氣與泥濘使機場建設一再延誤，神風特攻日增，這兩個月被擊中、擊沉與受損的美國艦艇比雷伊泰灣海戰本身還多。12 月 26 日初期階段結束，第 8 軍團的掃蕩持續到 1945 年 3 月。',
+    attacker: side('美國', 'allies', [cmd('麥克阿瑟', '西南太平洋戰區總司令'), cmd('克呂格', '第 6 軍團司令')],
+      '第 6 軍團約 200,000 人；空中與海上部隊約 120,000 人',
+      '3,504 人陣亡、11,991 人受傷、183 人失蹤'),
+    defender: side('日本', 'axis', [cmd('山下奉文', '日軍在菲律賓的陸軍司令官'), cmd('鈴木宗作', '第 35 軍司令官')],
+      '70,100 人（含增援）', '65,000 人死亡、714–828 人被俘'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美軍控制雷伊泰島',
+    strategicOutcome: '美軍在菲律賓中部取得立足點，接著登陸民都洛島，再進攻呂宋（H-Gram 040-2、040-3）',
+    significance: '美國陸軍官方戰史稱這場戰役使日本本土與南方佔領地之間被切斷（CMH 出版目錄簡介）',
+    relatedBattleIds: ['bat_pw_leyte_gulf_1944'], sources: [NHHC_LEYTE_LANDING, HGRAM_LEYTE, CMH_LEYTE, WP_LEYTE],
+  },
+  {
+    id: 'bat_pw_luzon_1945', name: '呂宋島戰役', year: 1945, startDate: '1945-01-09', endDate: '1945-08-15',
+    scale: 'campaign', modes: ['land', 'amphibious'], theaters: ['philippines'],
+    locationAncient: '菲律賓呂宋島', locationModern: '菲律賓呂宋島',
+    coordinates: [121, 16],
+    locationNote: '戰鬥遍及呂宋全島（仁牙因灣登陸、馬尼拉、北部山區），地圖座標取維基百科資訊框的位置',
+    summary: '美國第 6 軍團 1945 年 1 月 9 日在仁牙因灣登陸，首日 68,000 人上岸，數日內超過 200,000 人。山下奉文放棄灘頭防守，退到內陸山區持久作戰，'
+      + '所以登陸幾乎沒有遭遇抵抗，但之後的內陸戰鬥代價慘重。7 月起由第 8 軍團接手，戰役持續到 8 月 15 日日本宣布投降。',
+    attacker: side('美國', 'allies', [cmd('麥克阿瑟', '西南太平洋戰區總司令'), cmd('克呂格', '第 6 軍團司令'), cmd('艾克爾柏格', '第 8 軍團司令')],
+      '第 6 軍團 1945 年 2 月 12 日在編 232,925 人；登陸首日 68,000 人（H-Gram 040-3）',
+      '美國陸軍 8,436 人陣亡與失蹤、32,129 人受傷'),
+    defender: side('日本', 'axis', [cmd('山下奉文', '日軍在菲律賓的陸軍司令官')],
+      '275,685 人（美國陸軍官方戰史，含 23,500 名平民）',
+      '依美方估計 192,561 人死亡、9,656 人被俘'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美軍收復呂宋島',
+    strategicOutcome: '美軍收復呂宋島與菲律賓首都馬尼拉（麥克阿瑟的首要目標，H-Gram 040-3）',
+    significance: '待考',
+    relatedBattleIds: [], sources: [HGRAM_LINGAYEN, WP_LUZON],
+  },
+  {
+    id: 'bat_pw_iwo_jima_1945', name: '硫磺島戰役', year: 1945, startDate: '1945-02-19', endDate: '1945-03-26',
+    scale: 'battle', modes: ['amphibious', 'land'], theaters: ['approaches'],
+    locationAncient: '硫磺島', locationModern: '日本火山列島硫磺島',
+    coordinates: [141.32, 24.78],
+    summary: '美軍進攻火山列島的硫磺島（分離行動），目的是取得護航戰鬥機與受損 B-29 轟炸機緊急降落用的機場。陸戰隊 2 月 19 日登陸，23 日在摺鉢山升起國旗。'
+      + '栗林忠道記取貝里琉的教訓，以坑道與碉堡逐步消耗美軍，美軍進展以碼計算。3 月 26 日美軍宣告硫磺島「安全」，日軍守備部隊幾乎全數戰死。',
+    attacker: side('美國', 'allies', [cmd('史普魯恩斯', '第 5 艦隊司令'), cmd('霍蘭·史密斯', '遠征部隊（第 56 特遣部隊）指揮官'), cmd('施密特', '第 5 兩棲軍軍長')],
+      '突擊部隊約 60,000 人', '6,871 人陣亡、19,217 人受傷'),
+    defender: side('日本', 'axis', [cmd('栗林忠道', '硫磺島守備部隊指揮官，自殺')],
+      '約 21,000 人', '約 21,000 名守軍中只有 216 人被俘'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美軍佔領硫磺島',
+    strategicOutcome: '美軍取得硫磺島機場；NHHC 指出戰後才發現原先對日軍早期預警能力的判斷並不正確，機場的戰略價值也已被其他戰局發展抵銷',
+    significance: 'NHHC 指出此役的高昂代價是否值得至今仍有爭論；尼米茲說「非凡的英勇是共同的美德」',
+    relatedBattleIds: [], sources: [NHHC_IWO_JIMA, WP_IWO_JIMA],
+  },
+  {
+    id: 'bat_pw_okinawa_1945', name: '沖繩戰役', year: 1945, startDate: '1945-04-01', endDate: '1945-06-22',
+    scale: 'battle', modes: ['amphibious', 'land', 'naval', 'air'], theaters: ['approaches'],
+    locationAncient: '琉球群島沖繩本島', locationModern: '日本沖繩縣沖繩本島',
+    coordinates: [128, 26.5],
+    locationNote: '地圖座標取維基百科資訊框的位置',
+    summary: '美軍進攻琉球群島的沖繩本島（冰山行動），1,600 艘以上艦艇組成二戰最大的兩棲攻擊部隊。第 10 軍團 4 月 1 日在西岸登陸未遇抵抗，之後在首里防線傷亡慘重。'
+      + '海上的艦隊長期承受神風特攻，戰艦大和號 4 月 7 日出擊途中被擊沉。6 月 22 日戰鬥結束，大量沖繩平民死於戰火。',
+    attacker: side('美國', 'allies', [cmd('史普魯恩斯', '第 5 艦隊司令'), cmd('巴克納', '第 10 軍團司令，陣亡'), cmd('米契爾', '第 58 特遣艦隊司令')],
+      '艦艇 1,600 艘以上、海軍人員 350,000 人（NHHC）；第 10 軍團約 541,000 人（維基百科資訊框）',
+      '傷亡 49,151 人，其中 12,520 人陣亡或失蹤；海軍 36 艘艦艇沉沒、350 艘以上受損'),
+    defender: side('日本', 'axis', [cmd('牛島滿', '第 32 軍司令官，自殺')],
+      '約 76,000 名以上士兵與約 40,000 名以上沖繩徵召人員與防衛隊',
+      '94,136 名軍人死亡（各種原因），7,401 人被俘（至 6 月 30 日）；另有平民 40,000–150,000 人死亡'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美軍佔領沖繩本島',
+    strategicOutcome: '美軍取得進攻日本本土的前進基地，可以對日本本土進行戰略轟炸與封鎖（NHHC）',
+    significance: 'NHHC 稱之為二戰最慘烈的戰役之一，也是美國海軍在二戰中代價最高的一戰；海軍陣亡人數首次超過受傷人數',
+    relatedBattleIds: [], sources: [NHHC_OKINAWA, NHHC_OKINAWA_OVERVIEW, WP_OKINAWA],
   },
 ];

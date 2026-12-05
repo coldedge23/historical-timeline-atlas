@@ -9559,7 +9559,7 @@
      [
       "栗田健男",
       "第二艦隊司令長官",
-      null
+      "pacificWarAtlas:fig_pw_kurita_takeo"
      ],
      [
       "小澤治三郎",
@@ -9613,7 +9613,7 @@
      [
       "栗林忠道",
       "小笠原兵團長",
-      null
+      "pacificWarAtlas:fig_pw_kuribayashi_tadamichi"
      ]
     ]
    ],
@@ -9640,7 +9640,7 @@
      [
       "牛島滿",
       "第三十二軍司令官",
-      null
+      "pacificWarAtlas:fig_pw_ushijima_mitsuru"
      ]
     ]
    ],
@@ -12451,6 +12451,196 @@
       "中川州男",
       "貝里琉守備部隊指揮官，自殺",
       null
+     ]
+    ]
+   ],
+   "event": null
+  },
+  "pacificWarAtlas>bat_pw_leyte_1944": {
+   "attacker": [
+    "美國",
+    "第 6 軍團約 200,000 人；空中與海上部隊約 120,000 人",
+    "3,504 人陣亡、11,991 人受傷、183 人失蹤",
+    [
+     [
+      "麥克阿瑟",
+      "西南太平洋戰區總司令",
+      "pacificWarAtlas:fig_pw_macarthur"
+     ],
+     [
+      "克呂格",
+      "第 6 軍團司令",
+      null
+     ]
+    ]
+   ],
+   "defender": [
+    "日本",
+    "70,100 人（含增援）",
+    "65,000 人死亡、714–828 人被俘",
+    [
+     [
+      "山下奉文",
+      "日軍在菲律賓的陸軍司令官",
+      "pacificWarAtlas:fig_pw_yamashita_tomoyuki"
+     ],
+     [
+      "鈴木宗作",
+      "第 35 軍司令官",
+      null
+     ]
+    ]
+   ],
+   "event": null
+  },
+  "pacificWarAtlas>bat_pw_leyte_gulf_1944": {
+   "attacker": [
+    "日本",
+    "約 70 艘艦艇（艦隊航艦 1、輕航艦 3、戰艦 7 等）、飛機 300 架以上（含岸基）",
+    "約 12,000 人死亡；26 艘艦艇沉沒（艦隊航艦 1、輕航艦 3、戰艦 3、重巡洋艦 6、輕巡洋艦 4、驅逐艦 9），飛機約 300 架",
+    [
+     [
+      "栗田健男",
+      "中央部隊指揮官",
+      "pacificWarAtlas:fig_pw_kurita_takeo"
+     ],
+     [
+      "小澤治三郎",
+      "北方部隊（航艦主力）指揮官",
+      "pacificWarAtlas:fig_pw_ozawa_jisaburo"
+     ],
+     [
+      "西村祥治",
+      "南方分遣隊指揮官",
+      null
+     ]
+    ]
+   ],
+   "defender": [
+    "美國",
+    "約 300 艘艦艇（艦隊航艦 8、輕航艦 9、護航航艦 18、戰艦 12 等）、飛機約 1,500 架",
+    "約 3,000 人死亡；11 艘艦艇沉沒（輕航艦 1、護航航艦 2 等），飛機 255 架",
+    [
+     [
+      "海爾賽",
+      "第 3 艦隊司令",
+      "pacificWarAtlas:fig_pw_halsey"
+     ],
+     [
+      "金凱德",
+      "第 7 艦隊司令",
+      null
+     ]
+    ]
+   ],
+   "event": null
+  },
+  "pacificWarAtlas>bat_pw_luzon_1945": {
+   "attacker": [
+    "美國",
+    "第 6 軍團 1945 年 2 月 12 日在編 232,925 人；登陸首日 68,000 人（H-Gram 040-3）",
+    "美國陸軍 8,436 人陣亡與失蹤、32,129 人受傷",
+    [
+     [
+      "麥克阿瑟",
+      "西南太平洋戰區總司令",
+      "pacificWarAtlas:fig_pw_macarthur"
+     ],
+     [
+      "克呂格",
+      "第 6 軍團司令",
+      null
+     ],
+     [
+      "艾克爾柏格",
+      "第 8 軍團司令",
+      null
+     ]
+    ]
+   ],
+   "defender": [
+    "日本",
+    "275,685 人（美國陸軍官方戰史，含 23,500 名平民）",
+    "依美方估計 192,561 人死亡、9,656 人被俘",
+    [
+     [
+      "山下奉文",
+      "日軍在菲律賓的陸軍司令官",
+      "pacificWarAtlas:fig_pw_yamashita_tomoyuki"
+     ]
+    ]
+   ],
+   "event": null
+  },
+  "pacificWarAtlas>bat_pw_iwo_jima_1945": {
+   "attacker": [
+    "美國",
+    "突擊部隊約 60,000 人",
+    "6,871 人陣亡、19,217 人受傷",
+    [
+     [
+      "史普魯恩斯",
+      "第 5 艦隊司令",
+      "pacificWarAtlas:fig_pw_spruance"
+     ],
+     [
+      "霍蘭·史密斯",
+      "遠征部隊（第 56 特遣部隊）指揮官",
+      "pacificWarAtlas:fig_pw_holland_smith"
+     ],
+     [
+      "施密特",
+      "第 5 兩棲軍軍長",
+      null
+     ]
+    ]
+   ],
+   "defender": [
+    "日本",
+    "約 21,000 人",
+    "約 21,000 名守軍中只有 216 人被俘",
+    [
+     [
+      "栗林忠道",
+      "硫磺島守備部隊指揮官，自殺",
+      "pacificWarAtlas:fig_pw_kuribayashi_tadamichi"
+     ]
+    ]
+   ],
+   "event": null
+  },
+  "pacificWarAtlas>bat_pw_okinawa_1945": {
+   "attacker": [
+    "美國",
+    "艦艇 1,600 艘以上、海軍人員 350,000 人（NHHC）；第 10 軍團約 541,000 人（維基百科資訊框）",
+    "傷亡 49,151 人，其中 12,520 人陣亡或失蹤；海軍 36 艘艦艇沉沒、350 艘以上受損",
+    [
+     [
+      "史普魯恩斯",
+      "第 5 艦隊司令",
+      "pacificWarAtlas:fig_pw_spruance"
+     ],
+     [
+      "巴克納",
+      "第 10 軍團司令，陣亡",
+      null
+     ],
+     [
+      "米契爾",
+      "第 58 特遣艦隊司令",
+      null
+     ]
+    ]
+   ],
+   "defender": [
+    "日本",
+    "約 76,000 名以上士兵與約 40,000 名以上沖繩徵召人員與防衛隊",
+    "94,136 名軍人死亡（各種原因），7,401 人被俘（至 6 月 30 日）；另有平民 40,000–150,000 人死亡",
+    [
+     [
+      "牛島滿",
+      "第 32 軍司令官，自殺",
+      "pacificWarAtlas:fig_pw_ushijima_mitsuru"
      ]
     ]
    ],

@@ -13,10 +13,14 @@ const wikipediaFigure = (article, oldid, birthDeath) => ({
 });
 
 // birthplace 取自同一資訊框的出生地，避免人物彈窗套用通用的籍貫預設值。
-const figure = ({ id, name, faction, role, birth, death, birthDeathDisplay, birthplace, shortBio, participatedEventIds = [], source }) => ({
+// moreSources：生卒在不同來源說法不一時，列出其他來源（claims 為空，只供核對）。
+const figure = ({ id, name, faction, role, birth, death, birthDeathDisplay, birthplace, shortBio, participatedEventIds = [], source, moreSources = [] }) => ({
   id, name, faction, role, roles: [role], nativePlaceAncient: birthplace, abilities: null,
   birthYear: Number(birth.slice(0, 4)), deathYear: Number(death.slice(0, 4)), birthDeathDisplay,
-  shortBio, bio: shortBio, avatar: null, participatedEventIds, relations: [], sources: [source],
+  shortBio, bio: shortBio, avatar: null, participatedEventIds, relations: [], sources: [source, ...moreSources],
+});
+const crossCheck = (title, url, claimScope, auxiliary) => ({
+  title, url, externalReviewed: true, reviewedAt: '2026-12-05', ...(auxiliary ? { auxiliary: true, accessedAt: '2026-12-05' } : {}), claimScope, claims: [],
 });
 
 export const PACIFICWAR_FIGURE_RECORDS = [
@@ -117,5 +121,37 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     birth: '1882', death: '1967', birthDeathDisplay: '1882 年 4 月 20 日 – 1967 年 1 月 12 日', birthplace: '美國阿拉巴馬州哈奇楚比',
     shortBio: '美國陸戰隊將領，指揮第 5 兩棲部隊參與塔拉瓦、瓜加林、塞班等登陸作戰，有時被稱為現代美國兩棲作戰之父。生於阿拉巴馬州哈奇楚比，1967 年 1 月 12 日死於加州聖地牙哥。',
     source: wikipediaFigure('Holland Smith', 1379816946, 'Born April 20, 1882, Hatchechubbee, Alabama — Died January 12, 1967, San Diego, California'),
+  }),
+  // 階段 2 第 4a 批（2026-12-05）。
+  figure({
+    id: 'fig_pw_kurita_takeo', name: '栗田健男', faction: 'axis', role: '日本海軍將領',
+    birth: '1889', death: '1977', birthDeathDisplay: '1889 年 4 月 28 日 – 1977 年 12 月 19 日', birthplace: '日本茨城縣水戶',
+    shortBio: '日本海軍將領，雷伊泰灣海戰時任第 2 艦隊司令長官，率第一游擊部隊（中央部隊）進攻，在薩馬島外海交戰後撤退。生於茨城縣水戶，1977 年 12 月 19 日死於兵庫縣西宮。',
+    source: wikipediaFigure('Takeo Kurita', 1388785212, 'Born 28 April 1889, Mito, Ibaraki Prefecture — Died 19 December 1977, Nishinomiya, Hyōgo Prefecture'),
+  }),
+  // 栗林忠道、牛島滿的卒日各來源不一致，Ivan 決定建卡但卒日只寫到月份，簡介寫明各來源的日期（2026-12-05）。
+  figure({
+    id: 'fig_pw_kuribayashi_tadamichi', name: '栗林忠道', faction: 'axis', role: '日本陸軍將領',
+    birth: '1891', death: '1945', birthDeathDisplay: '1891 年 7 月 7 日 – 1945 年 3 月', birthplace: '日本長野縣',
+    shortBio: '日本陸軍將領，硫磺島戰役的日軍指揮官，記取貝里琉的教訓，以坑道與碉堡逐步消耗美軍，最後在硫磺島自殺。生於長野縣。'
+      + '卒日各來源不一：NHHC 記 1945 年 3 月 23 日在指揮所自殺，英文維基百科記約 3 月 26 日，日文維基百科記 3 月 26 日。',
+    source: wikipediaFigure('Tadamichi Kuribayashi', 1388808747, 'Born 7 July 1891, Nagano — Died c. 26 March 1945, Iwo Jima'),
+    moreSources: [
+      crossCheck('Naval History and Heritage Command: Battle of Iwo Jima', 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1945/battle-of-iwo-jima.html',
+        '栗林忠道將軍 1945 年 3 月 23 日在指揮所自殺'),
+      crossCheck('Wikipedia (日本語): 栗林忠道', 'https://ja.wikipedia.org/w/index.php?title=%E6%A0%97%E6%9E%97%E5%BF%A0%E9%81%93&oldid=111703117',
+        '資訊框：1891 年 7 月 7 日生於長野縣埴科郡西條村，1945 年 3 月 26 日死於硫黃島', true),
+    ],
+  }),
+  figure({
+    id: 'fig_pw_ushijima_mitsuru', name: '牛島滿', faction: 'axis', role: '日本陸軍將領',
+    birth: '1887', death: '1945', birthDeathDisplay: '1887 年 7 月 31 日 – 1945 年 6 月', birthplace: '日本鹿兒島縣鹿兒島',
+    shortBio: '日本陸軍將領，沖繩戰役時任第 32 軍司令官，戰役結束時在沖繩本島南部自殺。生於鹿兒島縣鹿兒島。'
+      + '卒日各來源不一：英文維基百科記 1945 年 6 月 22 日（死於糸滿），日文維基百科記 6 月 23 日（死於摩文仁）。',
+    source: wikipediaFigure('Mitsuru Ushijima', 1380974295, 'Born July 31, 1887, Kagoshima — Died June 22, 1945, Itoman, Okinawa'),
+    moreSources: [
+      crossCheck('Wikipedia (日本語): 牛島満', 'https://ja.wikipedia.org/w/index.php?title=%E7%89%9B%E5%B3%B6%E6%BA%80&oldid=111358293',
+        '資訊框：1887 年 7 月 31 日生於鹿兒島縣鹿兒島市，1945 年 6 月 23 日死於沖繩縣島尻郡摩文仁村', true),
+    ],
   }),
 ];

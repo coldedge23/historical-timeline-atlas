@@ -2385,6 +2385,9 @@
   "#civ=pacificwar&figure=fig_pw_blamey": "3efecf26389ad703",
   "#civ=pacificwar&figure=fig_pw_ozawa_jisaburo": "3da1717be3f31962",
   "#civ=pacificwar&figure=fig_pw_holland_smith": "dd1fd82a3b837c16",
+  "#civ=pacificwar&figure=fig_pw_kurita_takeo": "5326a22abb264dfd",
+  "#civ=pacificwar&figure=fig_pw_kuribayashi_tadamichi": "022965588c3d15f9",
+  "#civ=pacificwar&figure=fig_pw_ushijima_mitsuru": "ce0b8298887e10be",
   "#civ=pacificwar&figure=fig_jp_showa_emperor": "9ac881637bd4b652",
   "#civ=pacificwar&figure=fig_jp_tojo_hideki": "5bd62dfa8da94f87",
   "#civ=pacificwar&figure=fig_jp_yamamoto_isoroku": "ea31e0341cca691a",
@@ -2406,6 +2409,11 @@
   "#civ=pacificwar&battle=bat_pw_kwajalein_1944": "138cd8982e41d6bf",
   "#civ=pacificwar&battle=bat_pw_saipan_1944": "4477855c1b458eb9",
   "#civ=pacificwar&battle=bat_pw_philippine_sea_1944": "02c13d9bd3909131",
-  "#civ=pacificwar&battle=bat_pw_peleliu_1944": "fd0ef5a36f0e3e3f"
+  "#civ=pacificwar&battle=bat_pw_peleliu_1944": "fd0ef5a36f0e3e3f",
+  "#civ=pacificwar&battle=bat_pw_leyte_1944": "05218f9e614bef2d",
+  "#civ=pacificwar&battle=bat_pw_leyte_gulf_1944": "f8767986ce287508",
+  "#civ=pacificwar&battle=bat_pw_luzon_1945": "61065ea40549cfb7",
+  "#civ=pacificwar&battle=bat_pw_iwo_jima_1945": "bf7ad0bf6ee036b7",
+  "#civ=pacificwar&battle=bat_pw_okinawa_1945": "48ac3418cea74158"
  }
 }
