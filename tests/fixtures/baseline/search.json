@@ -1073,6 +1073,14 @@
     ],
     [
      "event",
+     "pacificWarAtlas",
+     "evt_pw_cairo_declaration_1943",
+     "開羅會議與開羅宣言",
+     "1943 年 11 月 22 日 – 12 月 1 日 · 開羅",
+     0
+    ],
+    [
+     "event",
      "republicModern",
      "evt_1924_whampoa_academy",
      "黃埔陸軍軍官學校成立",
@@ -3342,6 +3350,14 @@
     [
      "battle",
      "pacificWarAtlas",
+     "bat_pw_kwajalein_1944",
+     "瓜加林戰役",
+     "1944 年 1 月 31 日 – 2 月 6 日 · 馬紹爾群島瓜加林環礁",
+     30
+    ],
+    [
+     "battle",
+     "pacificWarAtlas",
      "bat_pw_guadalcanal_1942",
      "瓜達康納爾島戰役",
      "1942 年 8 月 7 日 – 1943 年 2 月 7 日 · 英屬所羅門群島瓜達康納爾島",
@@ -3381,6 +3397,14 @@
     ],
     [
      "battle",
+     "pacificWarAtlas",
+     "bat_pw_peleliu_1944",
+     "貝里琉戰役",
+     "1944 年 9 月 15 日 – 11 月 27 日 · 帛琉群島貝里琉島",
+     30
+    ],
+    [
+     "battle",
      "europeWarAtlas",
      "bat_ew_battle_of_france_1940",
      "法國戰役",
@@ -3409,22 +3433,6 @@
      "bat_pw_wake_1941",
      "威克島戰役",
      "1941 年 12 月 8 日 – 12 月 23 日 · 威克島",
-     30
-    ],
-    [
-     "battle",
-     "europeWarAtlas",
-     "bat_ew_battle_of_berlin_1945",
-     "柏林戰役",
-     "1945 年 4 月 16 日 – 5 月 2 日 · 柏林",
-     30
-    ],
-    [
-     "battle",
-     "pacificWarAtlas",
-     "bat_pw_kokoda_1942",
-     "科科達小徑戰役",
-     "1942 年 7 月 21 日 – 11 月 16 日 · 巴布亞領地科科達小徑",
      30
     ]
    ],
@@ -5798,6 +5806,14 @@
     ],
     [
      "event",
+     "pacificWarAtlas",
+     "evt_pw_cairo_declaration_1943",
+     "開羅會議與開羅宣言",
+     "1943 年 11 月 22 日 – 12 月 1 日 · 開羅",
+     0
+    ],
+    [
+     "event",
      "republicModern",
      "evt_1924_whampoa_academy",
      "黃埔陸軍軍官學校成立",
@@ -8075,6 +8091,14 @@
     [
      "battle",
      "pacificWarAtlas",
+     "bat_pw_kwajalein_1944",
+     "瓜加林戰役",
+     "1944 年 1 月 31 日 – 2 月 6 日 · 馬紹爾群島瓜加林環礁",
+     30
+    ],
+    [
+     "battle",
+     "pacificWarAtlas",
      "bat_pw_guadalcanal_1942",
      "瓜達康納爾島戰役",
      "1942 年 8 月 7 日 – 1943 年 2 月 7 日 · 英屬所羅門群島瓜達康納爾島",
@@ -8114,26 +8138,18 @@
     ],
     [
      "battle",
+     "pacificWarAtlas",
+     "bat_pw_peleliu_1944",
+     "貝里琉戰役",
+     "1944 年 9 月 15 日 – 11 月 27 日 · 帛琉群島貝里琉島",
+     30
+    ],
+    [
+     "battle",
      "europeWarAtlas",
      "bat_ew_battle_of_france_1940",
      "法國戰役",
      "1940 年 5 月 10 日 – 6 月 22 日 · 低地國與法國",
-     30
-    ],
-    [
-     "battle",
-     "republicModern",
-     "bat_guningtou_1949",
-     "金門古寧頭戰役 (保衛臺灣奠定分治第一仗)",
-     "1949 · 金門縣金寧鄉古寧頭、嚨口海岸",
-     30
-    ],
-    [
-     "battle",
-     "pacificWarAtlas",
-     "bat_pw_wake_1941",
-     "威克島戰役",
-     "1941 年 12 月 8 日 – 12 月 23 日 · 威克島",
      30
     ]
    ],
@@ -10491,6 +10507,14 @@
     ],
     [
      "event",
+     "pacificWarAtlas",
+     "evt_pw_cairo_declaration_1943",
+     "開羅會議與開羅宣言",
+     "1943 年 11 月 22 日 – 12 月 1 日 · 開羅",
+     0
+    ],
+    [
+     "event",
      "republicModern",
      "evt_1924_whampoa_academy",
      "黃埔陸軍軍官學校成立",
@@ -12784,6 +12808,14 @@
     [
      "battle",
      "pacificWarAtlas",
+     "bat_pw_kwajalein_1944",
+     "瓜加林戰役",
+     "1944 年 1 月 31 日 – 2 月 6 日 · 馬紹爾群島瓜加林環礁",
+     30
+    ],
+    [
+     "battle",
+     "pacificWarAtlas",
      "bat_pw_guadalcanal_1942",
      "瓜達康納爾島戰役",
      "1942 年 8 月 7 日 – 1943 年 2 月 7 日 · 英屬所羅門群島瓜達康納爾島",
@@ -12803,6 +12835,14 @@
      "bat_ew_battle_of_crete_1941",
      "克里特島戰役",
      "1941 年 5 月 20 日 – 6 月 1 日 · 克里特島",
+     30
+    ],
+    [
+     "battle",
+     "pacificWarAtlas",
+     "bat_pw_peleliu_1944",
+     "貝里琉戰役",
+     "1944 年 9 月 15 日 – 11 月 27 日 · 帛琉群島貝里琉島",
      30
     ],
     [
@@ -12827,22 +12867,6 @@
      "bat_tw_guningtou_1949",
      "金門古寧頭戰役 (保衛臺灣穩定海峽第一仗)",
      "1949 · 金門縣金寧鄉古寧頭海灘",
-     30
-    ],
-    [
-     "battle",
-     "pacificWarAtlas",
-     "bat_pw_wake_1941",
-     "威克島戰役",
-     "1941 年 12 月 8 日 – 12 月 23 日 · 威克島",
-     30
-    ],
-    [
-     "battle",
-     "europeWarAtlas",
-     "bat_ew_battle_of_berlin_1945",
-     "柏林戰役",
-     "1945 年 4 月 16 日 – 5 月 2 日 · 柏林",
      30
     ]
    ],

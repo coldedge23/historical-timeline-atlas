@@ -2801,6 +2801,17 @@
    "尼米茲": "pacificWarAtlas:fig_pw_nimitz",
    "海爾賽": "pacificWarAtlas:fig_pw_halsey",
    "密碼破譯": null
+  },
+  "pacificWarAtlas>evt_pw_cairo_declaration_1943": {
+   "羅斯福": "europeWarAtlas:fig_ew_roosevelt",
+   "邱吉爾": "europeWarAtlas:fig_ew_churchill",
+   "蔣中正": "republicModern:fig_chiang_kaishek",
+   "開羅宣言": null
+  },
+  "pacificWarAtlas>evt_pw_tojo_cabinet_resigns_1944": {
+   "東條英機": "japanAtlas:fig_jp_tojo_hideki",
+   "小磯國昭": null,
+   "塞班島": null
   }
  }
 }

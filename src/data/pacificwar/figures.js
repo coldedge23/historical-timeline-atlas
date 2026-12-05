@@ -104,4 +104,18 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     shortBio: '澳洲陸軍將領，1942 至 1945 年任澳洲陸軍總司令與盟軍西南太平洋地面部隊總司令，是唯一晉升陸軍元帥的澳洲人。生於新南威爾斯殖民地沃加沃加，1951 年 5 月 27 日死於維多利亞州海德堡。',
     source: wikipediaFigure('Thomas Blamey', 1379823205, 'Born 24 January 1884, Wagga Wagga, Colony of New South Wales — Died 27 May 1951, Heidelberg, Victoria'),
   }),
+  // 第 3 批：跳島推進（2026-12-05）。霍蘭·史密斯的間隔號用「·」，和日本文明硫磺島戰役的指揮官欄一致；
+  // 不寫成「史密斯」：二戰歐洲德國投降事件的標籤「史密斯」是代表盟軍最高統帥簽字的另一人。
+  figure({
+    id: 'fig_pw_ozawa_jisaburo', name: '小澤治三郎', faction: 'axis', role: '日本海軍將領',
+    birth: '1886', death: '1966', birthDeathDisplay: '1886 年 10 月 2 日 – 1966 年 11 月 9 日', birthplace: '日本宮崎縣兒湯郡',
+    shortBio: '日本海軍將領，菲律賓海海戰時任第一機動艦隊司令長官，戰爭末期任聯合艦隊司令長官。生於宮崎縣兒湯郡，1966 年 11 月 9 日去世。',
+    source: wikipediaFigure('Jisaburō Ozawa', 1379820959, 'Born October 2, 1886, Koyu District, Miyazaki — Died November 9, 1966, Japan'),
+  }),
+  figure({
+    id: 'fig_pw_holland_smith', name: '霍蘭·史密斯', faction: 'allies', role: '美國陸戰隊將領',
+    birth: '1882', death: '1967', birthDeathDisplay: '1882 年 4 月 20 日 – 1967 年 1 月 12 日', birthplace: '美國阿拉巴馬州哈奇楚比',
+    shortBio: '美國陸戰隊將領，指揮第 5 兩棲部隊參與塔拉瓦、瓜加林、塞班等登陸作戰，有時被稱為現代美國兩棲作戰之父。生於阿拉巴馬州哈奇楚比，1967 年 1 月 12 日死於加州聖地牙哥。',
+    source: wikipediaFigure('Holland Smith', 1379816946, 'Born April 20, 1882, Hatchechubbee, Alabama — Died January 12, 1967, San Diego, California'),
+  }),
 ];

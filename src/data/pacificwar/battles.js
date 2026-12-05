@@ -144,6 +144,59 @@ const WP_BISMARCK = wikipedia('Battle of the Bismarck Sea', 1382437639,
   + '損失：日方運輸船 8 艘、驅逐艦 4 艘沉沒，戰鬥機 15 架（和 Anzac Portal 的約 50 至 60 架不同，兩說並列），2,890 人以上死亡；盟軍轟炸機 2 架、戰鬥機 4 架，13 人陣亡',
   ['defender.casualtiesEstimate']);
 
+// 階段 2 第 3 批（跳島推進，2026-12-05 查閱）。NHHC 的 H-Gram 是 NHHC 主任撰寫的官方史稿，列為主要來源。
+const HGRAM = 'https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/';
+const hgram = (title, path, claimScope, claims) => ({ title: `Naval History and Heritage Command: ${title}`, url: HGRAM + path, ...REVIEWED, claimScope, claims });
+
+const NHHC_TARAWA = nhhc('Tarawa: Breaking into the Gilberts', '1943/tarawa.html',
+  '陸戰隊第 2 師 11 月 20 日在貝提歐島北岸（潟湖側）登陸，潮水使後續登陸艇擱淺在礁盤外；23 日島上有組織的抵抗結束，環礁其他島嶼 28 日肅清。'
+  + '戰鬥中陸戰隊 1,009 人陣亡、2,101 人受傷；護航航艦利斯康灣號遭日軍潛艦擊沉，646 人死亡。日軍守備部隊 4,690 人死亡，17 名士兵與 129 名勞工被俘',
+  ['startDate', 'endDate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const NHHC_TARAWA_LANDINGS = nhhc('Tarawa Landings and Combat Operations, 20–23 November 1943', '1943/tarawa/tarawa-landings.html',
+  '照片說明：第 5 兩棲部隊地面部隊指揮官霍蘭·史密斯少將與陸戰隊第 2 師師長朱利安·史密斯少將視察貝提歐島', ['attacker.commanders']);
+const WP_TARAWA = wikipedia('Battle of Tarawa', 1388964706,
+  '資訊框日期 20–23 November 1943。指揮官列美方史普魯恩斯、特納、霍蘭·史密斯、朱利安·史密斯等，日方柴崎惠次（戰死）。'
+  + '兵力：美方 35,000 人（陸戰隊 18,000 人）；日方守軍 2,636 人與建設勞工 2,200 人（朝鮮人 1,200、日本人 1,000）、戰車 14 輛。損失：美國海軍 687 人死亡',
+  ['defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate']);
+
+const HGRAM_KWAJALEIN = hgram('H-Gram 026-1, Operation Flintlock—The Invasion of Kwajalein, 31 January 1944 (Samuel J. Cox)', 'h-gram-026/h-026-1.html',
+  '1944 年 1 月 31 日北部攻擊部隊開始讓陸戰隊第 4 師（施密特少將）登陸羅伊—那慕爾，2 月 2 日羅伊—那慕爾肅清；南部陸軍第 7 步兵師 2 月 1 日登陸瓜加林島，激戰持續到 2 月 6 日。'
+  + '兩棲部隊由特納指揮。整個作戰美軍 372 人陣亡（羅伊—那慕爾 195、南部 177）；羅伊—那慕爾的日軍守軍 3,563 人只有 91 人被俘，南部守軍 5,112 人只有 174 人被俘',
+  ['startDate', 'endDate', 'attacker.commanders', 'attacker.casualtiesEstimate', 'defender.forcesEstimate', 'defender.casualtiesEstimate']);
+const WP_KWAJALEIN = wikipedia('Battle of Kwajalein', 1389575431,
+  '資訊框日期 31 January – 3 February 1944（本模組採 NHHC：瓜加林島的戰鬥持續到 2 月 6 日）。指揮官列美方特納、霍蘭·史密斯、施密特、科利特等，日方秋山門造（戰死）等。'
+  + '兵力：美方 46,670 人；日方瓜加林約 5,000、羅伊—那慕爾約 3,000 人。損失：美方瓜加林 142 人陣亡、羅伊—那慕爾 206 人陣亡；日方瓜加林 4,300 人、羅伊—那慕爾 3,500 人陣亡',
+  ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.casualtiesEstimate']);
+
+const NHHC_SAIPAN = nhhc('Operation Forager: The Battle of Saipan', '1944/saipan.html',
+  '標題期間 15 June–9 July 1944：6 月 15 日陸戰隊第 2、第 4 師登陸，7 月 9 日宣告塞班島肅清。日軍原有約 15,000 人，再增援 13,000 人。'
+  + '第 5 兩棲部隊指揮官霍蘭·史密斯中將、第 5 艦隊司令史普魯恩斯、兩棲與攻擊部隊指揮官特納共同決策。美軍傷亡 26,000 人，其中 5,000 人死亡；'
+  + '22,000 名日本、沖繩、朝鮮、查莫羅等平民死於屠殺、自殺或交戰。日本的「絕對國防圈」被突破，B-29 可由此轟炸東京',
+  ['startDate', 'endDate', 'attacker.commanders', 'attacker.casualtiesEstimate']);
+const WP_SAIPAN = wikipedia('Battle of Saipan', 1385748477,
+  '資訊框日期 15 June – 9 July 1944。指揮官列美方尼米茲、史普魯恩斯、特納、霍蘭·史密斯，日方小畑英良、齋藤義次（自殺）、南雲忠一（自殺）。'
+  + '兵力：美方攻擊部隊 71,034 人；日方陸軍 25,469、海軍 6,160，共 31,629 人。損失：日方 25,144 人以上死亡（至 8 月 15 日掩埋）、1,810 人被俘；平民死亡 8,000 至 10,000 人',
+  ['defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'defender.casualtiesEstimate']);
+
+const NHHC_PHILIPPINE_SEA = nhhc('The Battle of the Philippine Sea', '1944/battle-philippine-sea.html',
+  '標題期間 19–20 June 1944：美國第 58 特遣艦隊（快速航艦部隊）與日本航艦部隊在塞班島以西數百海里的海域交戰，主要是空戰；20 日晚日本海軍航空兵力與聯合艦隊航艦部隊遭到摧毀',
+  ['startDate', 'endDate']);
+const NHHC_TURKEY_SHOOT = nhhc('"The Great Marianas Turkey Shoot" (Guy J. Nasuti)', '1944/battle-philippine-sea/turkey-shoot.html',
+  '小澤治三郎中將奉命執行「阿號作戰」，9 艘航艦搭載 440 架飛機、兵力 30,000 人；史普魯恩斯麾下由米契爾中將指揮的第 58 特遣艦隊有 15 艘航艦、905 架飛機、近 100,000 人。'
+  + '旗艦大鳳號遭潛艦雷擊後爆炸沉沒，1,650 人隨艦喪生；翔鶴號被美國潛艦 Cavalla 號擊沉；20 日傍晚美機攻擊，飛鷹號沉沒、250 人喪生，瑞鶴、隼鷹、千代田重創',
+  ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate']);
+const WP_PHILIPPINE_SEA = wikipedia('Battle of the Philippine Sea', 1383071459,
+  '資訊框日期 19–20 June 1944。損失：美方戰艦 1 艘受損、飛機 123 架、109 人死亡；日方艦隊航艦 2 艘、輕航艦 1 艘、油輪 2 艘沉沒，飛機 550–645 架，估計 2,987 人死亡',
+  ['attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+
+const NHHC_PELELIU = nhhc('Operation Stalemate II: The Battle of Peleliu', '1944/peleliu.html',
+  '標題期間 15 September–27 November 1944：陸戰隊第 1 師（師長魯珀特斯少將）9 月 15 日登陸，陸軍第 81 步兵師支援，10 月 20 日接替陸戰隊，11 月 27 日宣告肅清。'
+  + '美軍 1,544 人陣亡、6,843 人受傷；日軍近 11,000 人死亡，只有 301 人被俘。日軍改採縱深防禦，以烏穆爾布羅戈山區的坑道陣地拖延並大量殺傷美軍',
+  ['startDate', 'endDate', 'attacker.commanders', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const WP_PELELIU = wikipedia('Battle of Peleliu', 1386484018,
+  '資訊框日期 15 September – 27 November 1944。指揮官列美方魯珀特斯、蓋格等，日方井上貞衛、中川州男（自殺）等。兵力：美方 47,561 人；日方南帛琉群島 12,393 人，其中貝里琉與恩格塞布斯約 10,900 人',
+  ['defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate']);
+
 const side = (factionName, faction, commanders, forcesEstimate, casualtiesEstimate) => ({ factionName, faction, commanders, forcesEstimate, casualtiesEstimate });
 const cmd = (name, title) => ({ name, title });
 const pair = (attacker, defender) => ({
@@ -401,5 +454,99 @@ export const PACIFICWAR_BATTLES = [
     strategicOutcome: '日軍從拉包爾經海路增援萊城的船團遭殲滅',
     significance: '麥克阿瑟稱之為「決定性的空中交戰」；Anzac Portal 稱之為西南太平洋區域的關鍵戰役之一',
     relatedBattleIds: [], sources: [DVA_BISMARCK, WP_BISMARCK],
+  },
+  {
+    id: 'bat_pw_tarawa_1943', name: '塔拉瓦戰役', year: 1943, startDate: '1943-11-20', endDate: '1943-11-23',
+    scale: 'battle', modes: ['amphibious'], theaters: ['central'],
+    locationAncient: '吉爾伯特群島塔拉瓦環礁貝提歐島', locationModern: '吉里巴斯塔拉瓦環礁貝提歐島',
+    coordinates: [172.93, 1.35],
+    summary: '美軍進攻吉爾伯特群島（電流行動），陸戰隊第 2 師在塔拉瓦環礁的貝提歐島登陸。潮水使後續登陸艇擱淺在礁盤外，官兵只能涉水數百碼上岸，傷亡慘重。'
+      + '激戰三天後，島上有組織的抵抗在 11 月 23 日結束，日軍守備部隊幾乎全數戰死。',
+    attacker: side('美國', 'allies', [cmd('霍蘭·史密斯', '第 5 兩棲部隊地面部隊指揮官'), cmd('朱利安·史密斯', '陸戰隊第 2 師師長')],
+      '35,000 人（陸戰隊 18,000 人）',
+      '陸戰隊 1,009 人陣亡、2,101 人受傷；護航航艦利斯康灣號遭潛艦擊沉，646 人死亡'),
+    defender: side('日本', 'axis', [cmd('柴崎惠次', '塔拉瓦守備部隊指揮官，戰死')],
+      '守軍 2,636 人與建設勞工 2,200 人（朝鮮人 1,200、日本人 1,000）；戰車 14 輛',
+      '4,690 人死亡（含勞工）；17 名士兵與 129 名朝鮮勞工被俘'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美軍攻佔貝提歐島，日軍守備部隊幾乎全滅',
+    strategicOutcome: '美軍取得進攻馬紹爾群島的跳板，並確保與夏威夷之間的交通線（NHHC）',
+    significance: '美軍傷亡之高出乎官兵與美國民眾意料（NHHC）；尼米茲下令全面檢討，教訓用在之後的瓜加林登陸（H-Gram 026-1）',
+    relatedBattleIds: [], sources: [NHHC_TARAWA, NHHC_TARAWA_LANDINGS, { ...HGRAM_KWAJALEIN, claims: [] }, WP_TARAWA],
+  },
+  {
+    id: 'bat_pw_kwajalein_1944', name: '瓜加林戰役', year: 1944, startDate: '1944-01-31', endDate: '1944-02-06',
+    scale: 'battle', modes: ['amphibious'], theaters: ['central'],
+    locationAncient: '馬紹爾群島瓜加林環礁', locationModern: '馬紹爾群島瓜加林環礁',
+    coordinates: [167.73, 8.72],
+    locationNote: '戰鬥分在環礁北端的羅伊—那慕爾與南端的瓜加林島，地圖座標取維基百科資訊框的位置',
+    summary: '美軍進攻馬紹爾群島（燧發槍行動），同時攻擊瓜加林環礁南北兩端：陸戰隊第 4 師登陸北端的羅伊—那慕爾，陸軍第 7 步兵師登陸南端的瓜加林島。'
+      + '美軍運用塔拉瓦的教訓，先由水下爆破隊偵察海灘、以兩棲車越過礁盤，傷亡遠低於塔拉瓦。',
+    attacker: side('美國', 'allies', [cmd('特納', '兩棲部隊指揮官'), cmd('霍蘭·史密斯', '第 5 兩棲部隊地面部隊指揮官'), cmd('施密特', '陸戰隊第 4 師師長')],
+      '46,670 人', '372 人陣亡（羅伊—那慕爾 195、南部 177）'),
+    defender: side('日本', 'axis', [cmd('秋山門造', '瓜加林守備部隊指揮官，戰死')],
+      '羅伊—那慕爾 3,563 人、南部 5,112 人（NHHC）',
+      '羅伊—那慕爾只有 91 人、南部只有 174 人被俘，其餘幾乎全數戰死（維基百科資訊框：陣亡約 7,800 人）'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美軍攻佔瓜加林環礁',
+    strategicOutcome: '美軍取得馬紹爾群島的主要基地，繼續向中太平洋推進',
+    significance: 'H-Gram 026-1 認為塔拉瓦的教訓在此付諸實行，證明尼米茲直取瓜加林的決定正確；日軍也因此改採內陸坑道防禦',
+    relatedBattleIds: [], sources: [HGRAM_KWAJALEIN, WP_KWAJALEIN],
+  },
+  {
+    id: 'bat_pw_saipan_1944', name: '塞班島戰役', year: 1944, startDate: '1944-06-15', endDate: '1944-07-09',
+    scale: 'battle', modes: ['amphibious', 'land'], theaters: ['central'],
+    locationAncient: '馬里亞納群島塞班島', locationModern: '美國北馬里亞納群島塞班島',
+    coordinates: [145.75, 15.18],
+    summary: '美軍進攻馬里亞納群島（征糧者行動），6 月 15 日陸戰隊第 2、第 4 師在塞班島登陸，日軍守備部隊頑強抵抗，7 月 9 日美軍宣告肅清全島。'
+      + '島上大量平民死於交戰、日軍殺害或自殺，NHHC 記約 22,000 人，維基百科資訊框記 8,000 至 10,000 人。',
+    attacker: side('美國', 'allies', [cmd('史普魯恩斯', '第 5 艦隊司令'), cmd('特納', '兩棲與攻擊部隊指揮官'), cmd('霍蘭·史密斯', '第 5 兩棲部隊指揮官')],
+      '攻擊部隊 71,034 人', '傷亡 26,000 人，其中 5,000 人死亡'),
+    defender: side('日本', 'axis', [cmd('齋藤義次', '塞班島陸軍守備部隊指揮官，自殺'), cmd('南雲忠一', '中部太平洋方面艦隊司令長官，自殺')],
+      '陸軍 25,469 人、海軍 6,160 人，共 31,629 人',
+      '25,144 人以上死亡（至 8 月 15 日掩埋）、1,810 人被俘'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美軍佔領塞班島',
+    strategicOutcome: '日本的「絕對國防圈」被突破，B-29 轟炸機可由此轟炸東京（NHHC）；東條內閣隨後總辭',
+    significance: 'NHHC 稱之為當時美國對日作戰中最大膽、也最令人不安的行動',
+    relatedBattleIds: ['bat_pw_philippine_sea_1944'], sources: [NHHC_SAIPAN, WP_SAIPAN],
+  },
+  {
+    id: 'bat_pw_philippine_sea_1944', name: '菲律賓海海戰', year: 1944, startDate: '1944-06-19', endDate: '1944-06-20',
+    scale: 'battle', modes: ['naval', 'air'], theaters: ['central'],
+    locationAncient: '菲律賓海（塞班島以西）', locationModern: '菲律賓海',
+    coordinates: [130, 20],
+    locationNote: '交戰海域在塞班島以西數百海里，地圖座標取維基百科條目的位置',
+    summary: '美軍登陸塞班島後，日本海軍發動「阿號作戰」，以第一機動艦隊尋求艦隊決戰。19 日日機分四波攻擊美國第 58 特遣艦隊，多被擊落（「馬里亞納獵火雞」），'
+      + '航艦大鳳號、翔鶴號也被美國潛艦擊沉；20 日傍晚美機反擊，擊沉飛鷹號。日本航艦航空兵力從此一蹶不振。日本稱馬里亞納海戰。',
+    attacker: side('日本', 'axis', [cmd('小澤治三郎', '第一機動艦隊司令長官')],
+      '航艦 9 艘、艦載機 440 架，兵力 30,000 人（NHHC）；另有岸基飛機約 300 架（維基百科資訊框）',
+      '艦隊航艦 2 艘（大鳳、翔鶴）、輕航艦 1 艘（飛鷹）、油輪 2 艘沉沒；飛機 550–645 架；估計 2,987 人死亡'),
+    defender: side('美國', 'allies', [cmd('史普魯恩斯', '第 5 艦隊司令'), cmd('米契爾', '第 58 特遣艦隊司令')],
+      '航艦 15 艘、飛機 905 架，兵力近 100,000 人',
+      '戰艦 1 艘受損、飛機 123 架、109 人死亡'),
+    ...pair('日本', '美國'),
+    victor: 'defender', victorStatement: '日本航艦部隊與海軍航空兵力遭到摧毀（NHHC）',
+    strategicOutcome: '日本無法阻止美軍佔領馬里亞納群島',
+    significance: 'NHHC 認為此役摧毀了日本海軍航空兵力的骨幹',
+    relatedBattleIds: ['bat_pw_saipan_1944'], sources: [NHHC_PHILIPPINE_SEA, NHHC_TURKEY_SHOOT, WP_PHILIPPINE_SEA],
+  },
+  {
+    id: 'bat_pw_peleliu_1944', name: '貝里琉戰役', year: 1944, startDate: '1944-09-15', endDate: '1944-11-27',
+    scale: 'battle', modes: ['amphibious', 'land'], theaters: ['central'],
+    locationAncient: '帛琉群島貝里琉島', locationModern: '帛琉貝里琉島',
+    coordinates: [134.25, 7],
+    summary: '為掩護麥克阿瑟進攻菲律賓的右翼，美軍進攻帛琉群島（僵局二號行動）。陸戰隊第 1 師 9 月 15 日登陸貝里琉，師長預言四天可以拿下，'
+      + '但日軍改採縱深防禦，以烏穆爾布羅戈山區的坑道陣地頑抗。陸軍第 81 步兵師 10 月 20 日接替陸戰隊，11 月 27 日才宣告肅清。',
+    attacker: side('美國', 'allies', [cmd('魯珀特斯', '陸戰隊第 1 師師長')],
+      '47,561 人', '1,544 人陣亡、6,843 人受傷'),
+    defender: side('日本', 'axis', [cmd('井上貞衛', '第 14 師團長'), cmd('中川州男', '貝里琉守備部隊指揮官，自殺')],
+      '南帛琉群島 12,393 人，其中貝里琉與恩格塞布斯約 10,900 人',
+      '近 11,000 人死亡，只有 301 人被俘'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美軍佔領貝里琉島',
+    strategicOutcome: '美軍取得帛琉南部，確保進攻雷伊泰的側翼（NHHC）',
+    significance: '日軍放棄灘頭決戰、改以坑道縱深防禦的轉變，在此戰中充分展現（NHHC）',
+    relatedBattleIds: [], sources: [NHHC_PELELIU, WP_PELELIU],
   },
 ];

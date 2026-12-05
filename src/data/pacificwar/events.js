@@ -49,7 +49,71 @@ const WP_VENGEANCE = {
   claims: [],
 };
 
+// 階段 2 第 3 批（2026-12-05 查閱）。
+const NDL_CAIRO = {
+  title: 'National Diet Library (Japan), Birth of the Constitution of Japan: Cairo Communiqué, December 1, 1943',
+  url: 'https://www.ndl.go.jp/constitution/e/shiryo/01/002_46shoshi.html', ...REVIEWED,
+  claimScope: '解說：羅斯福、邱吉爾、蔣中正 11 月 22 日起在開羅會議討論對日政策，會後 12 月 1 日公布《開羅宣言》（白宮新聞稿訂於美東戰時時間 12 月 1 日晚 7 時 30 分發布）。'
+    + '宣言要求日本無條件投降，剝奪日本自 1914 年以來奪取或佔領的太平洋島嶼，將滿洲、臺灣、澎湖歸還中華民國，並使朝鮮在適當時機自由獨立；其對日政策為盟國沿用並延續到《波茨坦宣言》。'
+    + '原件為美國國家檔案館國務院檔案（RG59）',
+  claims: ['date', 'endDate'],
+};
+const WP_CAIRO = {
+  title: 'Wikipedia (English): Cairo Conference',
+  url: 'https://en.wikipedia.org/w/index.php?title=Cairo_Conference&oldid=1388811224', ...REVIEWED, auxiliary: true, accessedAt: '2026-12-05',
+  claimScope: '資訊框日期 November 22–26, 1943，地點埃及開羅，與會者蔣中正、邱吉爾、羅斯福，成果為《開羅宣言》',
+  claims: [],
+};
+const KANTEI_TOJO = {
+  title: '首相官邸：歴代内閣 第40代 東條英機',
+  url: 'https://www.kantei.go.jp/jp/rekidainaikaku/040.html', ...REVIEWED,
+  claimScope: '在職期間 昭和16年10月18日～昭和19年7月22日（1941-10-18 至 1944-07-22，7 月 22 日小磯內閣成立）。頁面未寫總辭日期',
+  claims: [],
+};
+const JAWP_TOJO_CABINET = {
+  title: 'Wikipedia (日本語): 東條内閣',
+  url: 'https://ja.wikipedia.org/w/index.php?title=%E6%9D%B1%E6%A2%9D%E5%86%85%E9%96%A3&oldid=111796475', ...REVIEWED, auxiliary: true, accessedAt: '2026-12-05',
+  claimScope: '1944 年 7 月 9 日塞班島失陷後，岸信介國務大臣主張講和並拒絕辭職，造成閣內不一致；東條內閣以承擔塞班島失陷責任的形式在 7 月 18 日總辭，由小磯國昭繼任',
+  claims: ['date'],
+};
+
 export const PACIFICWAR_EVENTS = [
+  {
+    // 華夏（近現代中華）已有 evt_1943_cairo_conference「開羅會議宣告臺灣歸還中華民國」，依 P14 做法 B 另建；兩邊的時間與地點一致。
+    id: 'evt_pw_cairo_declaration_1943',
+    year: 1943,
+    date: '1943-11-22',
+    endDate: '1943-12-01',
+    title: '開羅會議與開羅宣言',
+    summary: '羅斯福、邱吉爾、蔣中正在開羅會議討論對日作戰與戰後處置，會後公布《開羅宣言》，要求日本無條件投降並歸還奪自中國的領土。',
+    detail: '會議自 11 月 22 日起在埃及開羅舉行，《開羅宣言》於 12 月 1 日公布。宣言表示三國將剝奪日本自 1914 年第一次世界大戰開始以來奪取或佔領的太平洋島嶼，'
+      + '使日本竊取於中國的領土，例如滿洲、臺灣、澎湖群島，歸還中華民國，並決定在適當時機使朝鮮自由獨立。宣言的對日政策後來由《波茨坦宣言》延續。',
+    locationNameAncient: '開羅',
+    locationNameModern: '埃及開羅',
+    coordinates: [92, 30.04],
+    locationNote: '實際地點在埃及開羅，在地圖範圍外；標在地圖西緣附近、與開羅約同緯度的代表位置',
+    faction: 'allies',
+    figureIds: ['fig_ew_roosevelt', 'fig_ew_churchill'],
+    tags: ['羅斯福', '邱吉爾', '蔣中正', '開羅宣言'],
+    sources: [NDL_CAIRO, WP_CAIRO],
+  },
+  {
+    // 日本文明已有 evt_jp_saipan_tojo_resigns_1944「塞班島失守，東條內閣總辭」（7 月 18 日），依 P14 做法 B 另建；日期一致。
+    id: 'evt_pw_tojo_cabinet_resigns_1944',
+    year: 1944,
+    date: '1944-07-18',
+    title: '東條內閣總辭',
+    summary: '塞班島失陷後，東條英機內閣因戰局惡化與閣內不一致而總辭，由小磯國昭繼任首相。',
+    detail: '1944 年 7 月 9 日塞班島失陷，美軍得以從馬里亞納群島轟炸日本本土。國務大臣岸信介主張講和並拒絕東條要求他辭職，內閣因閣內不一致，以承擔塞班島失陷責任的形式在 7 月 18 日總辭。'
+      + '首相官邸記東條的在職期間到 7 月 22 日，當天小磯國昭內閣成立。',
+    locationNameAncient: '東京',
+    locationNameModern: '日本東京',
+    coordinates: [139.75, 35.69],
+    faction: 'axis',
+    figureIds: ['fig_jp_tojo_hideki'],
+    tags: ['東條英機', '小磯國昭', '塞班島'],
+    sources: [KANTEI_TOJO, JAWP_TOJO_CABINET],
+  },
   {
     id: 'evt_pw_yamamoto_shot_down_1943',
     year: 1943,

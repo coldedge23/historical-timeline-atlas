@@ -49,6 +49,8 @@ const ANCHORS = [
   ['bat_pw_singapore_1942', 'Singapore'],
   ['evt_pw_fall_of_singapore_1942', 'Singapore'],
   ['evt_pw_doolittle_raid_1942', 'Tokyo'],
+  ['bat_pw_tarawa_1943', 'Tarawa'],
+  ['evt_pw_tojo_cabinet_resigns_1944', 'Tokyo'],
 ];
 const byId = (id) => records.find((r) => r.id === id);
 const offBy = ([lng, lat], c) => Math.hypot(lng - c.lng, lat - c.lat);
@@ -83,6 +85,29 @@ test('batch 2: Solomons and New Guinea records sit beside their anchor cities', 
   // 山本座機殘骸在布干維爾島南部：Port Moresby 以東、Honiara 西北。
   const [yX, yY] = project(byId('evt_pw_yamamoto_shot_down_1943').coordinates);
   assert.ok(yX > at('Port Moresby')[0] && yX < at('Honiara')[0] && yY < at('Honiara')[1]);
+});
+
+// 第 3 批：中太平洋的島嶼沒有同名錨點城市，查和鄰近錨點的距離與方向。
+test('batch 3: central Pacific islands sit beside their anchor cities', () => {
+  const near = [
+    ['bat_pw_saipan_1944', 'Agana', 2.5],
+    ['bat_pw_kwajalein_1944', 'Majuro', 4.5],
+  ];
+  for (const [id, name, maxDeg] of near) {
+    const r = byId(id);
+    assert.ok(r, id);
+    assert.ok(offBy(r.coordinates, city(name)) <= maxDeg, `${id} 離 ${name} 超過 ${maxDeg}°`);
+    assert.ok(offBy([r.coordinates[1], r.coordinates[0]], city(name)) > maxDeg, `${id} 座標顛倒時要抓得到`);
+  }
+  const p = (id) => project(byId(id).coordinates);
+  assert.ok(p('bat_pw_saipan_1944')[1] < at('Agana')[1], '塞班在關島以北');
+  assert.ok(p('bat_pw_kwajalein_1944')[0] < at('Majuro')[0], '瓜加林在馬久羅以西');
+  assert.ok(p('bat_pw_philippine_sea_1944')[0] < p('bat_pw_saipan_1944')[0], '菲律賓海海戰在塞班以西');
+  const [pelX] = p('bat_pw_peleliu_1944');
+  assert.ok(pelX > at('Davao')[0] && pelX < at('Agana')[0], '貝里琉在納卯以東、關島以西');
+  // 開羅的代表位置在地圖西緣附近，不能被切掉一半。
+  const [cairoX] = p('evt_pw_cairo_declaration_1943');
+  assert.ok(cairoX > 10, `開羅代表位置離西緣太近：${cairoX}`);
 });
 
 test('swapped coordinates ([lat, lng]) fail the bounds check', () => {
