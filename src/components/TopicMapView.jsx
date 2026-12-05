@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { MapPin, Swords } from './Icons.js';
 import { groupMapMarkers } from '../utils/mapMarkerGroups.js';
 
@@ -46,6 +46,34 @@ export const TopicMapView = ({
   const selectedGroup = groups.find((g) => g.members.some(isSelected));
   const selectedLabel = selectedGroup && { at: selectedGroup.at, text: nameOf(selectedGroup.members.find(isSelected)) };
   const [openKey, setOpenKey] = useState(null);
+  // 地圖實際顯示的寬度（像素／地圖單位）：手機上地圖縮到約 0.34，筆數小標依此放大，畫面上至少 12 像素寬、數字 9 像素。
+  const svgRef = useRef(null);
+  const [pxPerUnit, setPxPerUnit] = useState(1);
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const update = () => { const w = el.getBoundingClientRect().width; if (w > 0) setPxPerUnit(w / map.width); };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [map.width]);
+  // 清單寬度不超過地圖寬減 8 像素；左右位置夾在地圖範圍內，標記靠邊或地圖很窄時往內縮，不會被切掉。
+  // 上下位置依標記在地圖上半或下半，往下或往上展開。
+  const popoverStyle = ([x, y]) => {
+    const width = 'min(14rem, calc(100% - 8px))';
+    const xPct = `${(x / map.width) * 100}%`;
+    const preferred = x > map.width / 2 ? `calc(${xPct} - ${width} - 12px)` : `calc(${xPct} + 12px)`;
+    return {
+      width,
+      left: `clamp(4px, ${preferred}, calc(100% - ${width} - 4px))`,
+      top: `${y * pxPerUnit}px`, // 外框還包含地圖下方的圖例，用百分比會偏低；改用地圖實際顯示的比例換算
+      transform: y > map.height / 2 ? 'translateY(calc(-100% - 12px))' : 'translateY(12px)',
+    };
+  };
+  const badgeR = Math.max(10, 6 / pxPerUnit);
+  const badgeFont = Math.max(13, 9 / pxPerUnit);
+  const badgeOffset = badgeR + 3;
   const openGroup = groups.find((g) => g.key === openKey) || null;
   useEffect(() => { setOpenKey(null); }, [era?.id]);
   useEffect(() => {
@@ -64,7 +92,7 @@ export const TopicMapView = ({
       </div>
       <div className="flex-1 min-h-0 overflow-y-auto">
         <div className="relative">
-          <svg viewBox={map.viewBox} className="w-full h-auto block" role="group" aria-label={`${era?.name || title}地圖`}>
+          <svg ref={svgRef} viewBox={map.viewBox} className="w-full h-auto block" role="group" aria-label={`${era?.name || title}地圖`}>
             <rect x="0" y="0" width={map.width} height={map.height} fill={COLORS.sea} />
             {/* 有 coastline 的底圖（二戰太平洋）：陸地只填色，海岸線另外描邊，換日線上不畫縫線。 */}
             <path d={map.land} fill={COLORS.land} stroke={map.coastline ? 'none' : COLORS.coast} strokeWidth="1" fillRule="evenodd" strokeLinejoin="round" />
@@ -103,12 +131,6 @@ export const TopicMapView = ({
                   {hasBattle
                     ? <rect x={x - 11} y={y - 11} width="22" height="22" transform={`rotate(45 ${x} ${y})`} fill={color} stroke="#ffffff" strokeWidth="2.5" />
                     : <circle cx={x} cy={y} r="10" fill={color} stroke="#ffffff" strokeWidth="2.5" />}
-                  {members.length > 1 && (
-                    <g>
-                      <circle cx={x + 13} cy={y - 13} r="10" fill="#ffffff" stroke={color} strokeWidth="2" />
-                      <text x={x + 13} y={y - 8.5} textAnchor="middle" fontSize="13" fontWeight="bold" fill={color}>{members.length}</text>
-                    </g>
-                  )}
                 </g>
               );
             })}
@@ -135,15 +157,23 @@ export const TopicMapView = ({
               <text x={selectedLabel.at[0] + 30} y={selectedLabel.at[1] + 9} fontSize="28" fontWeight="bold" fill="#44382c"
                 stroke={COLORS.sea} strokeWidth="6" paintOrder="stroke" pointerEvents="none">{selectedLabel.text}</text>
             )}
+            {/* 筆數小標另成一層，畫在所有標記與選取名稱上面（名稱被蓋住時，全名仍在年表與詳情裡；筆數被蓋住就看不到）；筆數多的最後畫，手機上相鄰兩組的小標疊到時，大組的數字在上。 */}
+            <g pointerEvents="none">
+              {groups.filter((g) => g.members.length > 1).sort((a, b) => a.members.length - b.members.length).map(({ key, members, at: [x, y] }) => {
+                const color = members.some((m) => m.kind === 'battle') ? COLORS.battle : COLORS.event;
+                return (
+                  <g key={key}>
+                    <circle cx={x + badgeOffset} cy={y - badgeOffset} r={badgeR} fill="#ffffff" stroke={color} strokeWidth={badgeR / 5} />
+                    <text x={x + badgeOffset} y={y - badgeOffset + badgeFont * 0.35} textAnchor="middle" fontSize={badgeFont} fontWeight="bold" fill={color}>{members.length}</text>
+                  </g>
+                );
+              })}
+            </g>
           </svg>
           {openGroup && (
             <div role="dialog" aria-label={`同一地點 ${openGroup.members.length} 筆`}
-              className="absolute z-10 w-56 max-w-[80%] max-h-[55%] overflow-y-auto rounded-lg border border-[#8c7355] bg-[#fbf3e4] p-1.5 shadow-lg"
-              style={{
-                left: `${(openGroup.at[0] / map.width) * 100}%`,
-                top: `${(openGroup.at[1] / map.height) * 100}%`,
-                transform: `translate(${openGroup.at[0] > map.width / 2 ? 'calc(-100% - 12px)' : '12px'}, ${openGroup.at[1] > map.height / 2 ? 'calc(-100% - 12px)' : '12px'})`,
-              }}>
+              className="absolute z-10 max-h-[55%] overflow-y-auto rounded-lg border border-[#8c7355] bg-[#fbf3e4] p-1.5 shadow-lg"
+              style={popoverStyle(openGroup.at)}>
               <div className="flex items-center justify-between px-1.5 pb-1 text-[11px] text-[#5c4a35]">
                 <span>同一地點 {openGroup.members.length} 筆</span>
                 <button type="button" onClick={() => setOpenKey(null)} aria-label="關閉清單" className="px-1 text-[#44382c] hover:text-black">×</button>
