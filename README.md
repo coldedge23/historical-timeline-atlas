@@ -1,6 +1,6 @@
 # 歷史星圖
 
-以地圖、時間軸、人物與戰役探索華夏、臺灣、日本歷史與二戰歐洲戰場專題的純前端網站。保留古紙地圖與深色閱讀介面；本機資料不需要後端帳號。
+以地圖、時間軸、人物與戰役探索華夏、臺灣、日本歷史與二戰歐洲戰場、二戰太平洋戰場兩個專題的純前端網站。保留古紙地圖與深色閱讀介面；本機資料不需要後端帳號。
 
 ## 安裝與啟動
 
@@ -50,7 +50,7 @@ GitHub（`coldedge23/historical-timeline-atlas`）是唯一正本，每台電腦
 ### 新增歷史資料
 
 - 華夏各時期：`src/data/periods/<時期>/`（三國在 `src/data/threeKingdoms/`），內含 `events.js`、`figures.js`、`battles.js` 等。
-- 臺灣：`src/data/taiwanLensData.js`；日本：`src/data/japan/`；二戰歐洲戰場：`src/data/europewar/`（每筆數值都要有來源的 `claims` 支持，驗證器會檢查）。
+- 臺灣：`src/data/taiwanLensData.js`；日本：`src/data/japan/`；二戰歐洲戰場：`src/data/europewar/`；二戰太平洋戰場：`src/data/pacificwar/`（兩個專題每筆數值都要有來源的 `claims` 支持，驗證器會檢查；專題登記在 `src/data/topicDatasets.js`）。
 - 圖片放 `images/`。
 - 改完必跑 `npm test`。連結、年代、圖片與地圖座標檢查會在上線前擋下格式錯誤的資料；測試沒過時 Actions 不會發布，網站維持上一版。
 - 使用 AI 工具（Claude Code、Codex、Antigravity）時，它們會先讀 `AGENTS.md`，依其中的資料格式與資料誠信規則工作。換工具前先 commit。
@@ -91,7 +91,7 @@ npm test
 ## 檔案結構
 
 - `src/app.js`：狀態與導覽協調。
-- `src/civilizations/`：文明註冊清單與各文明設定（華夏、臺灣、日本、二戰歐洲戰場）；主程式只透過這裡判斷文明。新增文明見 `docs/20261108_如何新增文明_v2.md`。
+- `src/civilizations/`：文明註冊清單與各文明設定（華夏、臺灣、日本、二戰歐洲戰場、二戰太平洋戰場）；主程式只透過這裡判斷文明。新增文明見 `docs/20261205_如何新增文明_v3.md`。
 - `src/store/`：資料存取模組（總目錄、資料包、搜尋索引）。
 - `scripts/lib/app_views.mjs`：建置專用，組出各頁資料，產生資料包與比對基準。
 - `src/components/`：地圖、年表、人物／戰役頁與彈窗。
@@ -100,7 +100,7 @@ npm test
 - `scripts/`：資料生成、維護、稽核及備份工具；不要把歷史生成腳本當作日常更新入口。
 - `_backups/`：本機備份，不包含於正式發布。
 
-歷史推測、人物能力與示意疆域應以介面標示及資料來源註記解讀；沒有逐筆查核的內容不應視為學術定論。新工作請先閱讀專案交接文件（`docs/20261128_專案總結與交接手冊_v35.md`）與 `AGENTS.md`，並以現行程式與此 README 的命令為準。
+歷史推測、人物能力與示意疆域應以介面標示及資料來源註記解讀；沒有逐筆查核的內容不應視為學術定論。新工作請先閱讀專案交接文件（`docs/20261205_專案總結與交接手冊_v36.md`）與 `AGENTS.md`，並以現行程式與此 README 的命令為準。
 
 
 ## 連結修復與原始資料稽核（2026-10-30）
