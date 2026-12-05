@@ -187,8 +187,12 @@ const WP_KWAJALEIN = wikipedia('Battle of Kwajalein', 1389575431,
 const NHHC_SAIPAN = nhhc('Operation Forager: The Battle of Saipan', '1944/saipan.html',
   '標題期間 15 June–9 July 1944：6 月 15 日陸戰隊第 2、第 4 師登陸，7 月 9 日宣告塞班島肅清。日軍原有約 15,000 人，再增援 13,000 人。'
   + '第 5 兩棲部隊指揮官霍蘭·史密斯中將、第 5 艦隊司令史普魯恩斯、兩棲與攻擊部隊指揮官特納共同決策。美軍傷亡 26,000 人，其中 5,000 人死亡；'
-  + '22,000 名日本、沖繩、朝鮮、查莫羅等平民死於屠殺、自殺或交戰。日本的「絕對國防圈」被突破，B-29 可由此轟炸東京',
-  ['startDate', 'endDate', 'attacker.commanders', 'attacker.casualtiesEstimate']);
+  + '22,000 名日本、沖繩、朝鮮、查莫羅等平民死於屠殺、自殺或交戰。日本的「絕對國防圈」被突破，B-29 可由此轟炸東京。'
+  + '註腳引 Heinrichs 與 Gallicchio《Implacable Foes》：塞班島日軍 31,629 人，其中海軍戰鬥人員 6,160 人（補輔助來源第三批，2026-12-05）',
+  ['startDate', 'endDate', 'attacker.commanders', 'attacker.casualtiesEstimate', 'defender.forcesEstimate']);
+const HGRAM_FORAGER = hgram('H-Gram 032-1, Operation Forager and the Battle of Philippine Sea (Samuel J. Cox)', 'h-gram-032/h-032-1.html',
+  '南雲忠一被調任以塞班島為基地的中部太平洋方面艦隊司令長官，成為島上最資深的日本軍官；萬歲衝鋒當天，日軍指揮官齋藤中將自殺，南雲中將前一天已自殺（補輔助來源第三批，2026-12-05）',
+  ['defender.commanders']);
 const WP_SAIPAN = wikipedia('Battle of Saipan', 1385748477,
   '資訊框日期 15 June – 9 July 1944。指揮官列美方尼米茲、史普魯恩斯、特納、霍蘭·史密斯，日方小畑英良、齋藤義次（自殺）、南雲忠一（自殺）。'
   + '兵力：美方攻擊部隊 71,034 人；日方陸軍 25,469、海軍 6,160，共 31,629 人。損失：日方 25,144 人以上死亡（至 8 月 15 日掩埋）、1,810 人被俘；平民死亡 8,000 至 10,000 人',
@@ -199,8 +203,9 @@ const NHHC_PHILIPPINE_SEA = nhhc('The Battle of the Philippine Sea', '1944/battl
   ['startDate', 'endDate']);
 const NHHC_TURKEY_SHOOT = nhhc('"The Great Marianas Turkey Shoot" (Guy J. Nasuti)', '1944/battle-philippine-sea/turkey-shoot.html',
   '小澤治三郎中將奉命執行「阿號作戰」，9 艘航艦搭載 440 架飛機、兵力 30,000 人；史普魯恩斯麾下由米契爾中將指揮的第 58 特遣艦隊有 15 艘航艦、905 架飛機、近 100,000 人。'
-  + '旗艦大鳳號遭潛艦雷擊後爆炸沉沒，1,650 人隨艦喪生；翔鶴號被美國潛艦 Cavalla 號擊沉；20 日傍晚美機攻擊，飛鷹號沉沒、250 人喪生，瑞鶴、隼鷹、千代田重創',
-  ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate']);
+  + '旗艦大鳳號遭潛艦雷擊後爆炸沉沒，1,650 人隨艦喪生；翔鶴號被美國潛艦 Cavalla 號擊沉；20 日傍晚美機攻擊，飛鷹號沉沒、250 人喪生，瑞鶴、隼鷹、千代田重創。'
+  + '美方損失 123 架飛機、109 人死亡；戰艦南達科他號被炸，損傷不大（補輔助來源第三批，2026-12-05）',
+  ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
 const WP_PHILIPPINE_SEA = wikipedia('Battle of the Philippine Sea', 1383071459,
   '資訊框日期 19–20 June 1944。損失：美方戰艦 1 艘受損、飛機 123 架、109 人死亡；日方艦隊航艦 2 艘、輕航艦 1 艘、油輪 2 艘沉沒，飛機 550–645 架，估計 2,987 人死亡',
   ['attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
@@ -280,6 +285,9 @@ const NHHC_OKINAWA_OVERVIEW = nhhc('Battle of Okinawa: Historic Overview & Impor
   '巴克納中將的第 10 軍團（陸軍第 7、96 師與陸戰隊第 1、6 師）4 月 1 日在沖繩西岸登陸，未遇抵抗；之後在首里防線傷亡慘重。'
   + '大和號率輕巡洋艦矢矧與 8 艘驅逐艦 6 日出擊，7 日遭米契爾的艦載機攻擊沉沒。海軍因神風特攻有近 5,000 人死亡、同數受傷，36 艘艦艇沉沒、350 艘以上受損，是海軍在二戰中代價最高的一戰',
   ['attacker.commanders', 'attacker.casualtiesEstimate']);
+const HGRAM_OKINAWA_VICTORY = hgram('H-Gram 049-1, Victory at Okinawa (Samuel J. Cox)', 'h-gram-049/h-049-1.html',
+  '沖繩日軍指揮官牛島滿中將 1945 年 6 月 19 日發出訣別電，6 月 22 日與參謀長自殺。頁面另記多達 110,000 名日軍與沖繩輔助人員戰死、最後只有 106 名日軍與 238 名沖繩輔助人員投降、多達 150,000 名沖繩平民死亡，和本戰役現有的日方損失不同，只供核對（補輔助來源第三批，2026-12-05）',
+  ['defender.commanders']);
 const WP_OKINAWA = wikipedia('Battle of Okinawa', 1389461024,
   '資訊框日期 1 April – 22 June 1945。指揮官列美方尼米茲、巴克納（陣亡）、史普魯恩斯、米契爾等，日方第 32 軍牛島滿（自殺）、長勇、八原博通等。兵力：美方第 10 軍團約 541,000 人（戰鬥部隊約 183,000 人，增至約 250,000 人）；'
   + '日方約 76,000 名以上士兵與約 40,000 名以上沖繩徵召人員與防衛隊。損失：日方 94,136 名軍人死亡（各種原因），7,401 人被俘（至 6 月 30 日）；平民 40,000–150,000 人死亡',
@@ -617,7 +625,7 @@ export const PACIFICWAR_BATTLES = [
     victor: 'attacker', victorStatement: '美軍佔領塞班島',
     strategicOutcome: '日本的「絕對國防圈」被突破，B-29 轟炸機可由此轟炸東京（NHHC）；東條內閣隨後總辭',
     significance: 'NHHC 稱之為當時美國對日作戰中最大膽、也最令人不安的行動',
-    relatedBattleIds: ['bat_pw_philippine_sea_1944'], sources: [NHHC_SAIPAN, WP_SAIPAN],
+    relatedBattleIds: ['bat_pw_philippine_sea_1944'], sources: [NHHC_SAIPAN, HGRAM_FORAGER, WP_SAIPAN],
   },
   {
     id: 'bat_pw_philippine_sea_1944', name: '菲律賓海海戰', year: 1944, startDate: '1944-06-19', endDate: '1944-06-20',
@@ -753,6 +761,6 @@ export const PACIFICWAR_BATTLES = [
     victor: 'attacker', victorStatement: '美軍佔領沖繩本島',
     strategicOutcome: '美軍取得進攻日本本土的前進基地，可以對日本本土進行戰略轟炸與封鎖（NHHC）',
     significance: 'NHHC 稱之為二戰最慘烈的戰役之一，也是美國海軍在二戰中代價最高的一戰；海軍陣亡人數首次超過受傷人數',
-    relatedBattleIds: [], sources: [NHHC_OKINAWA, NHHC_OKINAWA_OVERVIEW, WP_OKINAWA],
+    relatedBattleIds: [], sources: [NHHC_OKINAWA, NHHC_OKINAWA_OVERVIEW, HGRAM_OKINAWA_VICTORY, WP_OKINAWA],
   },
 ];
