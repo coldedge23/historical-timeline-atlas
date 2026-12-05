@@ -1,0 +1,111 @@
+{
+  "source": "Natural Earth v5.1.2 ne_50m_populated_places_simple.geojson",
+  "sha256": "8e70756b39fae9bcdc1e332bfc510c024c5edd3a13203ffd20092ee37b61d978",
+  "cities": [
+    {
+      "name": "Tokyo",
+      "lng": 139.749462,
+      "lat": 35.686963
+    },
+    {
+      "name": "Manila",
+      "lng": 120.980271,
+      "lat": 14.606105
+    },
+    {
+      "name": "Singapore",
+      "lng": 103.853875,
+      "lat": 1.294979
+    },
+    {
+      "name": "Jakarta",
+      "lng": 106.827492,
+      "lat": -6.172472
+    },
+    {
+      "name": "Port Moresby",
+      "lng": 147.192504,
+      "lat": -9.464708
+    },
+    {
+      "name": "Darwin",
+      "lng": 130.850039,
+      "lat": -12.425354
+    },
+    {
+      "name": "Naha",
+      "lng": 127.672972,
+      "lat": 26.207172
+    },
+    {
+      "name": "Hong Kong",
+      "lng": 114.183064,
+      "lat": 22.306927
+    },
+    {
+      "name": "Rabaul",
+      "lng": 152.143431,
+      "lat": -4.20549
+    },
+    {
+      "name": "Honiara",
+      "lng": 159.949766,
+      "lat": -9.437994
+    },
+    {
+      "name": "Agana",
+      "lng": 144.750017,
+      "lat": 13.470016
+    },
+    {
+      "name": "Tarawa",
+      "lng": 173.017571,
+      "lat": 1.338188
+    },
+    {
+      "name": "Majuro",
+      "lng": 171.38,
+      "lat": 7.103004
+    },
+    {
+      "name": "Taipei",
+      "lng": 121.568333,
+      "lat": 25.035833
+    },
+    {
+      "name": "Hiroshima",
+      "lng": 132.440967,
+      "lat": 34.389781
+    },
+    {
+      "name": "Nagasaki",
+      "lng": 129.885033,
+      "lat": 32.764988
+    },
+    {
+      "name": "Davao",
+      "lng": 125.62805,
+      "lat": 7.111963
+    },
+    {
+      "name": "Kuala Lumpur",
+      "lng": 101.688699,
+      "lat": 3.139797
+    },
+    {
+      "name": "Bangkok",
+      "lng": 100.514699,
+      "lat": 13.751945
+    },
+    {
+      "name": "Hanoi",
+      "lng": 105.848068,
+      "lat": 21.035273
+    },
+    {
+      "name": "Surabaya",
+      "lng": 112.748887,
+      "lat": -7.24729
+    }
+  ]
+}

@@ -140,7 +140,8 @@ test('battle phases: every pack carries its phases; old packs keep the values mo
   for (const [pageId, info] of Object.entries(catalog.packs)) {
     const pack = JSON.parse(built.files[info.file]);
     assert.deepEqual(pack.battlePhases, battlePhasesFor(pageId), pageId);
-    assert.equal('battleTaxonomy' in pack, pageId === EUROPEWAR_PAGE_ID, pageId);
+    // 專題（二戰歐洲、二戰太平洋）的資料包才有戰場分類。
+    assert.equal('battleTaxonomy' in pack, [EUROPEWAR_PAGE_ID, 'pacificWarAtlas'].includes(pageId), pageId);
   }
   assert.equal(battlePhasesFor('noSuchPage'), BATTLE_PHASES.threeKingdoms);
   const byYear = { min: 1939, max: 1940 }, byEra = { eraId: 'ewar_blitz' };

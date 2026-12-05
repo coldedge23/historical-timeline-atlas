@@ -1,7 +1,8 @@
-// Rules only the WWII Europe module follows (plan docs/20261108_二戰歐洲戰場模組規劃_v8.md, sections 4 and 9.5):
+// Rules only topic modules follow (WWII Europe plan docs/20261108_二戰歐洲戰場模組規劃_v8.md, sections 4 and 9.5):
 // dates, structured source claims, battle classification, participants and related battles.
 // Pure: returns [{ rule, detail }] for one record. Used by scripts/validate_history_data.mjs and tests.
 import { dateProblems } from '../../src/utils/datedRecords.js';
+import { unwrapLng } from '../../src/utils/equirectangularProjection.js';
 
 const fieldValue = (record, path) => path.split('.').reduce((v, key) => v?.[key], record);
 // A value counts as filled unless it is empty or still 待考; filled values need a source whose claims list the field.
@@ -39,5 +40,9 @@ export function strictProblems(strict, kind, record, battles = []) {
   return out;
 }
 
-// Whether [lng, lat] lies inside the map bounds { minLng, maxLng, minLat, maxLat }.
-export const insideBounds = ([lng, lat], b) => lng >= b.minLng && lng <= b.maxLng && lat >= b.minLat && lat <= b.maxLat;
+// Whether [lng, lat] lies inside the map bounds { minLng, maxLng, minLat, maxLat }. A maxLng above 180 means the map
+// crosses the antimeridian: negative longitudes are compared after adding 360 (WWII Pacific plan v3, section 7.2).
+export const insideBounds = ([lng, lat], b) => {
+  const x = unwrapLng(lng, b);
+  return x >= b.minLng && x <= b.maxLng && lat >= b.minLat && lat <= b.maxLat;
+};

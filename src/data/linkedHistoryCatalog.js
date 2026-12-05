@@ -36,8 +36,16 @@ export const LINKED_TAIWAN_EVENTS = byId.taiwanLens.events;
 export const LINKED_JAPAN_EVENTS = byId.japanAtlas.events;
 export const LINKED_JAPAN_FIGURES = byId.japanAtlas.figures;
 // Topics (src/data/topicDatasets.js) keyed by civ, in list order: the topic's description with its linked records.
+// refFigures are figures homed in another pack; they join the topic's figure list and the build writes them as
+// reference copies (scripts/build_data_packs.mjs, ref). A ref may name the faction the copy shows on the topic page
+// (the topic's own faction ids, src/data/factionConfig.js); the home record keeps its own faction.
+const refFigure = ({datasetId,id,faction})=>{
+  const figure = byId[datasetId]?.figures.find(f=>f.id===id);
+  if (!figure) throw new Error(`專題參照的人物不存在：${datasetId}/${id}`);
+  return faction ? {...figure, faction} : figure;
+};
 export const LINKED_TOPICS = Object.fromEntries(TOPIC_DATASETS.map(topic=>[topic.civ, {...topic,
-  events:byId[topic.pageId].events, figures:byId[topic.pageId].figures, battles:byId[topic.pageId].battles}]));
+  events:byId[topic.pageId].events, figures:[...byId[topic.pageId].figures, ...(topic.refFigures||[]).map(refFigure)], battles:byId[topic.pageId].battles}]));
 const uniqueById = records => [...new Map(records.map(record=>[record.id,record])).values()];
 // First catalog wins for duplicates, consistent with the original pool.
 export const ALL_LINKED_FIGURES = HISTORY_LINK_GRAPH.datasets.flatMap(dataset=>dataset.figures).filter((figure,index,all)=>all.findIndex(other=>other.id===figure.id)===index);

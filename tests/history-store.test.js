@@ -218,6 +218,8 @@ const KNOWN_DIRECT_DATA_IMPORTS = [
   'src/components/FigureModal.js ../data/factionConfig.js',
   'src/components/FiguresView.js ../data/factionConfig.js',
   'src/components/HistoricalAtlasMap.jsx ../data/threeKingdoms/chinaMapData.js',
+  'src/components/PacificWarAtlasMap.jsx ../data/pacificwar/pacificWarMapCities.js',
+  'src/components/PacificWarAtlasMap.jsx ../data/pacificwar/pacificWarMapGeoData.js',
   'src/components/JapanAtlasMap.jsx ../data/japan/japanPrefecturesGeoData.js',
   'src/components/TaiwanAtlasMap.jsx ../data/taiwanMapGeoData.js',
   'src/components/Timeline.js ../data/factionConfig.js',

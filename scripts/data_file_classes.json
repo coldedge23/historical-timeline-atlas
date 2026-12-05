@@ -22,6 +22,11 @@
         "japan/japanWarlordPeriods.js",
         "linkCorrections.js",
         "linkedHistoryCatalog.js",
+        "pacificwar/battles.js",
+        "pacificwar/eras.js",
+        "pacificwar/events.js",
+        "pacificwar/figures.js",
+        "pacificwar/index.js",
         "periods/qinHan/battles.js",
         "periods/qinHan/demographics.js",
         "periods/qinHan/events.js",
@@ -107,6 +112,8 @@
         "threeKingdoms/chinaMapData.js",
         "europewar/europeWarMapCities.js",
         "europewar/europeWarMapGeoData.js",
+        "pacificwar/pacificWarMapCities.js",
+        "pacificwar/pacificWarMapGeoData.js",
         "japan/japanMapGeoData.js",
         "japan/japanPrefecturesGeoData.js",
         "taiwanMapGeoData.js"
@@ -120,6 +127,7 @@
         "europewar/rules.js",
         "factionConfig.js",
         "imagePolicy.js",
+        "pacificwar/rules.js",
         "schemaNormalizer.js"
       ]
     }

@@ -1,0 +1,91 @@
+// 二戰太平洋戰場地圖（docs/20261205_二戰太平洋戰場模組規劃_v3.md 第 4.5、7 節）：Natural Earth 錨點城市、
+// 換日線兩側的投影方向、座標顛倒與經度正負號寫反的檢查、海岸線在換日線上沒有接縫、地圖資料體積。
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import { PACIFICWAR_MAP } from '../src/data/pacificwar/pacificWarMapGeoData.js';
+import { PACIFICWAR_ALL_EVENTS, PACIFICWAR_BATTLES, PACIFICWAR_MAP_BOUNDS } from '../src/data/pacificwar/index.js';
+import { createEquirectangularMapProjection } from '../src/utils/equirectangularProjection.js';
+import { insideBounds } from '../scripts/lib/strict_rules.mjs';
+
+const { cities } = JSON.parse(readFileSync(new URL('./fixtures/pacificwar_anchor_cities.json', import.meta.url), 'utf8'));
+const city = (name) => cities.find((c) => c.name === name);
+const project = createEquirectangularMapProjection(PACIFICWAR_MAP.projection);
+const at = (name) => project([city(name).lng, city(name).lat]);
+const records = [...PACIFICWAR_ALL_EVENTS, ...PACIFICWAR_BATTLES];
+const inView = ([x, y]) => x >= 0 && x <= PACIFICWAR_MAP.width && y >= 0 && y <= PACIFICWAR_MAP.height;
+
+test('anchor cities: every Natural Earth anchor is inside the bounds and the drawn map', () => {
+  assert.ok(cities.length >= 5);
+  for (const c of cities) {
+    assert.ok(insideBounds([c.lng, c.lat], PACIFICWAR_MAP_BOUNDS), c.name);
+    assert.ok(inView(project([c.lng, c.lat])), c.name);
+  }
+});
+
+test('projection keeps compass directions: west is left, north is up', () => {
+  assert.ok(at('Manila')[0] < at('Tokyo')[0], 'Manila west of Tokyo');
+  assert.ok(at('Agana')[0] < at('Majuro')[0], 'Guam west of Majuro');
+  assert.ok(at('Port Moresby')[0] < at('Honiara')[0], 'Port Moresby west of Honiara');
+  assert.ok(at('Tokyo')[1] < at('Singapore')[1], 'Tokyo north of Singapore');
+  assert.ok(at('Naha')[1] < at('Darwin')[1], 'Naha north of Darwin');
+});
+
+test('date line: Midway (west longitude) projects east of every anchor city; its mirror does not', () => {
+  const midway = PACIFICWAR_BATTLES.find((b) => b.id === 'bat_pw_midway_1942');
+  assert.deepEqual(midway.coordinates, [-177.35, 28.2]);
+  const [x] = project(midway.coordinates);
+  assert.ok(inView(project(midway.coordinates)));
+  for (const c of cities) assert.ok(project([c.lng, c.lat])[0] < x, `${c.name} 應在中途島以西`);
+  assert.ok(x > PACIFICWAR_MAP.width * 0.85, `中途島在地圖東側：${x}`);
+  // 經度正負號寫反的 [177.35, 28.2] 會通過範圍檢查，但落在 Majuro（東經 171°）以西幾格，方向檢查要抓得到。
+  const [mirrorX] = project([177.35, 28.2]);
+  assert.ok(mirrorX < x && x - mirrorX > 40, `mirror ${mirrorX} vs ${x}`);
+});
+
+test('swapped coordinates ([lat, lng]) fail the bounds check', () => {
+  for (const r of records) assert.equal(insideBounds([r.coordinates[1], r.coordinates[0]], PACIFICWAR_MAP_BOUNDS), false, r.id);
+});
+
+test('every module record and every corner of the bounds projects inside the drawn map', () => {
+  for (const r of records) assert.ok(inView(project(r.coordinates)), r.id);
+  const b = PACIFICWAR_MAP_BOUNDS;
+  // 東界 190° 用標準經度 -170 表示。
+  for (const corner of [[b.minLng, b.minLat], [b.minLng, b.maxLat], [b.maxLng - 360, b.minLat], [b.maxLng - 360, b.maxLat]]) {
+    const [x, y] = project(corner);
+    assert.ok(x >= -0.5 && x <= PACIFICWAR_MAP.width + 0.5 && y >= -0.5 && y <= PACIFICWAR_MAP.height + 0.5, `corner ${corner} → ${x}, ${y}`);
+  }
+});
+
+// 路徑字串拆成線段：[[x1, y1, x2, y2], ...]，M 開新線、Z 回起點。
+const segments = (d) => d.match(/[MLZ][^MLZ]*/g).reduce((acc, cmd) => {
+  const nums = cmd.slice(1).trim().split(/[\s,]+/).filter(Boolean).map(Number);
+  if (cmd[0] === 'M') { acc.start = nums; acc.prev = nums; }
+  else {
+    const next = cmd[0] === 'Z' ? acc.start : nums;
+    acc.out.push([...acc.prev, ...next]); acc.prev = next;
+  }
+  return acc;
+}, { out: [], start: null, prev: null }).out;
+
+test('coastline: no segment jumps across the map, no vertical seam on the date line', () => {
+  const coast = segments(PACIFICWAR_MAP.coastline);
+  assert.ok(coast.length > 100);
+  const [seamX] = project([180, 0]);
+  for (const [x1, y1, x2, y2] of coast) {
+    assert.ok(Math.abs(x2 - x1) < PACIFICWAR_MAP.width / 2, `${x1},${y1} → ${x2},${y2}`);
+    const onSeam = Math.abs(x1 - seamX) < 0.2 && Math.abs(x2 - seamX) < 0.2 && Math.abs(y2 - y1) > 1;
+    assert.ok(!onSeam, `換日線上的垂直線段 ${x1},${y1} → ${x2},${y2}`);
+  }
+  for (const [x1, , x2] of segments(PACIFICWAR_MAP.land)) assert.ok(Math.abs(x2 - x1) < PACIFICWAR_MAP.width / 2);
+});
+
+test('base map data: Natural Earth land and coastline only, under the 100 KB gzip budget', () => {
+  const source = readFileSync(new URL('../src/data/pacificwar/pacificWarMapGeoData.js', import.meta.url));
+  assert.ok(gzipSync(source).length < 100 * 1024, `${gzipSync(source).length} bytes`);
+  assert.equal(PACIFICWAR_MAP.source.name, 'Natural Earth');
+  assert.equal(PACIFICWAR_MAP.viewBox, `0 0 ${PACIFICWAR_MAP.width} ${PACIFICWAR_MAP.height}`);
+  assert.ok(PACIFICWAR_MAP.land.startsWith('M') && PACIFICWAR_MAP.coastline.startsWith('M'));
+  assert.equal('lakes' in PACIFICWAR_MAP, false);
+});

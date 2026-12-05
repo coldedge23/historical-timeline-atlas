@@ -2777,6 +2777,10 @@
    "史密斯": null,
    "蘇斯洛帕羅夫": null,
    "塞維茲": null
+  },
+  "pacificWarAtlas>evt_pw_us_declares_war_on_japan_1941": {
+   "羅斯福": "europeWarAtlas:fig_ew_roosevelt",
+   "珍珠港事件": null
   }
  }
 }

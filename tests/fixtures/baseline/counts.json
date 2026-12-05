@@ -65,6 +65,11 @@
    "events": 37,
    "figures": 126,
    "battles": 61
+  },
+  "pacificWarAtlas": {
+   "events": 1,
+   "figures": 1,
+   "battles": 1
   }
  }
 }

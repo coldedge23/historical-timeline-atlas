@@ -63,6 +63,13 @@ export const BATTLE_PHASES = {
     { id: 'ewar_turning', label: '🔥 戰局轉折 (1942–1943年)', eraId: 'ewar_turning' },
     { id: 'ewar_endgame', label: '🏁 盟軍反攻與德國投降 (1944–1945年)', eraId: 'ewar_endgame' },
   ],
+  // 二戰太平洋戰場同樣依時期分段（docs/20261205_二戰太平洋戰場模組規劃_v3.md 第三節）。
+  pacificWarAtlas: [
+    { id: 'pwar_expansion', label: '⚓ 日軍南進與擴張 (1941–1942年)', eraId: 'pwar_expansion' },
+    { id: 'pwar_attrition', label: '✈️ 中途島、所羅門與新幾內亞 (1942–1943年)', eraId: 'pwar_attrition' },
+    { id: 'pwar_advance', label: '🏝️ 跳島推進 (1943–1944年)', eraId: 'pwar_advance' },
+    { id: 'pwar_endgame', label: '🏁 收復菲律賓與日本投降 (1944–1945年)', eraId: 'pwar_endgame' },
+  ],
 };
 
 // 資料包的戰役錄分段：沒有專屬設定的資料包沿用三國的分段（和搬移前 BattlesView.js 的做法相同）。

@@ -1301,7 +1301,7 @@
   "japanAtlas>fig_jp_yosano_akiko": "26ebe3e68ef6be4a",
   "japanAtlas>fig_jp_konoe_fumimaro": "db79293630072910",
   "japanAtlas>fig_jp_tojo_hideki": "230310b00d493109",
-  "japanAtlas>fig_jp_yamamoto_isoroku": "63481ef622ab5756",
+  "japanAtlas>fig_jp_yamamoto_isoroku": "afa63a7aa5619f77",
   "japanAtlas>fig_jp_ishiwara_kanji": "ad4d4d4050cfbec3",
   "japanAtlas>fig_jp_yoshida_shigeru": "e6085cc6756c29fd",
   "japanAtlas>fig_jp_hatoyama_ichiro": "0d78f10740281a19",
@@ -1462,6 +1462,7 @@
   "europeWarAtlas>fig_ew_soddu": "3c55ea3b9e240c21",
   "europeWarAtlas>fig_ew_rb_williams": "fe91d6b370e4e1ef",
   "europeWarAtlas>fig_ew_nedic": "072e9d41eecc3488",
-  "europeWarAtlas>fig_ew_avramescu": "fe8c8df76e602ac9"
+  "europeWarAtlas>fig_ew_avramescu": "fe8c8df76e602ac9",
+  "pacificWarAtlas>fig_jp_yamamoto_isoroku": "09e77eb85c115247"
  }
 }

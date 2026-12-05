@@ -5,9 +5,10 @@ import china from './china/config.js';
 import taiwan from './taiwan/config.js';
 import japan from './japan/config.js';
 import europewar from './europewar/config.js';
+import pacificwar from './pacificwar/config.js';
 
 // Order is the order of the civilization selector and of the contemporary sync rows.
-export const CIVILIZATIONS = [china, taiwan, japan, europewar];
+export const CIVILIZATIONS = [china, taiwan, japan, europewar, pacificwar];
 export const DEFAULT_CIV = china;
 export const CIV_IDS = CIVILIZATIONS.map(civ => civ.id);
 
