@@ -96,7 +96,8 @@
         "threeKingdoms/index.js",
         "threeKingdoms/stages.js",
         "threeKingdoms/territories.js",
-        "threeKingdoms/warlordPeriods.js"
+        "threeKingdoms/warlordPeriods.js",
+        "topicDatasets.js"
       ]
     },
     "geo": {

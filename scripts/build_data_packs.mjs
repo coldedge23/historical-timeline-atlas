@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { LINKED_PERIODS, PERIOD_OPTIONS, TAIWAN_LENS_ERAS, ERA_BATTLE_IDS, JAPAN_ERAS, JAPAN_ERA_BATTLE_IDS, JAPAN_WARLORD_PERIOD_CONFIGS,
-  EUROPEWAR_ERAS, EUROPEWAR_ERA_BATTLE_IDS, appPages, appCatalogs, appContemporaryPools } from './lib/app_views.mjs';
+  LINKED_TOPICS, appPages, appCatalogs, appContemporaryPools } from './lib/app_views.mjs';
 import { createSearchIndex } from '../src/utils/search.js';
 import { entityKey, pageLinks } from '../src/utils/linkDerivation.js';
 import { battlePhasesFor } from '../src/data/battlePhases.js';
@@ -37,7 +37,8 @@ function buildPack(page) {
   }
   if (page.civ === 'taiwan') Object.assign(pack, { eras: TAIWAN_LENS_ERAS.map(eraSummary), eraBattleIds: ERA_BATTLE_IDS });
   if (page.civ === 'japan') Object.assign(pack, { eras: JAPAN_ERAS.map(eraSummary), eraBattleIds: JAPAN_ERA_BATTLE_IDS, warlordPeriods: JAPAN_WARLORD_PERIOD_CONFIGS });
-  if (page.civ === 'europewar') Object.assign(pack, { eras: EUROPEWAR_ERAS.map(eraSummary), eraBattleIds: EUROPEWAR_ERA_BATTLE_IDS });
+  const topic = LINKED_TOPICS[page.civ];
+  if (topic) Object.assign(pack, { eras: topic.eras.map(eraSummary), eraBattleIds: topic.eraBattleIds });
   pack.links = pageLinks(page);
   return pack;
 }
@@ -84,7 +85,8 @@ export function createDataPacks() {
     civilizations: CIVILIZATIONS.map(c => ({ ...c, packs: Object.keys(packs).filter(id => packs[id].civ === c.id) })),
     periodOptions: PERIOD_OPTIONS, packs,
     // Era menus for the era civilizations, needed before their packs load (Header, cold-start routing).
-    eras: { taiwan: TAIWAN_LENS_ERAS.map(eraSummary), japan: JAPAN_ERAS.map(eraSummary), europewar: EUROPEWAR_ERAS.map(eraSummary) },
+    eras: { taiwan: TAIWAN_LENS_ERAS.map(eraSummary), japan: JAPAN_ERAS.map(eraSummary),
+      ...Object.fromEntries(Object.values(LINKED_TOPICS).map(topic => [topic.civ, topic.eras.map(eraSummary)])) },
     searchIndex: { file: searchFile, bytes: Buffer.byteLength(searchText) },
     contemporaryFields: CONTEMPORARY_FIELDS, contemporary: buildContemporary() };
   // buildId changes whenever any pack, the search index or the catalog body changes.

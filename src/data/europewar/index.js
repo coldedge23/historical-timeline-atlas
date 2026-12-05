@@ -5,7 +5,7 @@ import { EUROPEWAR_EVENTS } from './events.js';
 import { EUROPEWAR_BATTLES as RAW_BATTLES } from './battles.js';
 import { EUROPEWAR_FIGURE_RECORDS } from './figures.js';
 import { eraForDate, erasOverlapping, startOf, dateSortKey, formatDateRange } from '../../utils/datedRecords.js';
-import { EUROPEWAR_SCALES, EUROPEWAR_MODES, EUROPEWAR_THEATERS } from './rules.js';
+import { EUROPEWAR_SCALES, EUROPEWAR_MODES, EUROPEWAR_THEATERS, EUROPEWAR_COORDINATE_ORDER, EUROPEWAR_MAP_BOUNDS, EUROPEWAR_CLAIM_FIELDS } from './rules.js';
 
 export * from './rules.js';
 export { EUROPEWAR_ERA_DEFS };
@@ -38,3 +38,13 @@ export const EUROPEWAR_BATTLE_TAXONOMY = { scales: EUROPEWAR_SCALES, modes: EURO
 
 // 人物（規劃 v6 第 9.4 節）；本模組人物沒有能力評分。
 export const EUROPEWAR_FIGURES = EUROPEWAR_FIGURE_RECORDS;
+
+// 本模組在專題資料集清單（src/data/topicDatasets.js）裡的描述。建置與驗證只經這份描述取用本模組，
+// 不再逐檔寫死（太平洋戰場規劃 v3 階段 0）。strictRules 是只有專題適用的嚴格規則（規劃 v8 第四節與 9.5）。
+export const EUROPEWAR_TOPIC = {
+  civ: 'europewar', pageId: EUROPEWAR_PAGE_ID, name: '二戰歐洲戰場', coordinateOrder: EUROPEWAR_COORDINATE_ORDER,
+  events: EUROPEWAR_ALL_EVENTS, figures: EUROPEWAR_FIGURES, battles: EUROPEWAR_BATTLES,
+  eras: EUROPEWAR_ERAS, eraBattleIds: EUROPEWAR_ERA_BATTLE_IDS, battleTaxonomy: EUROPEWAR_BATTLE_TAXONOMY,
+  strictRules: { eras: EUROPEWAR_ERA_DEFS, bounds: EUROPEWAR_MAP_BOUNDS, claimFields: EUROPEWAR_CLAIM_FIELDS,
+    theaters: EUROPEWAR_THEATERS, scales: EUROPEWAR_SCALES, modes: EUROPEWAR_MODES },
+};

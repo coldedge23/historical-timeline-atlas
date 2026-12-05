@@ -8,8 +8,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TAIWAN_LENS_ERAS, TAIWAN_DEDICATED_FIGURES, TAIWAN_RELATED_BATTLES } from '../src/data/taiwanLensData.js';
 import { JAPAN_ALL_EVENTS, JAPAN_FIGURES, JAPAN_BATTLES } from '../src/data/japan/index.js';
-import { EUROPEWAR_PAGE_ID, EUROPEWAR_ALL_EVENTS, EUROPEWAR_FIGURES, EUROPEWAR_BATTLES, EUROPEWAR_ERA_DEFS, EUROPEWAR_COORDINATE_ORDER,
-  EUROPEWAR_MAP_BOUNDS, EUROPEWAR_CLAIM_FIELDS, EUROPEWAR_THEATERS, EUROPEWAR_SCALES, EUROPEWAR_MODES } from '../src/data/europewar/index.js';
+import { TOPIC_DATASETS } from '../src/data/topicDatasets.js';
 import { strictProblems, insideBounds } from './lib/strict_rules.mjs';
 import { parseBirthDeathYears } from '../src/data/schemaNormalizer.js';
 
@@ -31,10 +30,9 @@ for (const id of periodPaths) {
 // coordinateOrder: how the dataset writes [a,b] coordinates; datasets that declare nothing use [lat,lng].
 datasets.push({id:'taiwanLens', coordinateOrder:'lngLat', events:TAIWAN_LENS_ERAS.flatMap(era=>era.keyEvents || []), figures:TAIWAN_DEDICATED_FIGURES, battles:TAIWAN_RELATED_BATTLES});
 datasets.push({id:'japanAtlas', coordinateOrder:'lngLat', events:JAPAN_ALL_EVENTS, figures:JAPAN_FIGURES, battles:JAPAN_BATTLES});
-datasets.push({id:EUROPEWAR_PAGE_ID, civ:'europewar', coordinateOrder:EUROPEWAR_COORDINATE_ORDER, events:EUROPEWAR_ALL_EVENTS, figures:EUROPEWAR_FIGURES, battles:EUROPEWAR_BATTLES});
-// Rules only the WWII Europe module follows (plan docs/20261108_二戰歐洲戰場模組規劃_v8.md, sections 4 and 9.5).
-const STRICT_RULES = {[EUROPEWAR_PAGE_ID]: {eras:EUROPEWAR_ERA_DEFS, bounds:EUROPEWAR_MAP_BOUNDS, claimFields:EUROPEWAR_CLAIM_FIELDS,
-  theaters:EUROPEWAR_THEATERS, scales:EUROPEWAR_SCALES, modes:EUROPEWAR_MODES}};
+for (const topic of TOPIC_DATASETS) datasets.push({id:topic.pageId, civ:topic.civ, coordinateOrder:topic.coordinateOrder, events:topic.events, figures:topic.figures, battles:topic.battles});
+// Rules only topics follow (WWII Europe plan docs/20261108_二戰歐洲戰場模組規劃_v8.md, sections 4 and 9.5); each topic declares its own.
+const STRICT_RULES = Object.fromEntries(TOPIC_DATASETS.map(topic=>[topic.pageId, topic.strictRules]));
 const COORDINATE_ORDER = Object.fromEntries(datasets.map(d=>[d.id, d.coordinateOrder || 'latLng']));
 const runtime = process.argv.includes('--runtime');
 const effective = runtime || process.argv.includes('--effective');
