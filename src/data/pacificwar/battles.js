@@ -262,6 +262,26 @@ const WP_OKINAWA = wikipedia('Battle of Okinawa', 1389461024,
   + '日方約 76,000 名以上士兵與約 40,000 名以上沖繩徵召人員與防衛隊。損失：日方 94,136 名軍人死亡（各種原因），7,401 人被俘（至 6 月 30 日）；平民 40,000–150,000 人死亡',
   ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'defender.casualtiesEstimate']);
 
+// 待辦 3-19：荷屬東印度、呂宋島的歷史意義（2026-12-05 以內建瀏覽器查閱；直接抓取被 CMH 以 403 拒絕）。
+const HGRAM_ABDA = hgram('H-Gram 003-2, Japanese Offensive and Navy Response (Samuel J. Cox)', 'h-gram-003/h-003-2.html',
+  'ABDA（美英荷澳）聯合司令部的短暫混亂，連同最後的爪哇海海戰失敗（1942 年 2 月），是聯軍作戰中一切可能出錯、以及從未共同訓練的聯軍可能遭遇災難的教科書案例'
+  + '（原文 a textbook case of everything that can go wrong in coalition warfare）。ABDA 司令部是盟軍為防守新加坡與荷屬東印度而設。只用於戰役意義',
+  []);
+// CMH 只提供 PDF（在瀏覽器開啟會觸發下載），目錄頁只有內容範圍；結論章的文字取自 HyperWar（ibiblio）的 HTML 轉載，非官方網站，列為輔助來源。
+const CMH_TRIUMPH = {
+  title: 'U.S. Army Center of Military History: Triumph in the Philippines (Robert Ross Smith, CMH Pub 5-10) 出版目錄頁',
+  url: 'https://history.army.mil/Publications/Publications-Catalog/Triumph-in-the-Philippines/', ...REVIEWED,
+  claimScope: '目錄簡介：收復菲律賓群島（雷伊泰除外）的經過，詳述第 6、第 8 軍團在呂宋的作戰與第 8 軍團收復菲律賓南部。目錄頁沒有評價，只用來確認書目；戰役意義的文字見 HyperWar 轉載',
+  claims: [],
+};
+const HYPERWAR_TRIUMPH = {
+  title: 'HyperWar (ibiblio): Triumph in the Philippines, Part Eight: Conclusion（CMH Pub 5-10 的 HTML 轉載）',
+  url: 'https://www.ibiblio.org/hyperwar/USA/USA-P-Triumph/USA-P-Triumph-33.html', ...REVIEWED, auxiliary: true, accessedAt: '2026-12-05',
+  claimScope: '結論章：菲律賓最主要的戰略目標是呂宋的中部平原與馬尼拉灣一帶，在戰爭結束前五個半月的 3 月初就已確保；'
+    + '4 月底美軍已握有進攻日本本土所需的幾乎全部基地。轉載網站不是官方，列為輔助來源。只用於戰役意義',
+  claims: [],
+};
+
 const side =(factionName, faction, commanders, forcesEstimate, casualtiesEstimate) => ({ factionName, faction, commanders, forcesEstimate, casualtiesEstimate });
 const cmd = (name, title) => ({ name, title });
 const pair = (attacker, defender) => ({
@@ -372,8 +392,8 @@ export const PACIFICWAR_BATTLES = [
     ...pair('日本', '荷蘭、英國、美國、澳洲'),
     victor: 'attacker', victorStatement: '荷屬東印度軍投降，日軍佔領荷屬東印度',
     strategicOutcome: '日軍佔領荷屬東印度',
-    significance: '待考',
-    relatedBattleIds: ['bat_pw_java_sea_1942'], sources: [WP_DEI],
+    significance: 'NHHC 認為盟軍 ABDA 聯合司令部的短暫混亂與最後的爪哇海海戰失敗，是聯軍作戰中一切可能出錯的教科書案例（H-Gram 003-2）',
+    relatedBattleIds: ['bat_pw_java_sea_1942'], sources: [WP_DEI, HGRAM_ABDA],
   },
   {
     id: 'bat_pw_java_sea_1942', name: '爪哇海戰', year: 1942, startDate: '1942-02-27', endDate: '1942-02-28',
@@ -670,8 +690,9 @@ export const PACIFICWAR_BATTLES = [
     ...pair('美國', '日本'),
     victor: 'attacker', victorStatement: '美軍收復呂宋島',
     strategicOutcome: '美軍收復呂宋島與菲律賓首都馬尼拉（麥克阿瑟的首要目標，H-Gram 040-3）',
-    significance: '待考',
-    relatedBattleIds: [], sources: [HGRAM_LINGAYEN, WP_LUZON],
+    significance: '美國陸軍官方戰史稱呂宋中部平原與馬尼拉灣是菲律賓最主要的戰略目標，1945 年 3 月初即已確保；4 月底美軍已握有進攻日本本土所需的幾乎全部基地'
+      + '（Smith《Triumph in the Philippines》結論，HyperWar 轉載）',
+    relatedBattleIds: [], sources: [HGRAM_LINGAYEN, CMH_TRIUMPH, HYPERWAR_TRIUMPH, WP_LUZON],
   },
   {
     id: 'bat_pw_iwo_jima_1945', name: '硫磺島戰役', year: 1945, startDate: '1945-02-19', endDate: '1945-03-26',
