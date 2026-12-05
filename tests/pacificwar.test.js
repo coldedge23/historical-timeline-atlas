@@ -65,7 +65,7 @@ test('built catalog: the pack is attributed to WWII Pacific and carries its eras
 });
 
 test('cross-pack figures: a reference copy pointing at the home pack, not a rebuilt record', () => {
-  assert.deepEqual(PACIFICWAR_REF_FIGURES.map((r) => r.id), ['fig_jp_yamamoto_isoroku']);
+  assert.deepEqual(PACIFICWAR_REF_FIGURES.map((r) => r.id), ['fig_jp_showa_emperor', 'fig_jp_tojo_hideki', 'fig_jp_yamamoto_isoroku', 'fig_ew_roosevelt', 'fig_ew_churchill']);
   const linked = LINKED_TOPICS.pacificwar.figures.find((f) => f.id === 'fig_jp_yamamoto_isoroku');
   assert.equal(linked.datasetId, 'japanAtlas');
   const pack = JSON.parse(built.files[catalog.packs[PACIFICWAR_PAGE_ID].file]);
@@ -79,4 +79,43 @@ test('cross-pack figures: a reference copy pointing at the home pack, not a rebu
   const home = japan.figures.find((f) => f.id === 'fig_jp_yamamoto_isoroku');
   assert.equal(home.ref, undefined);
   assert.equal(home.faction, 'taisho_prewar');
+});
+
+// 規劃 5.2：參照從一個 era 文明到另一個 era 文明（日本、二戰歐洲 → 二戰太平洋），跳轉與返回都要回到正確的頁面與人物。
+import { resolveNavigation, serializeNavigation, parseNavigationHash } from '../src/utils/navigation.js';
+import { appCatalogs, APP_ERAS } from '../scripts/lib/app_views.mjs';
+import { homeRecord, findOnPage } from '../src/store/historyStore.js';
+
+test('cross-pack figures: every ref resolves to its home record and shows the topic faction here', () => {
+  const pack = JSON.parse(built.files[catalog.packs[PACIFICWAR_PAGE_ID].file]);
+  for (const ref of PACIFICWAR_REF_FIGURES) {
+    const copy = pack.figures.find((f) => f.id === ref.id);
+    assert.equal(copy.ref, `${ref.datasetId}:figure:${ref.id}`, ref.id);
+    assert.equal(copy.faction, ref.faction, ref.id);
+    const homePack = JSON.parse(built.files[catalog.packs[ref.datasetId].file]);
+    const home = homeRecord(homePack, { type: 'figure', id: ref.id, homePack: ref.datasetId });
+    assert.ok(home && !home.ref, `${ref.id} 在原資料包 ${ref.datasetId} 找得到正本`);
+    assert.equal(home.name, copy.name);
+  }
+});
+
+test('cross-pack figures: jumping between the topic and the home civilization, then back, restores each page', () => {
+  const cats = appCatalogs();
+  const steps = [
+    ['#civ=pacificwar&figure=fig_ew_roosevelt', 'pacificwar'],
+    ['#civ=europewar&figure=fig_ew_roosevelt', 'europewar'],
+    ['#civ=pacificwar&figure=fig_jp_yamamoto_isoroku', 'pacificwar'],
+    ['#civ=japan&figure=fig_jp_yamamoto_isoroku', 'japan'],
+  ];
+  const routes = steps.map(([hash]) => resolveNavigation(hash, cats, APP_ERAS));
+  steps.forEach(([hash, civ], i) => {
+    assert.equal(routes[i].civ, civ, hash);
+    assert.equal(routes[i].selectedFigure?.id, parseNavigationHash(hash).figure, hash);
+    // 返回鍵：瀏覽器回到前一個網址，重新解析得到同一頁同一人物。
+    const back = resolveNavigation(serializeNavigation(routes[i]), cats, APP_ERAS);
+    assert.equal(back.civ, civ, `back ${hash}`);
+    assert.equal(back.selectedFigure?.id, routes[i].selectedFigure.id, `back ${hash}`);
+  });
+  // 在本頁時人物卡開在本頁（參照副本），不跳去原資料包。
+  assert.ok(findOnPage(cats.pacificwar, { type: 'figure', id: 'fig_ew_roosevelt' }));
 });

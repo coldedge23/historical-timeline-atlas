@@ -24,7 +24,232 @@ const WP_MIDWAY = {
   claims: ['attacker.commanders', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate'],
 };
 
+// 階段 2 第 1 批（日軍南進與擴張，2026-12-05 查閱）。
+const NHHC = 'https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/';
+const nhhc = (title, path, claimScope, claims) => ({ title: `Naval History and Heritage Command: ${title}`, url: NHHC + path, ...REVIEWED, claimScope, claims });
+// 英文維基百科資訊框（輔助來源），網址固定到查閱時的版本（oldid）。
+const wikipedia = (article, oldid, claimScope, claims) => ({
+  title: `Wikipedia (English): ${article}`,
+  url: `https://en.wikipedia.org/w/index.php?title=${encodeURIComponent(article.replace(/ /g, '_'))}&oldid=${oldid}`, ...REVIEWED, auxiliary: true, accessedAt: '2026-12-05',
+  claimScope, claims,
+});
+const AWM_SINGAPORE = {
+  title: 'Australian War Memorial: Remembering the fall of Singapore (Lachlan Grant, 2021)',
+  url: 'https://www.awm.gov.au/articles/blog/fall-of-singapore', ...REVIEWED,
+  claimScope: '日軍 1941 年 12 月 8 日在馬來半島登陸；最後一批大英國協部隊 1 月 31 日撤過長堤退入新加坡；新加坡島的戰鬥始於 2 月 8 日至 9 日夜間日軍在島的西北部登陸，'
+    + '2 月 15 日馬來亞英軍司令白思華中將接受無條件投降，130,000 名英軍成為戰俘。整個戰役澳洲 1,789 人陣亡、1,306 人受傷（只計澳洲部隊）',
+  claims: ['startDate', 'endDate', 'defender.commanders', 'defender.casualtiesEstimate'],
+};
+
+const NHHC_PEARL = nhhc('Pearl Harbor Attack', '1941/pearl-harbor.html',
+  '1941 年 12 月 7 日（夏威夷當地日期）六艘航艦的 353 架飛機分兩波攻擊珍珠港。美方 5 艘戰艦沉沒、3 艘受損，另有靶艦與 3 艘驅逐艦沉沒，188 架飛機被毀；'
+  + '死亡或失蹤：海軍 2,008、陸戰隊 109、陸軍 218、平民 68；受傷：海軍 710、陸戰隊 69、陸軍 364、平民 35。日方損失不到 100 人、29 架飛機',
+  ['startDate', 'endDate', 'attacker.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const WP_PEARL = wikipedia('Attack on Pearl Harbor', 1389278661,
+  '資訊框指揮官：美方金梅爾（Husband E. Kimmel）、蕭特（Walter Short）；日方山本五十六、南雲忠一。美方兵力：戰艦 8、巡洋艦 8、驅逐艦 30、潛艦 4、其他艦艇 73 艘，飛機 390 架',
+  ['attacker.commanders', 'defender.commanders', 'defender.forcesEstimate']);
+
+const AWM_MALAYA = { ...AWM_SINGAPORE, claims: ['startDate'] };
+const WP_MALAYA = wikipedia('Malayan campaign', 1389451535,
+  '資訊框日期 8 December 1941 – 15 February 1942。指揮官列英方白思華（Arthur Percival）等、日方山下奉文等。兵力：英方 130,246 人、飛機 253 架、火砲 810 門；'
+  + '日方 125,408 人、飛機 799 架、火砲 440 門以上、戰車 265 輛。損失：英方 130,246–138,708 人傷亡，其中約 12 萬人以上被俘或失蹤；日方 9,657–14,768 人傷亡（陣亡 3,507–5,240 人）',
+  ['endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+
+const NHHC_PHILIPPINES = nhhc('Attacks on the Philippines, Guam, and Wake', '1941/philippines.html',
+  '1941 年 12 月 8 日日軍空襲菲律賓的美軍與菲軍基地，作為多處兩棲登陸的前奏', ['startDate']);
+const NHHC_BATAAN = nhhc('Bataan and Corregidor', '1942/bataan-corregidor.html',
+  '標題期間 December 1941–May 1942；科雷希多 5 月 6 日向日軍投降', []);
+const WP_PHILIPPINES = wikipedia('Philippines campaign (1941–1942)', 1389451584,
+  '資訊框日期 8 December 1941 – 8 May 1942。指揮官列日方本間雅晴（Masaharu Homma）等、美方麥克阿瑟（Douglas MacArthur）、溫萊特（Jonathan Wainwright）等。'
+  + '兵力：日方 129,435 人、戰車 90 輛、飛機 541 架；美菲 151,000 人、戰車 108 輛、飛機 277 架。'
+  + '損失：日方資料 11,225 人（陣亡 4,130、失蹤 287、受傷 6,808），美方估計 17,000–19,000 人；美菲陣亡 25,000 人、受傷 21,000 人、被俘 100,000 人',
+  ['endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+
+const NHHC_WAKE = nhhc('The Forsaken Defenders of Wake Island', '1941/philippines/defenders-of-wake.html',
+  '12 月 8 日（威克島當地日期）日機空襲；12 月 11 日梶岡定道少將指揮的攻略部隊以約 450 名特別陸戰隊進攻失敗，日方陣亡 200 人以上、驅逐艦 2 艘沉沒；'
+  + '12 月 23 日日軍登陸 1,500 人，坎寧安中校下令投降。守軍：陸戰隊第 1 防禦營官兵 449 人（德弗羅少校指揮）與 VMF-211 戰鬥機中隊、海軍 68 人、陸軍 5 人，另有平民 1,216 人',
+  ['startDate', 'endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate']);
+const WP_WAKE = wikipedia('Battle of Wake Island', 1389451713,
+  '資訊框損失：美方 52 人陣亡、49 人受傷、2 人失蹤、433 人被俘；平民 70 人死亡、1,104 人被拘留。日方第二次登陸約 600 人傷亡',
+  ['attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+
+const WP_SINGAPORE = wikipedia('Battle of Singapore', 1388020015,
+  '資訊框（條目現名 Fall of Singapore）日期 8–15 February 1942。兵力：英方 85,000 人、火砲 300 門；日方 36,000 人、火砲 440 門。'
+  + '損失：英方約 5,000 人死傷、約 80,000 人被俘；日方陣亡 1,713–1,714 人、受傷 2,772–3,378 人',
+  ['attacker.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+
+const WP_DEI = wikipedia('Dutch East Indies campaign', 1389451926,
+  '資訊框日期 January 11 – March 9, 1942。指揮官列今村均（Hitoshi Imamura）、多爾曼（Karel Doorman）等。'
+  + '兵力：盟軍 148,000 人（當地部隊 100,000、荷蘭正規軍 40,000、英美正規軍 8,000）、軍艦 33 艘、潛艦 41 艘、飛機 234 架；日方 107,800 人、軍艦 52 艘、潛艦 18 艘、飛機 609 架。'
+  + '損失：盟軍 2,384 人陣亡、100,000 人以上被俘、艦艇 24 艘沉沒；日方 671 人陣亡。本模組找不到可線上閱讀的荷蘭官方戰史，本戰役只有輔助來源',
+  ['startDate', 'endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+
+const NHHC_JAVA = nhhc('Battles of Java Sea and Sunda Strait', '1942/java-sunda.html',
+  '爪哇海海戰期間 27–28 February 1942：盟軍（ABDA）打擊部隊殘部攔截進犯爪哇的日軍船團，因缺乏空中掩護與通訊困難而失敗', ['startDate', 'endDate']);
+const WP_JAVA = wikipedia('Battle of the Java Sea', 1389195787,
+  '資訊框日期 27 February 1942（本模組採 NHHC 的 27–28 日）。指揮官：盟軍多爾曼（戰死）、日方高木武雄。兵力：盟軍重巡洋艦 2、輕巡洋艦 3、驅逐艦 9 艘；'
+  + '日方重巡洋艦 2、輕巡洋艦 2、驅逐艦 14 艘、運輸船 10 艘。損失：盟軍 2,300 人陣亡、輕巡洋艦 2 艘、驅逐艦 3 艘沉沒；日方 36 人陣亡、驅逐艦 3 艘受損',
+  ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+
+const NHHC_CORAL = nhhc('Battle of the Coral Sea', '1942/battle-of-coral-sea.html',
+  '標題期間 29 April–8 May 1942：4 月 29 日至 5 月 4 日日軍攻佔圖拉吉，5 月 7 日起雙方航艦互相空襲。日方擊沉列星頓號航艦、辛斯號驅逐艦、尼奧肖號油輪並重創約克鎮號；'
+  + '日方損失輕航艦祥鳳號，翔鶴號重創。日方戰術勝利，但莫士比港仍在盟軍手中',
+  ['startDate', 'endDate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const WP_CORAL = wikipedia('Battle of the Coral Sea', 1389460980,
+  '資訊框日期 4–8 May 1942（本模組採 NHHC 的 4 月 29 日起）。指揮官列美方弗萊徹（Frank Jack Fletcher）、克雷斯（John Gregory Crace）等，日方井上成美、高木武雄等。'
+  + '兵力：美澳艦隊航艦 2、巡洋艦 8、驅逐艦 14 艘，艦載機 128 架；日方艦隊航艦 2、輕航艦 1、巡洋艦 9、驅逐艦 15 艘、運輸船 12 艘，艦載機 139 架。'
+  + '損失：美方 715 人陣亡、飛機 69 架；日方 966 人陣亡、飛機 69–97 架',
+  ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+
+const side = (factionName, faction, commanders, forcesEstimate, casualtiesEstimate) => ({ factionName, faction, commanders, forcesEstimate, casualtiesEstimate });
+const cmd = (name, title) => ({ name, title });
+const pair = (attacker, defender) => ({
+  participants: [{ name: attacker, role: '進攻方', side: 'attacker' }, { name: defender, role: '防守方', side: 'defender' }],
+  parties: { invader: attacker, defender },
+});
+
 export const PACIFICWAR_BATTLES = [
+  {
+    id: 'bat_pw_pearl_harbor_1941', name: '珍珠港事件', year: 1941, startDate: '1941-12-07', endDate: '1941-12-07',
+    scale: 'operation', modes: ['air', 'naval'], theaters: ['central'],
+    locationAncient: '夏威夷歐胡島珍珠港', locationModern: '美國夏威夷州歐胡島珍珠港',
+    coordinates: [-172, 21.4],
+    locationNote: '實際地點在夏威夷歐胡島珍珠港（約西經 158°），在地圖範圍外；標在地圖東緣、與珍珠港約同緯度的代表位置',
+    summary: '日本海軍六艘航艦的艦載機分兩波奇襲珍珠港的美國太平洋艦隊與附近機場。美方戰艦五艘沉沒、三艘受損，太平洋戰爭由此開始。',
+    attacker: side('日本', 'axis', [cmd('山本五十六', '聯合艦隊司令長官'), cmd('南雲忠一', '第一航空艦隊司令長官（機動部隊指揮官）')],
+      '航艦 6 艘，艦載機 353 架分兩波攻擊', '不到 100 人；飛機 29 架'),
+    defender: side('美國', 'allies', [cmd('金梅爾', '美國太平洋艦隊總司令'), cmd('蕭特', '美國陸軍夏威夷軍區司令')],
+      '戰艦 8 艘、巡洋艦 8 艘、驅逐艦 30 艘、潛艦 4 艘、其他艦艇 73 艘；飛機 390 架',
+      '死亡或失蹤 2,403 人（海軍 2,008、陸戰隊 109、陸軍 218、平民 68），受傷 1,178 人；戰艦 5 艘沉沒、3 艘受損，飛機 188 架被毀'),
+    ...pair('日本', '美國'),
+    victor: 'attacker', victorStatement: '美國太平洋艦隊的戰艦部隊遭重創，日方損失輕微',
+    strategicOutcome: '美國次日對日宣戰',
+    significance: '太平洋戰爭開始，美國正式參戰',
+    relatedBattleIds: [], sources: [NHHC_PEARL, WP_PEARL],
+  },
+  {
+    id: 'bat_pw_malaya_1941', name: '馬來亞戰役', year: 1941, startDate: '1941-12-08', endDate: '1942-02-15',
+    scale: 'campaign', modes: ['land', 'amphibious'], theaters: ['southeastasia'],
+    locationAncient: '馬來半島', locationModern: '馬來西亞半島與新加坡',
+    coordinates: [102.24, 6.13],
+    locationNote: '戰役範圍是整個馬來半島；地圖座標取日軍首次登陸的哥打巴魯作為代表位置',
+    summary: '日軍在珍珠港事件同一天（馬來亞當地日期 12 月 8 日）登陸馬來半島，沿半島南下，英軍節節後撤，1 月 31 日退入新加坡島，2 月 15 日新加坡投降，戰役結束。',
+    attacker: side('日本', 'axis', [cmd('山下奉文', '第 25 軍司令官')],
+      '125,408 人、飛機 799 架、火砲 440 門以上、戰車 265 輛', '9,657–14,768 人傷亡（陣亡 3,507–5,240 人）'),
+    defender: side('大英國協', 'allies', [cmd('白思華', '馬來亞英軍司令')],
+      '130,246 人、飛機 253 架、火砲 810 門',
+      '130,246–138,708 人傷亡，其中約 12 萬人以上被俘或失蹤（含新加坡戰役）；澳洲部隊 1,789 人陣亡、1,306 人受傷'),
+    ...pair('日本', '大英國協'),
+    victor: 'attacker', victorStatement: '日軍佔領馬來半島與新加坡',
+    strategicOutcome: '英國在東南亞的主要基地新加坡失守，日軍得以南下荷屬東印度',
+    significance: '連同新加坡，大英國協部隊約 13 萬人被俘（澳洲戰爭紀念館）',
+    relatedBattleIds: ['bat_pw_singapore_1942'], sources: [AWM_MALAYA, WP_MALAYA],
+  },
+  {
+    id: 'bat_pw_philippines_1941', name: '菲律賓戰役（1941–1942）', year: 1941, startDate: '1941-12-08', endDate: '1942-05-08',
+    scale: 'campaign', modes: ['land', 'amphibious', 'siege'], theaters: ['philippines'],
+    locationAncient: '菲律賓群島', locationModern: '菲律賓',
+    coordinates: [120.48, 14.63],
+    locationNote: '戰役範圍是菲律賓群島；地圖座標取主要戰場巴丹半島作為代表位置',
+    summary: '日軍空襲菲律賓的美軍基地後在呂宋島等地登陸。美菲軍退守巴丹半島與科雷希多島，巴丹 4 月失守，科雷希多 5 月 6 日投降。',
+    attacker: side('日本', 'axis', [cmd('本間雅晴', '第 14 軍司令官')],
+      '129,435 人、戰車 90 輛、飛機 541 架', '日方資料 11,225 人（陣亡 4,130、失蹤 287、受傷 6,808）；美方估計 17,000–19,000 人'),
+    defender: side('美國、菲律賓', 'allies', [cmd('麥克阿瑟', '美國遠東陸軍司令'), cmd('溫萊特', '麥克阿瑟撤離後的駐菲美軍指揮官')],
+      '151,000 人、戰車 108 輛、飛機 277 架', '陣亡 25,000 人、受傷 21,000 人、被俘 100,000 人'),
+    ...pair('日本', '美國、菲律賓'),
+    victor: 'attacker', victorStatement: '美菲軍投降，日軍佔領菲律賓',
+    strategicOutcome: '美國在西太平洋的主要基地失守',
+    significance: '被俘的美菲官兵隨後經歷巴丹死亡行軍',
+    relatedBattleIds: [], sources: [NHHC_PHILIPPINES, NHHC_BATAAN, WP_PHILIPPINES],
+  },
+  {
+    // 島上最高指揮官 Winfield S. Cunningham 不列入指揮官欄：中文譯名「坎寧安」會以名稱誤連到二戰歐洲的英國海軍將領坎寧安（同名誤連風險，比照歐洲前例）。
+    id: 'bat_pw_wake_1941', name: '威克島戰役', year: 1941, startDate: '1941-12-08', endDate: '1941-12-23',
+    scale: 'battle', modes: ['amphibious'], theaters: ['central'],
+    locationAncient: '威克島', locationModern: '美國威克島',
+    coordinates: [166.63, 19.29],
+    summary: '日機在 12 月 8 日（威克島當地日期）空襲威克島。12 月 11 日日軍首次登陸被岸砲與戰機擊退，損失兩艘驅逐艦；12 月 23 日日軍再度登陸，守軍投降。',
+    attacker: side('日本', 'axis', [cmd('梶岡定道', '攻略部隊指揮官')],
+      '首次登陸（12 月 11 日）特別陸戰隊約 450 人；12 月 23 日登陸 1,500 人',
+      '12 月 11 日陣亡 200 人以上、驅逐艦 2 艘沉沒；第二次登陸約 600 人傷亡'),
+    defender: side('美國', 'allies', [cmd('德弗羅', '陸戰隊第 1 防禦營分遣隊指揮官')],
+      '陸戰隊官兵 449 人（第 1 防禦營分遣隊與 VMF-211 戰鬥機中隊）、海軍 68 人、陸軍 5 人；另有平民 1,216 人',
+      '52 人陣亡、49 人受傷、2 人失蹤、433 人被俘；平民 70 人死亡、1,104 人被拘留'),
+    ...pair('日本', '美國'),
+    victor: 'attacker', victorStatement: '守軍投降，日軍佔領威克島',
+    strategicOutcome: '日軍取得中太平洋的前進據點，佔領到 1945 年 9 月 4 日',
+    significance: '12 月 11 日是二戰中兩棲登陸被岸防砲火擊退的少數例子',
+    relatedBattleIds: [], sources: [NHHC_WAKE, WP_WAKE],
+  },
+  {
+    id: 'bat_pw_singapore_1942', name: '新加坡戰役', year: 1942, startDate: '1942-02-08', endDate: '1942-02-15',
+    scale: 'battle', modes: ['land', 'siege'], theaters: ['southeastasia'],
+    locationAncient: '新加坡島', locationModern: '新加坡',
+    coordinates: [103.77, 1.35],
+    summary: '日軍在 2 月 8 日至 9 日夜間登陸新加坡島西北部，2 月 15 日英軍失去島上的水庫，白思華接受無條件投降。',
+    attacker: side('日本', 'axis', [cmd('山下奉文', '第 25 軍司令官')], '36,000 人、火砲 440 門', '陣亡 1,713–1,714 人、受傷 2,772–3,378 人'),
+    defender: side('大英國協', 'allies', [cmd('白思華', '馬來亞英軍司令')], '85,000 人、火砲 300 門',
+      '約 5,000 人死傷；被俘約 80,000 人（維基百科資訊框）至 130,000 人（澳洲戰爭紀念館，含馬來亞撤入的部隊）'),
+    ...pair('日本', '大英國協'),
+    victor: 'attacker', victorStatement: '英軍無條件投降',
+    strategicOutcome: '日軍佔領新加坡，馬來亞戰役結束',
+    significance: '澳洲戰爭紀念館稱之為英國史上最大的挫敗之一；戰前英國以新加坡為亞洲防衛核心的「新加坡戰略」隨之失敗',
+    relatedBattleIds: ['bat_pw_malaya_1941'], sources: [AWM_SINGAPORE, WP_SINGAPORE],
+  },
+  {
+    id: 'bat_pw_dutch_east_indies_1942', name: '荷屬東印度戰役', year: 1942, startDate: '1942-01-11', endDate: '1942-03-09',
+    scale: 'campaign', modes: ['land', 'naval', 'amphibious'], theaters: ['southeastasia'],
+    locationAncient: '荷屬東印度', locationModern: '印尼',
+    coordinates: [106.83, -6.17],
+    locationNote: '戰役範圍是荷屬東印度全境；地圖座標取首府巴達維亞（今雅加達）作為代表位置',
+    summary: '日軍進攻荷屬東印度，盟軍（ABDA 司令部）艦隊在爪哇海海戰中敗北，荷屬東印度 3 月 9 日落入日軍之手。',
+    attacker: side('日本', 'axis', [cmd('今村均', '第 16 軍司令官')],
+      '107,800 人、軍艦 52 艘、潛艦 18 艘、飛機 609 架', '671 人陣亡'),
+    defender: side('荷蘭、英國、美國、澳洲', 'allies', [cmd('多爾曼', '盟軍（ABDA）打擊部隊指揮官，爪哇海海戰中戰死')],
+      '148,000 人（當地部隊 100,000、荷蘭正規軍 40,000、英美正規軍 8,000）、軍艦 33 艘、潛艦 41 艘、飛機 234 架',
+      '2,384 人陣亡、100,000 人以上被俘；艦艇 24 艘沉沒'),
+    ...pair('日本', '荷蘭、英國、美國、澳洲'),
+    victor: 'attacker', victorStatement: '荷屬東印度軍投降，日軍佔領荷屬東印度',
+    strategicOutcome: '日軍佔領荷屬東印度',
+    significance: '待考',
+    relatedBattleIds: ['bat_pw_java_sea_1942'], sources: [WP_DEI],
+  },
+  {
+    id: 'bat_pw_java_sea_1942', name: '爪哇海戰', year: 1942, startDate: '1942-02-27', endDate: '1942-02-28',
+    scale: 'battle', modes: ['naval'], theaters: ['southeastasia'],
+    locationAncient: '爪哇海', locationModern: '印尼爪哇島北方的爪哇海',
+    coordinates: [111, -5],
+    locationNote: '交戰海域在爪哇島北方的爪哇海，地圖座標取維基百科資訊框的位置',
+    summary: '盟軍打擊部隊殘部在爪哇海攔截進犯爪哇的日軍船團。缺乏空中掩護與通訊困難的盟軍艦隊落敗，指揮官多爾曼戰死。',
+    attacker: side('日本', 'axis', [cmd('高木武雄', '日方艦隊指揮官')],
+      '重巡洋艦 2 艘、輕巡洋艦 2 艘、驅逐艦 14 艘；運輸船 10 艘', '36 人陣亡；驅逐艦 3 艘受損'),
+    defender: side('荷蘭、美國、英國、澳洲', 'allies', [cmd('多爾曼', '盟軍（ABDA）打擊部隊指揮官，戰死')],
+      '重巡洋艦 2 艘、輕巡洋艦 3 艘、驅逐艦 9 艘', '2,300 人陣亡；輕巡洋艦 2 艘、驅逐艦 3 艘沉沒'),
+    ...pair('日本', '荷蘭、美國、英國、澳洲'),
+    victor: 'attacker', victorStatement: '盟軍艦隊落敗，未能阻止日軍登陸爪哇',
+    strategicOutcome: '盟軍在荷屬東印度的海上力量瓦解',
+    significance: '一戰日德蘭海戰以來規模最大的水面艦隊交戰（NHHC）',
+    relatedBattleIds: ['bat_pw_dutch_east_indies_1942'], sources: [NHHC_JAVA, WP_JAVA],
+  },
+  {
+    id: 'bat_pw_coral_sea_1942', name: '珊瑚海海戰', year: 1942, startDate: '1942-04-29', endDate: '1942-05-08',
+    scale: 'battle', modes: ['naval', 'air'], theaters: ['south'],
+    locationAncient: '珊瑚海北部', locationModern: '珊瑚海北部（澳洲東北方海域）',
+    coordinates: [155, -15],
+    locationNote: '航艦交戰在珊瑚海北部，地圖座標是代表位置',
+    summary: '日軍為攻佔莫士比港先佔領圖拉吉，5 月 7 日起雙方航艦互相空襲。這是史上第一場雙方艦艇從未互相目視或直接砲擊的海戰。',
+    attacker: side('日本', 'axis', [cmd('井上成美', '第四艦隊司令長官'), cmd('高木武雄', '機動部隊指揮官')],
+      '艦隊航艦 2 艘、輕航艦 1 艘、巡洋艦 9 艘、驅逐艦 15 艘、運輸船 12 艘，艦載機 139 架',
+      '966 人陣亡、飛機 69–97 架；輕航艦祥鳳號沉沒，航艦翔鶴號重創'),
+    defender: side('美國、澳洲', 'allies', [cmd('弗萊徹', '第 17 特遣艦隊司令'), cmd('克雷斯', '美澳巡洋艦支隊指揮官')],
+      '艦隊航艦 2 艘、巡洋艦 8 艘、驅逐艦 14 艘，艦載機 128 架',
+      '715 人陣亡、飛機 69 架；航艦列星頓號、驅逐艦辛斯號、油輪尼奧肖號沉沒，約克鎮號受損'),
+    ...pair('日本', '美國、澳洲'),
+    victorStatement: '日方戰術勝利，但攻佔莫士比港的作戰中止（NHHC）',
+    strategicOutcome: '日軍自珍珠港事件以來的攻勢首次受阻；翔鶴號重創，無法參加中途島海戰（NHHC）',
+    significance: '美國海軍對日本的第一場大型艦隊交戰',
+    relatedBattleIds: [], sources: [NHHC_CORAL, WP_CORAL],
+  },
   {
     id: 'bat_pw_midway_1942',
     name: '中途島海戰',

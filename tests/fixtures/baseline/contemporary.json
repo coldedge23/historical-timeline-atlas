@@ -4410,9 +4410,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    2
+    1
    ]
   ],
   "republicModern>evt_1945_ww2_victory": [
@@ -4440,9 +4440,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "republicModern>evt_1945_taiwan_retrocession": [
@@ -4470,9 +4470,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "republicModern>evt_1947_constitution_enacted": [
@@ -5812,9 +5812,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "taiwanLens>evt_tw_retrocession_1945": [
@@ -5842,9 +5842,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "taiwanLens>evt_tw_228_peace_memorial_1947": [
@@ -8469,9 +8469,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    1
+    0
    ]
   ],
   "japanAtlas>evt_jp_saipan_tojo_resigns_1944": [
@@ -8499,9 +8499,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    3
+    2
    ]
   ],
   "japanAtlas>evt_jp_first_kamikaze_1944": [
@@ -8529,9 +8529,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    3
+    2
    ]
   ],
   "japanAtlas>evt_jp_tokyo_air_raid_1945": [
@@ -8559,9 +8559,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "japanAtlas>evt_jp_hiroshima_1945": [
@@ -8589,9 +8589,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "japanAtlas>evt_jp_nagasaki_soviet_1945": [
@@ -8619,9 +8619,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "japanAtlas>evt_jp_gyokuon_broadcast_1945": [
@@ -8649,9 +8649,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "japanAtlas>evt_jp_surrender_missouri_1945": [
@@ -8679,9 +8679,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "japanAtlas>evt_jp_allied_occupation_1945": [
@@ -8709,9 +8709,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "japanAtlas>evt_jp_tokyo_trial_1946": [
@@ -9327,9 +9327,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    1
+    0
    ]
   ],
   "europeWarAtlas>evt_ew_anglo_soviet_treaty_1942": [
@@ -9357,9 +9357,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    1
+    0
    ]
   ],
   "europeWarAtlas>evt_ew_heydrich_attack_1942": [
@@ -9387,9 +9387,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    1
+    0
    ]
   ],
   "europeWarAtlas>evt_ew_germany_occupies_vichy_france_1942": [
@@ -9417,9 +9417,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    1
+    0
    ]
   ],
   "europeWarAtlas>evt_ew_casablanca_conference_1943": [
@@ -9447,9 +9447,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    2
+    1
    ]
   ],
   "europeWarAtlas>evt_ew_warsaw_ghetto_uprising_1943": [
@@ -9477,9 +9477,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    2
+    1
    ]
   ],
   "europeWarAtlas>evt_ew_fall_of_mussolini_1943": [
@@ -9507,9 +9507,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    2
+    1
    ]
   ],
   "europeWarAtlas>evt_ew_italian_armistice_1943": [
@@ -9537,9 +9537,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    2
+    1
    ]
   ],
   "europeWarAtlas>evt_ew_tehran_conference_1943": [
@@ -9567,9 +9567,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    2
+    1
    ]
   ],
   "europeWarAtlas>evt_ew_v1_attacks_london_1944": [
@@ -9597,9 +9597,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    3
+    2
    ]
   ],
   "europeWarAtlas>evt_ew_july_plot_1944": [
@@ -9627,9 +9627,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    3
+    2
    ]
   ],
   "europeWarAtlas>evt_ew_romania_changes_sides_1944": [
@@ -9657,9 +9657,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    3
+    2
    ]
   ],
   "europeWarAtlas>evt_ew_liberation_of_paris_1944": [
@@ -9687,9 +9687,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    3
+    2
    ]
   ],
   "europeWarAtlas>evt_ew_liberation_of_auschwitz_1945": [
@@ -9717,9 +9717,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "europeWarAtlas>evt_ew_yalta_conference_1945": [
@@ -9747,9 +9747,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "europeWarAtlas>evt_ew_bombing_of_dresden_1945": [
@@ -9777,9 +9777,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "europeWarAtlas>evt_ew_remagen_bridge_1945": [
@@ -9807,9 +9807,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "europeWarAtlas>evt_ew_elbe_link_up_1945": [
@@ -9837,9 +9837,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "europeWarAtlas>evt_ew_execution_of_mussolini_1945": [
@@ -9867,9 +9867,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "europeWarAtlas>evt_ew_death_of_hitler_1945": [
@@ -9897,9 +9897,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "europeWarAtlas>evt_ew_german_surrender_1945": [
@@ -9927,9 +9927,9 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942",
     "pacificWarAtlas",
-    4
+    3
    ]
   ],
   "pacificWarAtlas>evt_pw_us_declares_war_on_japan_1941": [
@@ -9958,6 +9958,96 @@
     "europewar",
     "第二次世界大戰（歐洲）",
     "europeWarAtlas:evt_ew_lend_lease_act_1941",
+    "europeWarAtlas",
+    0
+   ]
+  ],
+  "pacificWarAtlas>evt_pw_fall_of_singapore_1942": [
+   [
+    "china",
+    "近現代中華",
+    "republicModern:evt_1943_cairo_conference",
+    "republicModern",
+    1
+   ],
+   [
+    "taiwan",
+    "日治抗日與啟蒙時期",
+    "taiwanLens:evt_tw_taihoku_raid_1945",
+    "taiwanLens",
+    3
+   ],
+   [
+    "japan",
+    "明治維新・近代日本",
+    "japanAtlas:evt_jp_fall_of_singapore_1942",
+    "japanAtlas",
+    0
+   ],
+   [
+    "europewar",
+    "第二次世界大戰（歐洲）",
+    "europeWarAtlas:evt_ew_wannsee_conference_1942",
+    "europeWarAtlas",
+    0
+   ]
+  ],
+  "pacificWarAtlas>evt_pw_bataan_death_march_1942": [
+   [
+    "china",
+    "近現代中華",
+    "republicModern:evt_1943_cairo_conference",
+    "republicModern",
+    1
+   ],
+   [
+    "taiwan",
+    "日治抗日與啟蒙時期",
+    "taiwanLens:evt_tw_taihoku_raid_1945",
+    "taiwanLens",
+    3
+   ],
+   [
+    "japan",
+    "明治維新・近代日本",
+    "japanAtlas:evt_jp_fall_of_singapore_1942",
+    "japanAtlas",
+    0
+   ],
+   [
+    "europewar",
+    "第二次世界大戰（歐洲）",
+    "europeWarAtlas:evt_ew_wannsee_conference_1942",
+    "europeWarAtlas",
+    0
+   ]
+  ],
+  "pacificWarAtlas>evt_pw_doolittle_raid_1942": [
+   [
+    "china",
+    "近現代中華",
+    "republicModern:evt_1943_cairo_conference",
+    "republicModern",
+    1
+   ],
+   [
+    "taiwan",
+    "日治抗日與啟蒙時期",
+    "taiwanLens:evt_tw_taihoku_raid_1945",
+    "taiwanLens",
+    3
+   ],
+   [
+    "japan",
+    "明治維新・近代日本",
+    "japanAtlas:evt_jp_fall_of_singapore_1942",
+    "japanAtlas",
+    0
+   ],
+   [
+    "europewar",
+    "第二次世界大戰（歐洲）",
+    "europeWarAtlas:evt_ew_wannsee_conference_1942",
     "europeWarAtlas",
     0
    ]

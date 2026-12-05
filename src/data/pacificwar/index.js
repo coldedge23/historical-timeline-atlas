@@ -37,9 +37,13 @@ export const PACIFICWAR_FIGURES = PACIFICWAR_FIGURE_RECORDS;
 
 // 已在其他文明的人物，以跨資料包參照放進本模組的人物清單（規劃第 5.2 節，P11）。datasetId 是人物的原資料包。
 // faction 是參照副本在本頁顯示的陣營（本模組的陣營代號）；原資料包的陣營不變。
-// 階段 1 只試做山本五十六（中途島海戰的日方指揮官）。
+// 階段 1 試做山本五十六；階段 2 第 1 批補上規劃 9.5 的其餘 4 位（昭和天皇、東條英機、羅斯福、邱吉爾）。
 export const PACIFICWAR_REF_FIGURES = [
+  { datasetId: 'japanAtlas', id: 'fig_jp_showa_emperor', faction: 'axis' },
+  { datasetId: 'japanAtlas', id: 'fig_jp_tojo_hideki', faction: 'axis' },
   { datasetId: 'japanAtlas', id: 'fig_jp_yamamoto_isoroku', faction: 'axis' },
+  { datasetId: 'europeWarAtlas', id: 'fig_ew_roosevelt', faction: 'allies' },
+  { datasetId: 'europeWarAtlas', id: 'fig_ew_churchill', faction: 'allies' },
 ];
 
 // 本模組在專題資料集清單（src/data/topicDatasets.js）裡的描述。

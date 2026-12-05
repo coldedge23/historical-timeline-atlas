@@ -2613,7 +2613,7 @@
   },
   "japanAtlas>evt_jp_fall_of_singapore_1942": {
    "新加坡": null,
-   "山下奉文": null,
+   "山下奉文": "pacificWarAtlas:fig_pw_yamashita_tomoyuki",
    "太平洋戰爭": null,
    "中途島": null
   },
@@ -2652,12 +2652,12 @@
   "japanAtlas>evt_jp_surrender_missouri_1945": {
    "降伏文書": null,
    "密蘇里號": null,
-   "麥克阿瑟": null,
+   "麥克阿瑟": "pacificWarAtlas:fig_pw_macarthur",
    "重光葵": null
   },
   "japanAtlas>evt_jp_allied_occupation_1945": {
    "GHQ": null,
-   "麥克阿瑟": null,
+   "麥克阿瑟": "pacificWarAtlas:fig_pw_macarthur",
    "農地改革": null,
    "財閥解體": null
   },
@@ -2781,6 +2781,19 @@
   "pacificWarAtlas>evt_pw_us_declares_war_on_japan_1941": {
    "羅斯福": "europeWarAtlas:fig_ew_roosevelt",
    "珍珠港事件": null
+  },
+  "pacificWarAtlas>evt_pw_fall_of_singapore_1942": {
+   "山下奉文": "pacificWarAtlas:fig_pw_yamashita_tomoyuki",
+   "白思華": "pacificWarAtlas:fig_pw_percival"
+  },
+  "pacificWarAtlas>evt_pw_bataan_death_march_1942": {
+   "巴丹": null,
+   "戰俘": null
+  },
+  "pacificWarAtlas>evt_pw_doolittle_raid_1942": {
+   "杜立德": null,
+   "海爾賽": null,
+   "大黃蜂號": null
   }
  }
 }

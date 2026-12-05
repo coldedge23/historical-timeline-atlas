@@ -1301,7 +1301,7 @@
   "japanAtlas>fig_jp_yosano_akiko": "26ebe3e68ef6be4a",
   "japanAtlas>fig_jp_konoe_fumimaro": "db79293630072910",
   "japanAtlas>fig_jp_tojo_hideki": "230310b00d493109",
-  "japanAtlas>fig_jp_yamamoto_isoroku": "afa63a7aa5619f77",
+  "japanAtlas>fig_jp_yamamoto_isoroku": "0a7d91b5a2e95cbd",
   "japanAtlas>fig_jp_ishiwara_kanji": "ad4d4d4050cfbec3",
   "japanAtlas>fig_jp_yoshida_shigeru": "e6085cc6756c29fd",
   "japanAtlas>fig_jp_hatoyama_ichiro": "0d78f10740281a19",
@@ -1463,6 +1463,18 @@
   "europeWarAtlas>fig_ew_rb_williams": "fe91d6b370e4e1ef",
   "europeWarAtlas>fig_ew_nedic": "072e9d41eecc3488",
   "europeWarAtlas>fig_ew_avramescu": "fe8c8df76e602ac9",
-  "pacificWarAtlas>fig_jp_yamamoto_isoroku": "09e77eb85c115247"
+  "pacificWarAtlas>fig_pw_nagumo_chuichi": "5ea7bb2159462811",
+  "pacificWarAtlas>fig_pw_yamashita_tomoyuki": "bf6735a17c0c83cb",
+  "pacificWarAtlas>fig_pw_homma_masaharu": "e8d378576c9f5f39",
+  "pacificWarAtlas>fig_pw_imamura_hitoshi": "59af7d241e249406",
+  "pacificWarAtlas>fig_pw_macarthur": "37597dc2516bf860",
+  "pacificWarAtlas>fig_pw_wainwright": "dbded4d0d39915bb",
+  "pacificWarAtlas>fig_pw_percival": "e6209bce856683bc",
+  "pacificWarAtlas>fig_pw_doorman": "c4af00871e8b88fa",
+  "pacificWarAtlas>fig_jp_showa_emperor": "5e05903de9a4be43",
+  "pacificWarAtlas>fig_jp_tojo_hideki": "230310b00d493109",
+  "pacificWarAtlas>fig_jp_yamamoto_isoroku": "b65d004830fee5d0",
+  "pacificWarAtlas>fig_ew_roosevelt": "12a9b79bfefa3b4b",
+  "pacificWarAtlas>fig_ew_churchill": "ab52648005019105"
  }
 }

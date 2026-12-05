@@ -44,6 +44,25 @@ test('date line: Midway (west longitude) projects east of every anchor city; its
   assert.ok(mirrorX < x && x - mirrorX > 40, `mirror ${mirrorX} vs ${x}`);
 });
 
+// 地點就在城市的紀錄（沒有 locationNote）與 Natural Earth 城市點（規劃 4.5）。
+const ANCHORS = [
+  ['bat_pw_singapore_1942', 'Singapore'],
+  ['evt_pw_fall_of_singapore_1942', 'Singapore'],
+  ['evt_pw_doolittle_raid_1942', 'Tokyo'],
+];
+const byId = (id) => records.find((r) => r.id === id);
+const offBy = ([lng, lat], c) => Math.hypot(lng - c.lng, lat - c.lat);
+
+test('anchors: records placed at a city lie within 1° of its Natural Earth point', () => {
+  for (const [id, name] of ANCHORS) {
+    const r = byId(id);
+    assert.ok(r, id);
+    assert.equal(r.locationNote, undefined, id);
+    assert.ok(offBy(r.coordinates, city(name)) <= 1, `${id} 離 ${name} 超過 1°`);
+    assert.ok(offBy([r.coordinates[1], r.coordinates[0]], city(name)) > 1, `${id} 座標顛倒時要抓得到`);
+  }
+});
+
 test('swapped coordinates ([lat, lng]) fail the bounds check', () => {
   for (const r of records) assert.equal(insideBounds([r.coordinates[1], r.coordinates[0]], PACIFICWAR_MAP_BOUNDS), false, r.id);
 });

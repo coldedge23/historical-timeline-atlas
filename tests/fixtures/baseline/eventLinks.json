@@ -581,6 +581,9 @@
   "europeWarAtlas>evt_ew_execution_of_mussolini_1945": "da5d37859b2aea17",
   "europeWarAtlas>evt_ew_death_of_hitler_1945": "83026bfdb440bffb",
   "europeWarAtlas>evt_ew_german_surrender_1945": "b9b58a997ee25ac3",
-  "pacificWarAtlas>evt_pw_us_declares_war_on_japan_1941": "b9b58a997ee25ac3"
+  "pacificWarAtlas>evt_pw_us_declares_war_on_japan_1941": "b9b58a997ee25ac3",
+  "pacificWarAtlas>evt_pw_fall_of_singapore_1942": "dc812ebc0d7d83a3",
+  "pacificWarAtlas>evt_pw_bataan_death_march_1942": "0ae95b0f7dfb7e1a",
+  "pacificWarAtlas>evt_pw_doolittle_raid_1942": "b9b58a997ee25ac3"
  }
 }

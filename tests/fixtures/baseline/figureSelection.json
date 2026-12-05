@@ -8467,6 +8467,54 @@
     "europewar",
     "ewar_blitz",
     "europeWarAtlas:evt_ew_german_soviet_pact_1939"
+   ],
+   "pacificWarAtlas:fig_pw_nagumo_chuichi": [
+    "pacificWarAtlas:fig_pw_nagumo_chuichi",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_yamashita_tomoyuki": [
+    "pacificWarAtlas:fig_pw_yamashita_tomoyuki",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942"
+   ],
+   "pacificWarAtlas:fig_pw_homma_masaharu": [
+    "pacificWarAtlas:fig_pw_homma_masaharu",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_imamura_hitoshi": [
+    "pacificWarAtlas:fig_pw_imamura_hitoshi",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_macarthur": [
+    "pacificWarAtlas:fig_pw_macarthur",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_wainwright": [
+    "pacificWarAtlas:fig_pw_wainwright",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_percival": [
+    "pacificWarAtlas:fig_pw_percival",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_fall_of_singapore_1942"
+   ],
+   "pacificWarAtlas:fig_pw_doorman": [
+    "pacificWarAtlas:fig_pw_doorman",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
    ]
   },
   "taiwanPage": {

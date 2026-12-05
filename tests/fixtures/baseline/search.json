@@ -3397,6 +3397,14 @@
     ],
     [
      "battle",
+     "pacificWarAtlas",
+     "bat_pw_wake_1941",
+     "威克島戰役",
+     "1941 年 12 月 8 日 – 12 月 23 日 · 威克島",
+     30
+    ],
+    [
+     "battle",
      "europeWarAtlas",
      "bat_ew_battle_of_berlin_1945",
      "柏林戰役",
@@ -3417,14 +3425,6 @@
      "bat_ew_norwegian_campaign_1940",
      "挪威戰役",
      "1940 年 4 月 9 日 – 6 月 10 日 · 挪威",
-     30
-    ],
-    [
-     "battle",
-     "europeWarAtlas",
-     "bat_ew_battles_of_rzhev_1942",
-     "勒熱夫戰役",
-     "1942 年 1 月 8 日 – 1943 年 3 月 31 日 · 勒熱夫",
      30
     ]
    ],
@@ -8122,18 +8122,18 @@
     ],
     [
      "battle",
-     "europeWarAtlas",
-     "bat_ew_battle_of_berlin_1945",
-     "柏林戰役",
-     "1945 年 4 月 16 日 – 5 月 2 日 · 柏林",
+     "pacificWarAtlas",
+     "bat_pw_wake_1941",
+     "威克島戰役",
+     "1941 年 12 月 8 日 – 12 月 23 日 · 威克島",
      30
     ],
     [
      "battle",
      "europeWarAtlas",
-     "bat_ew_tunisian_campaign_1942",
-     "突尼西亞戰役",
-     "1942 年 11 月 17 日 – 1943 年 5 月 13 日 · 突尼西亞",
+     "bat_ew_battle_of_berlin_1945",
+     "柏林戰役",
+     "1945 年 4 月 16 日 – 5 月 2 日 · 柏林",
      30
     ]
    ],
@@ -12823,6 +12823,14 @@
     ],
     [
      "battle",
+     "pacificWarAtlas",
+     "bat_pw_wake_1941",
+     "威克島戰役",
+     "1941 年 12 月 8 日 – 12 月 23 日 · 威克島",
+     30
+    ],
+    [
+     "battle",
      "europeWarAtlas",
      "bat_ew_battle_of_berlin_1945",
      "柏林戰役",
@@ -12835,14 +12843,6 @@
      "bat_ew_tunisian_campaign_1942",
      "突尼西亞戰役",
      "1942 年 11 月 17 日 – 1943 年 5 月 13 日 · 突尼西亞",
-     30
-    ],
-    [
-     "battle",
-     "europeWarAtlas",
-     "bat_ew_norwegian_campaign_1940",
-     "挪威戰役",
-     "1940 年 4 月 9 日 – 6 月 10 日 · 挪威",
      30
     ]
    ],

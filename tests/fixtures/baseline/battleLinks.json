@@ -9463,7 +9463,7 @@
      [
       "南雲忠一",
       "第一航空艦隊司令長官",
-      null
+      "pacificWarAtlas:fig_pw_nagumo_chuichi"
      ]
     ]
    ],
@@ -9495,7 +9495,7 @@
      [
       "南雲忠一",
       "第一航空艦隊司令長官",
-      null
+      "pacificWarAtlas:fig_pw_nagumo_chuichi"
      ]
     ]
    ],
@@ -11897,6 +11897,247 @@
    ],
    "event": "europeWarAtlas:evt_ew_death_of_hitler_1945"
   },
+  "pacificWarAtlas>bat_pw_pearl_harbor_1941": {
+   "attacker": [
+    "日本",
+    "航艦 6 艘，艦載機 353 架分兩波攻擊",
+    "不到 100 人；飛機 29 架",
+    [
+     [
+      "山本五十六",
+      "聯合艦隊司令長官",
+      "japanAtlas:fig_jp_yamamoto_isoroku"
+     ],
+     [
+      "南雲忠一",
+      "第一航空艦隊司令長官（機動部隊指揮官）",
+      "pacificWarAtlas:fig_pw_nagumo_chuichi"
+     ]
+    ]
+   ],
+   "defender": [
+    "美國",
+    "戰艦 8 艘、巡洋艦 8 艘、驅逐艦 30 艘、潛艦 4 艘、其他艦艇 73 艘；飛機 390 架",
+    "死亡或失蹤 2,403 人（海軍 2,008、陸戰隊 109、陸軍 218、平民 68），受傷 1,178 人；戰艦 5 艘沉沒、3 艘受損，飛機 188 架被毀",
+    [
+     [
+      "金梅爾",
+      "美國太平洋艦隊總司令",
+      null
+     ],
+     [
+      "蕭特",
+      "美國陸軍夏威夷軍區司令",
+      null
+     ]
+    ]
+   ],
+   "event": null
+  },
+  "pacificWarAtlas>bat_pw_malaya_1941": {
+   "attacker": [
+    "日本",
+    "125,408 人、飛機 799 架、火砲 440 門以上、戰車 265 輛",
+    "9,657–14,768 人傷亡（陣亡 3,507–5,240 人）",
+    [
+     [
+      "山下奉文",
+      "第 25 軍司令官",
+      "pacificWarAtlas:fig_pw_yamashita_tomoyuki"
+     ]
+    ]
+   ],
+   "defender": [
+    "大英國協",
+    "130,246 人、飛機 253 架、火砲 810 門",
+    "130,246–138,708 人傷亡，其中約 12 萬人以上被俘或失蹤（含新加坡戰役）；澳洲部隊 1,789 人陣亡、1,306 人受傷",
+    [
+     [
+      "白思華",
+      "馬來亞英軍司令",
+      "pacificWarAtlas:fig_pw_percival"
+     ]
+    ]
+   ],
+   "event": null
+  },
+  "pacificWarAtlas>bat_pw_philippines_1941": {
+   "attacker": [
+    "日本",
+    "129,435 人、戰車 90 輛、飛機 541 架",
+    "日方資料 11,225 人（陣亡 4,130、失蹤 287、受傷 6,808）；美方估計 17,000–19,000 人",
+    [
+     [
+      "本間雅晴",
+      "第 14 軍司令官",
+      "pacificWarAtlas:fig_pw_homma_masaharu"
+     ]
+    ]
+   ],
+   "defender": [
+    "美國、菲律賓",
+    "151,000 人、戰車 108 輛、飛機 277 架",
+    "陣亡 25,000 人、受傷 21,000 人、被俘 100,000 人",
+    [
+     [
+      "麥克阿瑟",
+      "美國遠東陸軍司令",
+      "pacificWarAtlas:fig_pw_macarthur"
+     ],
+     [
+      "溫萊特",
+      "麥克阿瑟撤離後的駐菲美軍指揮官",
+      "pacificWarAtlas:fig_pw_wainwright"
+     ]
+    ]
+   ],
+   "event": "pacificWarAtlas:evt_pw_bataan_death_march_1942"
+  },
+  "pacificWarAtlas>bat_pw_wake_1941": {
+   "attacker": [
+    "日本",
+    "首次登陸（12 月 11 日）特別陸戰隊約 450 人；12 月 23 日登陸 1,500 人",
+    "12 月 11 日陣亡 200 人以上、驅逐艦 2 艘沉沒；第二次登陸約 600 人傷亡",
+    [
+     [
+      "梶岡定道",
+      "攻略部隊指揮官",
+      null
+     ]
+    ]
+   ],
+   "defender": [
+    "美國",
+    "陸戰隊官兵 449 人（第 1 防禦營分遣隊與 VMF-211 戰鬥機中隊）、海軍 68 人、陸軍 5 人；另有平民 1,216 人",
+    "52 人陣亡、49 人受傷、2 人失蹤、433 人被俘；平民 70 人死亡、1,104 人被拘留",
+    [
+     [
+      "德弗羅",
+      "陸戰隊第 1 防禦營分遣隊指揮官",
+      null
+     ]
+    ]
+   ],
+   "event": null
+  },
+  "pacificWarAtlas>bat_pw_dutch_east_indies_1942": {
+   "attacker": [
+    "日本",
+    "107,800 人、軍艦 52 艘、潛艦 18 艘、飛機 609 架",
+    "671 人陣亡",
+    [
+     [
+      "今村均",
+      "第 16 軍司令官",
+      "pacificWarAtlas:fig_pw_imamura_hitoshi"
+     ]
+    ]
+   ],
+   "defender": [
+    "荷蘭、英國、美國、澳洲",
+    "148,000 人（當地部隊 100,000、荷蘭正規軍 40,000、英美正規軍 8,000）、軍艦 33 艘、潛艦 41 艘、飛機 234 架",
+    "2,384 人陣亡、100,000 人以上被俘；艦艇 24 艘沉沒",
+    [
+     [
+      "多爾曼",
+      "盟軍（ABDA）打擊部隊指揮官，爪哇海海戰中戰死",
+      "pacificWarAtlas:fig_pw_doorman"
+     ]
+    ]
+   ],
+   "event": null
+  },
+  "pacificWarAtlas>bat_pw_singapore_1942": {
+   "attacker": [
+    "日本",
+    "36,000 人、火砲 440 門",
+    "陣亡 1,713–1,714 人、受傷 2,772–3,378 人",
+    [
+     [
+      "山下奉文",
+      "第 25 軍司令官",
+      "pacificWarAtlas:fig_pw_yamashita_tomoyuki"
+     ]
+    ]
+   ],
+   "defender": [
+    "大英國協",
+    "85,000 人、火砲 300 門",
+    "約 5,000 人死傷；被俘約 80,000 人（維基百科資訊框）至 130,000 人（澳洲戰爭紀念館，含馬來亞撤入的部隊）",
+    [
+     [
+      "白思華",
+      "馬來亞英軍司令",
+      "pacificWarAtlas:fig_pw_percival"
+     ]
+    ]
+   ],
+   "event": "pacificWarAtlas:evt_pw_fall_of_singapore_1942"
+  },
+  "pacificWarAtlas>bat_pw_java_sea_1942": {
+   "attacker": [
+    "日本",
+    "重巡洋艦 2 艘、輕巡洋艦 2 艘、驅逐艦 14 艘；運輸船 10 艘",
+    "36 人陣亡；驅逐艦 3 艘受損",
+    [
+     [
+      "高木武雄",
+      "日方艦隊指揮官",
+      null
+     ]
+    ]
+   ],
+   "defender": [
+    "荷蘭、美國、英國、澳洲",
+    "重巡洋艦 2 艘、輕巡洋艦 3 艘、驅逐艦 9 艘",
+    "2,300 人陣亡；輕巡洋艦 2 艘、驅逐艦 3 艘沉沒",
+    [
+     [
+      "多爾曼",
+      "盟軍（ABDA）打擊部隊指揮官，戰死",
+      "pacificWarAtlas:fig_pw_doorman"
+     ]
+    ]
+   ],
+   "event": null
+  },
+  "pacificWarAtlas>bat_pw_coral_sea_1942": {
+   "attacker": [
+    "日本",
+    "艦隊航艦 2 艘、輕航艦 1 艘、巡洋艦 9 艘、驅逐艦 15 艘、運輸船 12 艘，艦載機 139 架",
+    "966 人陣亡、飛機 69–97 架；輕航艦祥鳳號沉沒，航艦翔鶴號重創",
+    [
+     [
+      "井上成美",
+      "第四艦隊司令長官",
+      null
+     ],
+     [
+      "高木武雄",
+      "機動部隊指揮官",
+      null
+     ]
+    ]
+   ],
+   "defender": [
+    "美國、澳洲",
+    "艦隊航艦 2 艘、巡洋艦 8 艘、驅逐艦 14 艘，艦載機 128 架",
+    "715 人陣亡、飛機 69 架；航艦列星頓號、驅逐艦辛斯號、油輪尼奧肖號沉沒，約克鎮號受損",
+    [
+     [
+      "弗萊徹",
+      "第 17 特遣艦隊司令",
+      null
+     ],
+     [
+      "克雷斯",
+      "美澳巡洋艦支隊指揮官",
+      null
+     ]
+    ]
+   ],
+   "event": null
+  },
   "pacificWarAtlas>bat_pw_midway_1942": {
    "attacker": [
     "日本",
@@ -11911,7 +12152,7 @@
      [
       "南雲忠一",
       "機動部隊（第一航艦打擊部隊）指揮官",
-      null
+      "pacificWarAtlas:fig_pw_nagumo_chuichi"
      ]
     ]
    ],
