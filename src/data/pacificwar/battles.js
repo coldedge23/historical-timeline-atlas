@@ -49,7 +49,8 @@ const WP_PEARL = wikipedia('Attack on Pearl Harbor', 1389278661,
   '資訊框指揮官：美方金梅爾（Husband E. Kimmel）、蕭特（Walter Short）；日方山本五十六、南雲忠一。美方兵力：戰艦 8、巡洋艦 8、驅逐艦 30、潛艦 4、其他艦艇 73 艘，飛機 390 架',
   ['attacker.commanders', 'defender.commanders', 'defender.forcesEstimate']);
 
-const AWM_MALAYA = { ...AWM_SINGAPORE, claims: ['startDate'] };
+// 這篇澳洲戰爭紀念館文章從 12 月 8 日登陸寫到 2 月 15 日新加坡投降，起訖日都以它為主要來源（補輔助來源第二批，2026-12-05）。
+const AWM_MALAYA = { ...AWM_SINGAPORE, claims: ['startDate', 'endDate'] };
 const WP_MALAYA = wikipedia('Malayan campaign', 1389451535,
   '資訊框日期 8 December 1941 – 15 February 1942。指揮官列英方白思華（Arthur Percival）等、日方山下奉文等。兵力：英方 130,246 人、飛機 253 架、火砲 810 門；'
   + '日方 125,408 人、飛機 799 架、火砲 440 門以上、戰車 265 輛。損失：英方 130,246–138,708 人傷亡，其中約 12 萬人以上被俘或失蹤；日方 9,657–14,768 人傷亡（陣亡 3,507–5,240 人）',
@@ -81,8 +82,15 @@ const WP_SINGAPORE = wikipedia('Battle of Singapore', 1388020015,
 const WP_DEI = wikipedia('Dutch East Indies campaign', 1389451926,
   '資訊框日期 January 11 – March 9, 1942。指揮官列今村均（Hitoshi Imamura）、多爾曼（Karel Doorman）等。'
   + '兵力：盟軍 148,000 人（當地部隊 100,000、荷蘭正規軍 40,000、英美正規軍 8,000）、軍艦 33 艘、潛艦 41 艘、飛機 234 架；日方 107,800 人、軍艦 52 艘、潛艦 18 艘、飛機 609 架。'
-  + '損失：盟軍 2,384 人陣亡、100,000 人以上被俘、艦艇 24 艘沉沒；日方 671 人陣亡。本模組找不到可線上閱讀的荷蘭官方戰史，本戰役只有輔助來源',
+  + '損失：盟軍 2,384 人陣亡、100,000 人以上被俘、艦艇 24 艘沉沒；日方 671 人陣亡。本模組找不到可線上閱讀的荷蘭官方戰史，起日另見 NHHC 的 ONI 戰鬥敘述',
   ['startDate', 'endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+// 美國海軍情報局（ONI）戰時編寫的戰鬥敘述，NHHC 線上閱覽室全文轉載（補輔助來源第二批，2026-12-05）。
+const NHHC_JAVA_SEA_CAMPAIGN = {
+  title: 'Naval History and Heritage Command: Java Sea Campaign (ONI Combat Narrative)',
+  url: 'https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/j/java-sea-campaign.html', ...REVIEWED,
+  claimScope: '日軍從達沃與和樂島出發，1 月 11 日攻佔婆羅洲的打拉根與西里伯斯的萬鴉老（原文 had taken Tarakan (Borneo) and Menado (Celebes) on January 11th）。頁面沒有寫荷屬東印度投降的日期',
+  claims: ['startDate'],
+};
 
 const NHHC_JAVA = nhhc('Battles of Java Sea and Sunda Strait', '1942/java-sunda.html',
   '爪哇海海戰期間 27–28 February 1942：盟軍（ABDA）打擊部隊殘部攔截進犯爪哇的日軍船團，因缺乏空中掩護與通訊困難而失敗', ['startDate', 'endDate']);
@@ -119,10 +127,10 @@ const WP_GUADALCANAL = wikipedia('Guadalcanal campaign', 1389485151,
   + '日方 19,200 人死亡（其中 8,500 人戰死）、1,000 人被俘，艦艇 38 艘、飛機 683 架，10,652 人撤出',
   ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
 
-const DVA_KOKODA = dva('Kokoda Track Campaign 1942', 'kokoda-1942',
-  '日軍橫山與助大佐的先遣部隊 1942 年 7 月 21 日在戈納以東的巴沙布亞登陸，7 月 23 日在阿瓦拉發生戰役的第一次交戰；日軍南海支隊由堀井富太郎指揮，上級為第 17 軍司令官百武晴吉。'
+const DVA_KOKODA = dva('Australians in the Kokoda Track Campaign 21 July to 16 November 1942', 'kokoda-1942',
+  '頁面標題的期間 21 July to 16 November 1942。日軍橫山與助大佐的先遣部隊 1942 年 7 月 21 日在戈納以東的巴沙布亞登陸，7 月 23 日在阿瓦拉發生戰役的第一次交戰；日軍南海支隊由堀井富太郎指揮，上級為第 17 軍司令官百武晴吉。'
   + '澳方由第 7 師師長艾倫少將兼任馬魯布拉部隊指揮官，之後由瓦西接任；麥克阿瑟與布雷米曾施壓要求加速推進。澳軍 11 月 2 日收復科科達，11 月 10 日在奧伊維—戈拉里獲勝，日軍放棄攻取莫士比港，退守布納—戈納',
-  ['startDate', 'attacker.commanders', 'defender.commanders']);
+  ['startDate', 'endDate', 'attacker.commanders', 'defender.commanders']);
 const AWM_KOKODA = {
   title: 'Australian War Memorial: Kokoda (encyclopedia)',
   url: 'https://www.awm.gov.au/articles/encyclopedia/kokoda', ...REVIEWED,
@@ -393,7 +401,7 @@ export const PACIFICWAR_BATTLES = [
     victor: 'attacker', victorStatement: '荷屬東印度軍投降，日軍佔領荷屬東印度',
     strategicOutcome: '日軍佔領荷屬東印度',
     significance: 'NHHC 認為盟軍 ABDA 聯合司令部的短暫混亂與最後的爪哇海海戰失敗，是聯軍作戰中一切可能出錯的教科書案例（H-Gram 003-2）',
-    relatedBattleIds: ['bat_pw_java_sea_1942'], sources: [WP_DEI, HGRAM_ABDA],
+    relatedBattleIds: ['bat_pw_java_sea_1942'], sources: [WP_DEI, NHHC_JAVA_SEA_CAMPAIGN, HGRAM_ABDA],
   },
   {
     id: 'bat_pw_java_sea_1942', name: '爪哇海戰', year: 1942, startDate: '1942-02-27', endDate: '1942-02-28',

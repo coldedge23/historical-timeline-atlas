@@ -70,6 +70,13 @@ const KANTEI_TOJO = {
   claimScope: '在職期間 昭和16年10月18日～昭和19年7月22日（1941-10-18 至 1944-07-22，7 月 22 日小磯內閣成立）。頁面未寫總辭日期',
   claims: [],
 };
+// 美國戰略轟炸調查團 1946 年報告，NHHC 線上閱覽室全文轉載（補輔助來源第二批，2026-12-05）。
+const NHHC_JAPANS_STRUGGLE = {
+  title: "Naval History and Heritage Command: Japan's Struggle to End the War - 1946 (U.S. Strategic Bombing Survey)",
+  url: 'https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/j/japans-struggle-end-war-1946.html', ...REVIEWED,
+  claimScope: '塞班島的勝利後十天，1944 年 7 月 18 日東條英機內閣垮台，該內閣自 1941 年 10 月 20 日起連續執政（原文 on 18 July 1944, the cabinet headed by Gen. Hideki Tojo fell）',
+  claims: ['date'],
+};
 const JAWP_TOJO_CABINET = {
   title: 'Wikipedia (日本語): 東條内閣',
   url: 'https://ja.wikipedia.org/w/index.php?title=%E6%9D%B1%E6%A2%9D%E5%86%85%E9%96%A3&oldid=111796475', ...REVIEWED, auxiliary: true, accessedAt: '2026-12-05',
@@ -173,7 +180,7 @@ export const PACIFICWAR_EVENTS = [
     faction: 'axis',
     figureIds: ['fig_jp_tojo_hideki'],
     tags: ['東條英機', '小磯國昭', '塞班島'],
-    sources: [KANTEI_TOJO, JAWP_TOJO_CABINET],
+    sources: [KANTEI_TOJO, NHHC_JAPANS_STRUGGLE, JAWP_TOJO_CABINET],
   },
   {
     id: 'evt_pw_yamamoto_shot_down_1943',
