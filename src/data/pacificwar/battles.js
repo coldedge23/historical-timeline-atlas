@@ -60,11 +60,19 @@ const NHHC_PHILIPPINES = nhhc('Attacks on the Philippines, Guam, and Wake', '194
   '1941 年 12 月 8 日日軍空襲菲律賓的美軍與菲軍基地，作為多處兩棲登陸的前奏', ['startDate']);
 const NHHC_BATAAN = nhhc('Bataan and Corregidor', '1942/bataan-corregidor.html',
   '標題期間 December 1941–May 1942；科雷希多 5 月 6 日向日軍投降', []);
+// 美國陸軍軍事史中心的戰役簡介（補輔助來源第二批，Ivan 決定結束日改採 5 月 6 日，2026-12-05）。
+const CMH_ASIATIC_PACIFIC = {
+  title: 'U.S. Army Center of Military History: World War II - Asiatic-Pacific Theater (Brief Summaries of the Named Campaigns)',
+  url: 'https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/World-War-II/World-War-II-Asiatic-Pacific-Theater/', ...REVIEWED,
+  claimScope: '巴丹守軍 1942 年 4 月 9 日投降；溫萊特 1942 年 5 月 6 日交出科雷希多與菲律賓其他地方的其餘美軍（原文 General Wainwright surrendered the remainder of the American forces on Corregidor and elsewhere in the Philippines on 6 May 1942）。'
+    + '頁首的戰役期間（Philippine Islands 7 December 1941 – 10 May 1942）是陸軍參戰紀錄用的期間，不採用',
+  claims: ['endDate'],
+};
 const WP_PHILIPPINES = wikipedia('Philippines campaign (1941–1942)', 1389451584,
-  '資訊框日期 8 December 1941 – 8 May 1942。指揮官列日方本間雅晴（Masaharu Homma）等、美方麥克阿瑟（Douglas MacArthur）、溫萊特（Jonathan Wainwright）等。'
+  '資訊框日期 8 December 1941 – 8 May 1942（本模組結束日改採 CMH 的 5 月 6 日）。指揮官列日方本間雅晴（Masaharu Homma）等、美方麥克阿瑟（Douglas MacArthur）、溫萊特（Jonathan Wainwright）等。'
   + '兵力：日方 129,435 人、戰車 90 輛、飛機 541 架；美菲 151,000 人、戰車 108 輛、飛機 277 架。'
   + '損失：日方資料 11,225 人（陣亡 4,130、失蹤 287、受傷 6,808），美方估計 17,000–19,000 人；美菲陣亡 25,000 人、受傷 21,000 人、被俘 100,000 人',
-  ['endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+  ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
 
 const NHHC_WAKE = nhhc('The Forsaken Defenders of Wake Island', '1941/philippines/defenders-of-wake.html',
   '12 月 8 日（威克島當地日期）日機空襲；12 月 11 日梶岡定道少將指揮的攻略部隊以約 450 名特別陸戰隊進攻失敗，日方陣亡 200 人以上、驅逐艦 2 艘沉沒；'
@@ -231,6 +239,13 @@ const WP_LEYTE = wikipedia('Battle of Leyte', 1381229724,
   + '損失：美方 3,504 人陣亡、11,991 人受傷、183 人失蹤；日方 65,000 人死亡、714–828 人被俘',
   ['endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
 
+// 結束日各來源不一：維持維基百科的 12 月 26 日，簡介並列 NHHC 的 12 月 20 日（Ivan 決定，2026-12-05）。
+const NHHC_COMMUNIQUES_LEYTE = {
+  title: 'Naval History and Heritage Command: Navy Department Communiques 301 to 600',
+  url: 'https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/n/navy-depart-communiques-301-600.html', ...REVIEWED,
+  claimScope: '年表 1944 年 12 月 20 日條：麥克阿瑟在雷伊泰的司令部宣布島上有組織的抵抗已經結束（原文 20 December Organized resistance on Leyte has ended）。只供核對結束日',
+  claims: [],
+};
 const CMH_LEYTE = {
   title: 'U.S. Army Center of Military History: Leyte: The Return to the Philippines (M. Hamlin Cannon, CMH Pub 5-9) 出版目錄頁',
   url: 'https://history.army.mil/Publications/Publications-Catalog/Leyte/', ...REVIEWED,
@@ -335,12 +350,12 @@ export const PACIFICWAR_BATTLES = [
     relatedBattleIds: ['bat_pw_singapore_1942'], sources: [AWM_MALAYA, WP_MALAYA],
   },
   {
-    id: 'bat_pw_philippines_1941', name: '菲律賓戰役（1941–1942）', year: 1941, startDate: '1941-12-08', endDate: '1942-05-08',
+    id: 'bat_pw_philippines_1941', name: '菲律賓戰役（1941–1942）', year: 1941, startDate: '1941-12-08', endDate: '1942-05-06',
     scale: 'campaign', modes: ['land', 'amphibious', 'siege'], theaters: ['philippines'],
     locationAncient: '菲律賓群島', locationModern: '菲律賓',
     coordinates: [120.48, 14.63],
     locationNote: '戰役範圍是菲律賓群島；地圖座標取主要戰場巴丹半島作為代表位置',
-    summary: '日軍空襲菲律賓的美軍基地後在呂宋島等地登陸。美菲軍退守巴丹半島與科雷希多島，巴丹 4 月失守，科雷希多 5 月 6 日投降。',
+    summary: '日軍空襲菲律賓的美軍基地後在呂宋島等地登陸。美菲軍退守巴丹半島與科雷希多島，巴丹 4 月 9 日失守，5 月 6 日溫萊特交出科雷希多與菲律賓其他地方的其餘美軍（美國陸軍軍事史中心）；英文維基百科資訊框記戰役到 5 月 8 日。',
     attacker: side('日本', 'axis', [cmd('本間雅晴', '第 14 軍司令官')],
       '129,435 人、戰車 90 輛、飛機 541 架', '日方資料 11,225 人（陣亡 4,130、失蹤 287、受傷 6,808）；美方估計 17,000–19,000 人'),
     defender: side('美國、菲律賓', 'allies', [cmd('麥克阿瑟', '美國遠東陸軍司令'), cmd('溫萊特', '麥克阿瑟撤離後的駐菲美軍指揮官')],
@@ -349,7 +364,7 @@ export const PACIFICWAR_BATTLES = [
     victor: 'attacker', victorStatement: '美菲軍投降，日軍佔領菲律賓',
     strategicOutcome: '美國在西太平洋的主要基地失守',
     significance: '被俘的美菲官兵隨後經歷巴丹死亡行軍',
-    relatedBattleIds: [], sources: [NHHC_PHILIPPINES, NHHC_BATAAN, WP_PHILIPPINES],
+    relatedBattleIds: [], sources: [NHHC_PHILIPPINES, NHHC_BATAAN, CMH_ASIATIC_PACIFIC, WP_PHILIPPINES],
   },
   {
     // 島上最高指揮官 Winfield S. Cunningham 不列入指揮官欄：中文譯名「坎寧安」會以名稱誤連到二戰歐洲的英國海軍將領坎寧安（同名誤連風險，比照歐洲前例）。
@@ -669,7 +684,8 @@ export const PACIFICWAR_BATTLES = [
     locationAncient: '菲律賓雷伊泰島', locationModern: '菲律賓雷伊泰島',
     coordinates: [125.01, 11.17],
     summary: '美國第 6 軍團 10 月 20 日登陸雷伊泰島，麥克阿瑟隨部隊涉水上岸。日軍大本營推翻山下奉文的判斷，下令增援雷伊泰，以驅逐艦把部隊運到西岸的奧爾莫克灣。'
-      + '惡劣天氣與泥濘使機場建設一再延誤，神風特攻日增，這兩個月被擊中、擊沉與受損的美國艦艇比雷伊泰灣海戰本身還多。12 月 26 日初期階段結束，第 8 軍團的掃蕩持續到 1945 年 3 月。',
+      + '惡劣天氣與泥濘使機場建設一再延誤，神風特攻日增，這兩個月被擊中、擊沉與受損的美國艦艇比雷伊泰灣海戰本身還多。12 月 26 日初期階段結束，第 8 軍團的掃蕩持續到 1945 年 3 月。'
+      + '結束日各來源不一：英文維基百科記第 6 軍團的初期階段到 12 月 26 日；NHHC 收錄的海軍公報年表記麥克阿瑟司令部 12 月 20 日宣布有組織的抵抗結束。',
     attacker: side('美國', 'allies', [cmd('麥克阿瑟', '西南太平洋戰區總司令'), cmd('克呂格', '第 6 軍團司令')],
       '第 6 軍團約 200,000 人；空中與海上部隊約 120,000 人',
       '3,504 人陣亡、11,991 人受傷、183 人失蹤'),
@@ -679,7 +695,7 @@ export const PACIFICWAR_BATTLES = [
     victor: 'attacker', victorStatement: '美軍控制雷伊泰島',
     strategicOutcome: '美軍在菲律賓中部取得立足點，接著登陸民都洛島，再進攻呂宋（H-Gram 040-2、040-3）',
     significance: '美國陸軍官方戰史稱這場戰役使日本本土與南方佔領地之間被切斷（CMH 出版目錄簡介）',
-    relatedBattleIds: ['bat_pw_leyte_gulf_1944'], sources: [NHHC_LEYTE_LANDING, HGRAM_LEYTE, CMH_LEYTE, WP_LEYTE],
+    relatedBattleIds: ['bat_pw_leyte_gulf_1944'], sources: [NHHC_LEYTE_LANDING, HGRAM_LEYTE, CMH_LEYTE, NHHC_COMMUNIQUES_LEYTE, WP_LEYTE],
   },
   {
     id: 'bat_pw_luzon_1945', name: '呂宋島戰役', year: 1945, startDate: '1945-01-09', endDate: '1945-08-15',
