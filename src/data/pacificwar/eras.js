@@ -40,7 +40,7 @@ export const PACIFICWAR_ERA_DEFS = [
     dateRangeDisplay: '1943 年 11 月 – 1944 年 10 月',
     shortEra: '1943–1944',
     tagline: '塔拉瓦・馬里亞納・帛琉',
-    description: '從塔拉瓦登陸到雷伊泰島登陸前夕。盟軍另一路沿新幾內亞北岸推進，第一批尚未建立這條路線的戰役。',
+    description: '從塔拉瓦登陸到雷伊泰島登陸前夕。盟軍另一路沿新幾內亞北岸推進，以跳躍式登陸奪取荷蘭迪亞、比亞克島。',
     highlightFigures: [],
   },
   {

@@ -322,6 +322,53 @@ const HYPERWAR_TRIUMPH = {
   claims: [],
 };
 
+// 第二批 2a：新幾內亞北岸（太平洋規劃 v13 第十三節，2026-12-11 以內建瀏覽器查閱）。
+const REVIEWED_1211 = { externalReviewed: true, reviewedAt: '2026-12-11' };
+const wikipedia1211 = (article, oldid, claimScope, claims) => ({ ...wikipedia(article, oldid, claimScope, claims), ...REVIEWED_1211, accessedAt: '2026-12-11' });
+const jaWikipedia1211 = (article, oldid, claimScope) => ({
+  title: `Wikipedia (日本語): ${article}`,
+  url: `https://ja.wikipedia.org/w/index.php?title=${encodeURIComponent(article)}&oldid=${oldid}`, ...REVIEWED_1211, auxiliary: true, accessedAt: '2026-12-11',
+  claimScope, claims: [],
+});
+const CMH_PAPUA = {
+  ...CMH_ASIATIC_PACIFIC, ...REVIEWED_1211,
+  claimScope: 'Papua 一段：11 月中旬日軍被逐回北岸的布納、戈納、薩納南達，獲拉包爾增援後固守灘頭；盟軍投入兩個澳洲師、一個美國陸軍師與另一個美國陸軍團，'
+    + '戈納 12 月 9 日、布納 1943 年 1 月 2 日、薩納南達 1 月 23 日失守；以空運補給地面部隊是本戰役的突出成就。頁首的 Papua 期間（23 July 1942 – 23 January 1943）是陸軍參戰紀錄期間',
+  claims: ['endDate'],
+};
+const DVA_BEACHHEADS = { ...dva('Australians at the Battle of the Beachheads 1942 to 1943', 'beachheads-1942-1943',
+  '布納、戈納、薩納南達之戰又稱灘頭陣地之戰，從 1942 年 11 月中旬打到 1943 年 1 月最後一週。澳軍 11 月 22 日開始進攻戈納，12 月 8 日再攻，次日日軍據點幾無生還者；美軍 12 月 14 日進入布納村，1943 年 1 月 2 日盟軍攻佔布納一帶；'
+  + '薩納南達村 1 月 18 日落入澳軍手中，最後的抵抗在 1 月 21 日瓦解。約 9,500 名日軍死亡，6,400 名以上盟軍陣亡或受傷，其中澳洲約 3,400 人。勝利結束日本在巴布亞的作戰，也結束日本攻取莫士比港的企圖，盟軍得以在新幾內亞轉守為攻',
+  ['attacker.casualtiesEstimate', 'defender.casualtiesEstimate']), ...REVIEWED_1211 };
+const WP_BUNA_GONA = wikipedia1211('Battle of Buna–Gona', 1377091130,
+  '資訊框日期 16 November 1942 – 22 January 1943（本模組結束日採 CMH 的 1 月 23 日）。指揮官列盟軍赫林（Edmund Herring）、瓦西（George Vasey）、哈丁（Edwin F. Harding）、艾克爾柏格（Robert L. Eichelberger），'
+  + '日方橫山與助（Yosuke Yokoyama）、安田義達、12 月 6 日起 Tsuyuo Yamagata（漢字未核對）。兵力：盟軍總計 20,000 人以上；日方最初 5,500–6,500 人，總計 11,000–12,000 人。'
+  + '損失：盟軍 1,991 人陣亡、12,300 人以上受傷或患病；日方 7,000 人死亡（戰死 4,000 人，其餘死於疾病）、1,200 名傷患後送、250 人以上被俘',
+  ['startDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const JAWP_YASUDA = jaWikipedia1211('安田義達', 111664012, '開戰時任橫須賀鎮守府第五特別陸戰隊司令，之後守備新幾內亞東部的布納；1943 年 1 月 2 日戰死，追晉海軍中將。只供核對日方指揮官的職務');
+
+const CMH_NEW_GUINEA = {
+  ...CMH_ASIATIC_PACIFIC, ...REVIEWED_1211,
+  claimScope: 'Approach to the Philippines 一段：麥克阿瑟越過韋瓦克、漢薩灣的日軍集結，4 月 22 日陸軍在塔納梅拉灣、艾塔佩、洪堡灣登陸，四天內奪下三處灘頭的機場，在荷屬新幾內亞的荷蘭迪亞建立大型基地，進度比預定提前兩個月；'
+    + '5 月 27 日另一支兩棲部隊登陸比亞克島，日軍拚死固守，第 6 軍團司令克呂格到 1944 年 8 月 20 日才宣布作戰結束；日本為增援比亞克，把卡羅林與馬里亞納約一半的岸基飛機調到新幾內亞西部，隨即得知美軍艦隊出現在馬里亞納。'
+    + '第 8 軍團 1944 年 9 月 7 日在荷蘭迪亞由艾克爾柏格接掌',
+  claims: [],
+};
+const CMH_HOLLANDIA = { ...CMH_NEW_GUINEA, claims: ['startDate'] };
+const CMH_BIAK = { ...CMH_NEW_GUINEA, claims: ['startDate', 'endDate', 'attacker.commanders'] };
+const WP_HOLLANDIA = wikipedia1211('Battle of Hollandia', 1379710086,
+  '資訊框日期 22 April – 6 June 1944，地點荷屬新幾內亞荷蘭迪亞。指揮官列美方麥克阿瑟、艾克爾柏格、巴比（Daniel Barbey），日方 Fusatarō Teshima（漢字未核對）、稻田正純（Masazumi Inada）。'
+  + '兵力：美方約 30,000 人，日方 11,000 人。損失：美方 152 人陣亡、1,057 人受傷；日方 3,300 人陣亡、300 人被俘',
+  ['endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const JAWP_INADA = jaWikipedia1211('稲田正純', 110850029, '1944 年 4 月任第 6 飛行師團長心得（代理），駐荷蘭迪亞時遭美軍奇襲登陸，師團向西約 230 公里撤到薩爾米；同年 8 月停職。只供核對日方指揮官的職務');
+const WP_BIAK = wikipedia1211('Battle of Biak', 1385686289,
+  '資訊框日期 27 May – 17 August 1944（本模組結束日採 CMH 的 8 月 20 日）。指揮官列美方富勒（Horace H. Fuller）、艾克爾柏格、費克特勒（William Fechteler）、肯尼（George C. Kenney），日方葛目直幸、千田貞敏（皆死於此役）。'
+  + '兵力：美方地面步兵 12,000 人、火砲 29 門、戰車 12 輛，海上第 77.2 任務群，空中第 5、第 13 航空軍；日方地面 11,400 人與輕戰車一個中隊，海上戰艦 1、巡洋艦 4、驅逐艦 8，飛機最初 18 架、增至 166 架。'
+  + '損失：美方地面 438 人陣亡、2,361 人受傷、7,234 人非戰鬥減員，海軍 22 人陣亡、14 人失蹤、68 人受傷；日方約 4,700 人陣亡、約 200 人被俘，受傷人數不明',
+  ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const JAWP_KUZUME = jaWikipedia1211('葛目直幸', 111510867, '1941 年 7 月任步兵第 222 聯隊長；參加比亞克島之戰，激戰一個多月後於 1944 年 7 月放棄繼續作戰自決，追晉陸軍中將。只供核對日方指揮官的職務');
+const JAWP_SENDA = jaWikipedia1211('千田貞敏', 111511894, '1944 年 5 月 1 日任第 28 根據地隊司令官，在比亞克島迎擊美軍，壕內交戰一個多月後戰死，追晉海軍中將。只供核對日方指揮官的職務');
+
 const side =(factionName, faction, commanders, forcesEstimate, casualtiesEstimate) => ({ factionName, faction, commanders, forcesEstimate, casualtiesEstimate });
 const cmd = (name, title) => ({ name, title });
 const pair = (attacker, defender) => ({
@@ -559,7 +606,27 @@ export const PACIFICWAR_BATTLES = [
     victor: 'defender', victorStatement: '日軍由陸路奪取莫士比港的攻勢失敗，退回巴布亞北岸（Anzac Portal）',
     strategicOutcome: '日軍放棄攻取莫士比港，轉為固守布納—戈納（Anzac Portal）',
     significance: '澳洲戰爭紀念館稱之為澳洲在二戰中可說最重要的戰役：澳洲人在此死亡最多，日軍也在此最接近澳洲',
-    relatedBattleIds: [], sources: [DVA_KOKODA, AWM_KOKODA, WP_KOKODA],
+    relatedBattleIds: ['bat_pw_buna_gona_1942'], sources: [DVA_KOKODA, AWM_KOKODA, WP_KOKODA],
+  },
+  {
+    id: 'bat_pw_buna_gona_1942', name: '布納–戈納戰役', year: 1942, startDate: '1942-11-16', endDate: '1943-01-23',
+    scale: 'battle', modes: ['land'], theaters: ['south'],
+    locationAncient: '巴布亞領地北岸布納、戈納、薩納南達', locationModern: '巴布亞紐幾內亞北岸布納、戈納、薩納南達',
+    coordinates: [148.35, -8.65],
+    locationNote: '戰場是巴布亞北岸布納到戈納一帶的海岸據點群；地圖座標取維基百科資訊框的位置',
+    summary: '科科達小徑戰役後，日軍退到巴布亞北岸的布納、戈納、薩納南達構築據點，並由拉包爾增援固守。澳軍與美軍從 11 月中旬起反覆強攻，戈納 12 月 9 日、布納 1943 年 1 月 2 日、薩納南達 1 月 23 日失守（美國陸軍軍事史中心）。'
+      + '澳洲稱之為「灘頭陣地之戰」。結束日各來源不一：美國陸軍軍事史中心記薩納南達 1 月 23 日失守，Anzac Portal 記最後的抵抗在 1 月 21 日瓦解，英文維基百科資訊框記 1 月 22 日。',
+    attacker: side('澳洲、美國', 'allies', [cmd('赫林', '新幾內亞部隊指揮官'), cmd('瓦西', '澳洲第 7 師師長'), cmd('艾克爾柏格', '美國第 1 軍軍長')],
+      '總計 20,000 人以上',
+      'Anzac Portal：6,400 人以上陣亡或受傷（其中澳洲約 3,400 人）；英文維基百科：1,991 人陣亡、12,300 人以上受傷或患病'),
+    defender: side('日本', 'axis', [cmd('安田義達', '海軍陸戰隊指揮官，戰死')],
+      '最初 5,500–6,500 人，總計 11,000–12,000 人',
+      'Anzac Portal：約 9,500 人死亡；英文維基百科：約 7,000 人死亡（戰死約 4,000 人，其餘死於疾病）、1,200 名傷患後送、250 人以上被俘'),
+    ...pair('澳洲、美國', '日本'),
+    victor: 'attacker', victorStatement: '盟軍攻佔布納、戈納與薩納南達，日本在巴布亞的作戰結束（Anzac Portal）',
+    strategicOutcome: '日本攻取莫士比港的企圖終結，盟軍得以在新幾內亞轉守為攻（Anzac Portal）',
+    significance: '美國陸軍軍事史中心稱以空運補給地面部隊是這場戰役的突出成就；Anzac Portal 指出此後澳洲人感到新幾內亞的主動權已轉到盟軍手上',
+    relatedBattleIds: ['bat_pw_kokoda_1942'], sources: [CMH_PAPUA, DVA_BEACHHEADS, WP_BUNA_GONA, JAWP_YASUDA],
   },
   {
     id: 'bat_pw_bismarck_sea_1943', name: '俾斯麥海海戰', year: 1943, startDate: '1943-03-02', endDate: '1943-03-04',
@@ -619,6 +686,44 @@ export const PACIFICWAR_BATTLES = [
     strategicOutcome: '美軍取得馬紹爾群島的主要基地，繼續向中太平洋推進',
     significance: 'H-Gram 026-1 認為塔拉瓦的教訓在此付諸實行，證明尼米茲直取瓜加林的決定正確；日軍也因此改採內陸坑道防禦',
     relatedBattleIds: [], sources: [HGRAM_KWAJALEIN, WP_KWAJALEIN],
+  },
+  {
+    id: 'bat_pw_hollandia_1944', name: '荷蘭迪亞戰役', year: 1944, startDate: '1944-04-22', endDate: '1944-06-06',
+    scale: 'battle', modes: ['amphibious', 'land'], theaters: ['south'],
+    locationAncient: '荷屬新幾內亞荷蘭迪亞', locationModern: '印尼巴布亞省查亞普拉',
+    coordinates: [140.717, -2.533],
+    locationNote: '荷蘭迪亞即今查亞普拉；地圖座標取維基百科條目的位置',
+    summary: '麥克阿瑟越過日軍在韋瓦克、漢薩灣的重兵集結，4 月 22 日在荷蘭迪亞的塔納梅拉灣、洪堡灣登陸（雷克利斯行動），四天內奪下機場，荷蘭迪亞隨即成為盟軍的大型基地（美國陸軍軍事史中心）。'
+      + '同日東方的艾塔佩另有一路登陸，本筆的日期、兵力與傷亡只計荷蘭迪亞。日軍第 6 飛行師團向西撤往薩爾米。',
+    attacker: side('美國', 'allies', [cmd('麥克阿瑟', '西南太平洋戰區總司令'), cmd('艾克爾柏格', '美國第 1 軍軍長')],
+      '約 30,000 人', '152 人陣亡、1,057 人受傷'),
+    defender: side('日本', 'axis', [cmd('稻田正純', '第 6 飛行師團長代理')],
+      '11,000 人', '3,300 人陣亡、300 人被俘'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美軍奪下荷蘭迪亞的機場，建立大型基地（美國陸軍軍事史中心）',
+    strategicOutcome: '盟軍一次躍進新幾內亞北岸，進度比預定提前兩個月（美國陸軍軍事史中心）',
+    significance: '繞過日軍重兵據點的跳躍式登陸；荷蘭迪亞成為之後向比亞克推進的空中掩護基地，第 8 軍團 1944 年 9 月也在此設司令部（美國陸軍軍事史中心）',
+    relatedBattleIds: [], sources: [CMH_HOLLANDIA, WP_HOLLANDIA, JAWP_INADA],
+  },
+  {
+    id: 'bat_pw_biak_1944', name: '比亞克島戰役', year: 1944, startDate: '1944-05-27', endDate: '1944-08-20',
+    scale: 'battle', modes: ['amphibious', 'land'], theaters: ['south'],
+    locationAncient: '荷屬新幾內亞海爾芬克灣比亞克島', locationModern: '印尼巴布亞省比亞克島',
+    coordinates: [136, -1],
+    locationNote: '地圖座標取維基百科條目的位置（全島的概略位置）',
+    summary: '美軍 5 月 27 日登陸比亞克島，日軍拚死固守，日本也一度集結海空兵力試圖增援。美國第 6 軍團司令克呂格到 8 月 20 日才宣布作戰結束（美國陸軍軍事史中心）；英文維基百科資訊框記 8 月 17 日。'
+      + '日方守將葛目直幸 7 月自決，海軍的千田貞敏也戰死。',
+    attacker: side('美國', 'allies', [cmd('克呂格', '第 6 軍團司令'), cmd('富勒', '第 41 步兵師師長'), cmd('艾克爾柏格', '美國第 1 軍軍長')],
+      '地面步兵 12,000 人、火砲 29 門、戰車 12 輛；另有海軍第 77.2 任務群與第 5、第 13 航空軍',
+      '地面 438 人陣亡、2,361 人受傷、7,234 人非戰鬥減員；海軍 22 人陣亡、14 人失蹤、68 人受傷'),
+    defender: side('日本', 'axis', [cmd('葛目直幸', '步兵第 222 聯隊長，自決'), cmd('千田貞敏', '第 28 根據地隊司令官，戰死')],
+      '地面 11,400 人與輕戰車一個中隊；海上戰艦 1、巡洋艦 4、驅逐艦 8；飛機最初 18 架，增至 166 架',
+      '約 4,700 人陣亡、約 200 人被俘，受傷人數不明'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美軍佔領比亞克島（美國陸軍軍事史中心）',
+    strategicOutcome: '日本為增援比亞克，把卡羅林與馬里亞納約一半的岸基飛機調到新幾內亞西部，隨即得知美軍艦隊出現在馬里亞納（美國陸軍軍事史中心）',
+    significance: '日軍拚死固守，作戰拖到 8 月才宣布結束；比亞克的爭奪牽動了日本在馬里亞納作戰前的海空兵力部署（美國陸軍軍事史中心）',
+    relatedBattleIds: [], sources: [CMH_BIAK, WP_BIAK, JAWP_KUZUME, JAWP_SENDA],
   },
   {
     id: 'bat_pw_saipan_1944', name: '塞班島戰役', year: 1944, startDate: '1944-06-15', endDate: '1944-07-09',

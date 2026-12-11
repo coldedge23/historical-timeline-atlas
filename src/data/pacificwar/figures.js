@@ -191,4 +191,24 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     moreSources: [officialBirthDeath('国立国会図書館「近代日本人の肖像」: 鈴木貫太郎', 'https://www.ndl.go.jp/portrait/datas/113',
       '生沒年：慶應 3 年 12 月 24 日（1868 年 1 月 18 日）– 昭和 23 年 4 月 17 日（1948 年 4 月 17 日）')],
   }),
+  // 第二批 2a：新幾內亞北岸（太平洋規劃 v13 第十三節，2026-12-11）。三位都只有英文維基百科資訊框的生卒（輔助來源）；
+  // 克呂格、艾克爾柏格原本已在雷伊泰島、呂宋島的指揮官欄，本批起有 3 場以上可掛。
+  figure({
+    id: 'fig_pw_vasey', name: '瓦西', faction: 'allies', role: '澳洲陸軍將領',
+    birth: '1895', death: '1945', birthDeathDisplay: '1895 年 3 月 29 日 – 1945 年 3 月 5 日', birthplace: '澳洲維多利亞東馬爾文',
+    shortBio: '澳洲陸軍將領，1942 至 1944 年任澳洲第 7 師師長，在科科達小徑接任馬魯布拉部隊指揮官，率部追擊日軍到巴布亞北岸，之後參與布納–戈納戰役。1945 年 3 月 5 日死於昆士蘭州凱恩斯附近。',
+    source: { ...wikipediaFigure('George Alan Vasey', 1379847133, 'Born 29 March 1895, Malvern East, Victoria — Died 5 March 1945, near Cairns, Queensland'), reviewedAt: '2026-12-11', accessedAt: '2026-12-11' },
+  }),
+  figure({
+    id: 'fig_pw_eichelberger', name: '艾克爾柏格', faction: 'allies', role: '美國陸軍將領',
+    birth: '1886', death: '1961', birthDeathDisplay: '1886 年 3 月 9 日 – 1961 年 9 月 26 日', birthplace: '美國俄亥俄州厄巴納',
+    shortBio: '美國陸軍將領，任美國第 1 軍軍長期間參與布納–戈納、荷蘭迪亞與比亞克島等新幾內亞作戰；1944 年 9 月 7 日在荷蘭迪亞接掌新成立的第 8 軍團（美國陸軍軍事史中心），之後參與呂宋島戰役。1961 年 9 月 26 日死於北卡羅來納州艾希維爾。',
+    source: { ...wikipediaFigure('Robert L. Eichelberger', 1379831100, 'Born 9 March 1886, Urbana, Ohio — Died 26 September 1961, Asheville, North Carolina'), reviewedAt: '2026-12-11', accessedAt: '2026-12-11' },
+  }),
+  figure({
+    id: 'fig_pw_krueger', name: '克呂格', faction: 'allies', role: '美國陸軍將領',
+    birth: '1881', death: '1967', birthDeathDisplay: '1881 年 1 月 26 日 – 1967 年 8 月 20 日', birthplace: '德意志帝國西普魯士弗拉托',
+    shortBio: '美國陸軍將領，生於德意志帝國西普魯士的弗拉托。第 6 軍團 1943 年 2 月起在西南太平洋作戰，由他指揮（美國陸軍軍事史中心）；歷經比亞克島、雷伊泰島與呂宋島等戰役。1967 年 8 月 20 日死於賓夕法尼亞州福吉谷。',
+    source: { ...wikipediaFigure('Walter Krueger', 1381985818, 'Born 26 January 1881, Flatow, West Prussia, German Empire — Died 20 August 1967, Valley Forge, Pennsylvania'), reviewedAt: '2026-12-11', accessedAt: '2026-12-11' },
+  }),
 ];

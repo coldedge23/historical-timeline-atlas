@@ -8587,6 +8587,24 @@
     "pacificwar",
     "pwar_endgame",
     "pacificWarAtlas:evt_pw_gyokuon_broadcast_1945"
+   ],
+   "pacificWarAtlas:fig_pw_vasey": [
+    "pacificWarAtlas:fig_pw_vasey",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_eichelberger": [
+    "pacificWarAtlas:fig_pw_eichelberger",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_krueger": [
+    "pacificWarAtlas:fig_pw_krueger",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
    ]
   },
   "taiwanPage": {
