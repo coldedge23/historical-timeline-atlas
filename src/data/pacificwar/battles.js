@@ -369,6 +369,69 @@ const WP_BIAK = wikipedia1211('Battle of Biak', 1385686289,
 const JAWP_KUZUME = jaWikipedia1211('葛目直幸', 111510867, '1941 年 7 月任步兵第 222 聯隊長；參加比亞克島之戰，激戰一個多月後於 1944 年 7 月放棄繼續作戰自決，追晉陸軍中將。只供核對日方指揮官的職務');
 const JAWP_SENDA = jaWikipedia1211('千田貞敏', 111511894, '1944 年 5 月 1 日任第 28 根據地隊司令官，在比亞克島迎擊美軍，壕內交戰一個多月後戰死，追晉海軍中將。只供核對日方指揮官的職務');
 
+// 第二批 2b：瓜達康納爾島周邊海戰（太平洋規劃 v14 第十三節，2026-12-12 以內建瀏覽器查閱）。
+const REVIEWED_1212 = { externalReviewed: true, reviewedAt: '2026-12-12' };
+const wikipedia1212 = (article, oldid, claimScope, claims) => ({ ...wikipedia(article, oldid, claimScope, claims), ...REVIEWED_1212, accessedAt: '2026-12-12' });
+const jaWikipedia1212 = (article, oldid, claimScope) => ({ ...jaWikipedia1211(article, oldid, claimScope), ...REVIEWED_1212, accessedAt: '2026-12-12' });
+const nhhc1212 = (title, path, claimScope, claims) => ({ ...nhhc(title, path, claimScope, claims), ...REVIEWED_1212 });
+
+const NHHC_SAVO = nhhc1212('Battle of Savo Island', '1942/guadalcanal/battle-of-savo-island.html',
+  '頁名日期 9 August 1942：日本海軍為反擊盟軍在所羅門群島東部的登陸，以巡洋艦 7 艘、驅逐艦 1 艘從新不列顛的拉包爾與新愛爾蘭的卡維恩沿新喬治亞海峽（「狹道」）南下，夜襲掩護登陸部隊的盟軍艦艇。'
+  + '盟軍水面部隊措手不及而潰敗，損失澳洲巡洋艦 1 艘、美國巡洋艦 3 艘，1,023 人死亡、709 人受傷；日方只受輕傷。'
+  + '這場海戰被視為美國海軍單一艦隊交戰中最慘重的失敗。日方指揮官三川軍一中將若在返航前也擊毀盟軍運輸船，瓜島戰役以至太平洋戰爭的下一階段可能有不同發展',
+  ['startDate', 'endDate', 'attacker.commanders', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const NHHC_SAVO_OOB = nhhc1212('Battle of Savo Island Allied and Japanese Orders of Battle', '1942/guadalcanal/battle-of-savo-island/savo-island-oobs.html',
+  '薩沃島海戰（又稱第一次薩沃島海戰）發生於 1942 年 8 月 8–9 日，是瓜島戰役的第一場主要海戰。日方第 8 艦隊巡洋艦 7 艘、驅逐艦 1 艘由三川軍一中將指揮；'
+  + '盟軍兩棲艦隊的警戒部隊由英國海軍少將克拉奇利（Victor A. C. Crutchley）指揮，有巡洋艦 8 艘、驅逐艦 15 艘，實際參戰的只有巡洋艦 5 艘、驅逐艦 7 艘。盟軍損失重巡洋艦 4 艘（美國 3 艘沉沒，澳洲 1 艘自沉）',
+  ['defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate']);
+const WP_SAVO = wikipedia1212('Battle of Savo Island', 1390187790,
+  '資訊框日期 8–9 August 1942（本模組採 NHHC 戰役頁的 8 月 9 日）。指揮官列日方三川軍一，盟軍特納（Richmond Turner）、克拉奇利（Victor Crutchley）。'
+  + '兵力：日方重巡洋艦 5、輕巡洋艦 2、驅逐艦 1；盟軍重巡洋艦 6、輕巡洋艦 2、驅逐艦 15。'
+  + '損失：日方 58 人死亡、重巡洋艦 2 艘與輕巡洋艦 1 艘受損；盟軍 1,077 人死亡、重巡洋艦 4 艘沉沒、重巡洋艦 1 艘與驅逐艦 2 艘受損',
+  ['defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const JAWP_MIKAWA = jaWikipedia1212('三川軍一', 110782806, '1942 年 7 月 14 日親補第 8 艦隊司令長官；英文維基百科條目對應的日文條目「第一次ソロモン海戦」即薩沃島海戰。只供核對日方指揮官的職務');
+
+const NHHC_SANTA_CRUZ = nhhc1212('Battle of Santa Cruz Islands', '1942/guadalcanal/battle-of-santa-cruz-islands.html',
+  '頁名日期 26 October 1942：為支援日本陸軍的大規模地面攻勢，日本把航艦與其他大型艦艇部署在所羅門群島南部附近，企圖誘出並決定性擊敗盟軍艦隊。'
+  + '日本陸軍進攻瓜島亨德森機場的同時，美日艦艇與飛機 10 月 26 日上午在聖克魯斯群島北方交戰，雙方艦載機互相攻擊後美艦被迫撤出戰區。'
+  + '美方損失航艦 1 艘沉沒、另 1 艘重創，驅逐艦 1 艘沉沒、2 艘重創，飛機 81 架；日方損失飛機 99 架，2 艘航艦、重巡洋艦 1 艘、輕巡洋艦 1 艘嚴重受損，也必須撤退。'
+  + '日方雖可稱戰術勝利，卻無法補充老練飛行員，有助於盟軍取得較長期的戰略優勢，日本航艦部隊此後也不再大規模參與瓜島戰役',
+  ['startDate', 'endDate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const NHHC_ONI_SANTA_CRUZ = {
+  title: 'Naval History and Heritage Command: Combat Narratives — Solomon Islands Campaign IV–V (Battle of Cape Esperance; Battle of Santa Cruz Islands)',
+  url: 'https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/s/solomon-islands-campaign-iv-battle-of-cape-esperance.html', ...REVIEWED_1212,
+  claimScope: '美國海軍情報局戰鬥紀錄第 V 部分（聖克魯斯群島海戰，26 October 1942）：美方以企業號與新戰艦南達科他號為核心的一群由金凱德少將指揮，以大黃蜂號為核心的一群由默里少將指揮；'
+    + '金凱德奉南太平洋區域司令部命令統一指揮兩群，稱 Task Force KING',
+  claims: ['defender.commanders'],
+};
+const WP_SANTA_CRUZ = wikipedia1212('Battle of the Santa Cruz Islands', 1390525942,
+  '資訊框日期 25–27 October 1942（本模組採 NHHC 的 10 月 26 日）。指揮官列美方海爾賽、金凱德、默里（George Murray）、梅森（Charles P. Mason），日方近藤信竹、南雲忠一、阿部弘毅、角田覺治（Kakuji Kakuta）。'
+  + '兵力：美方艦隊航艦 2、戰艦 1、重巡洋艦 3、輕巡洋艦 3、驅逐艦 14、飛機 136 架；日方艦隊航艦 3、輕航艦 1、戰艦 4、重巡洋艦 8、輕巡洋艦 2、驅逐艦 24、飛機 199 架。'
+  + '損失：美方 266 人死亡（飛行人員 22 人死亡、4 人被俘），艦隊航艦 1 艘與驅逐艦 1 艘沉沒，飛機 81 架；日方 400–500 人死亡（飛行人員 148 人死亡），艦隊航艦 1 艘與輕航艦 1 艘重創，飛機 99 架',
+  ['attacker.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const JAWP_KONDO = jaWikipedia1212('近藤信竹', 111174452, '1941 年 9 月 1 日就任第 2 艦隊司令長官（以重巡洋艦與金剛型戰艦為主力），1942 年 10 月參加南太平洋海戰、11 月參加第三次所羅門海戰，1943 年 2 月上旬仍率第 2 艦隊參與瓜島撤收作戰。只供核對日方指揮官的職務');
+const JAWP_NAGUMO = jaWikipedia1212('南雲忠一', 110896350, '1942 年 7 月 14 日就任第 3 艦隊司令長官；10 月 26 日第 3 艦隊遭敵偵察機轟炸，南太平洋海戰爆發；11 月 11 日轉任佐世保鎮守府司令長官。只供核對日方指揮官的職務');
+
+const NHHC_NBG = nhhc1212('Naval Battle of Guadalcanal, 12–15 November 1942', '1942/guadalcanal/naval-battle-of-guadalcanal.html',
+  '頁名日期 12–15 November 1942：瓜達康納爾海戰由多階段的空戰與海戰組成，起因是日本 11 月上旬組織運輸船團，載運 7,000 名部隊與裝備增援瓜島，並派海軍部隊砲擊亨德森機場。'
+  + '美國海軍阻止了砲擊並擊沉大部分運輸船。卡拉漢（Daniel J. Callaghan）、斯科特（Norman Scott）兩位少將陣亡，是二戰中唯二在水面交戰陣亡的美國海軍將官。'
+  + '美方損失輕巡洋艦 2 艘、驅逐艦 4 艘、飛機 35 架，驅逐艦 3 艘受損；日方損失戰艦 2 艘、重巡洋艦 1 艘、驅逐艦 3 艘、運輸船 11 艘、飛機 64 架。這次失敗也結束日本驅逐所羅門群島東部盟軍的最後一次重大嘗試',
+  ['startDate', 'endDate', 'defender.commanders', 'attacker.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const NHHC_NBG_OOB = nhhc1212('Naval Battle of Guadalcanal, 12–15 November 1942, Order of Battle', '1942/guadalcanal/naval-battle-of-guadalcanal/testtest.html',
+  '美方：南太平洋部隊海爾賽中將（在努美阿）；第 67 特遣艦隊特納少將；第 67.4 支援群卡拉漢少將；第 64 特遣艦隊威利斯·李少將（Willis A. Lee Jr.）。日方：挺身攻擊隊（第 11 戰隊）阿部弘毅中將',
+  ['attacker.commanders', 'defender.commanders']);
+const NHHC_NBG_SUMMARY = nhhc1212('Historical Summary of the Naval Battle of Guadalcanal', '1942/guadalcanal/naval-battle-of-guadalcanal/guadalcanal-historical-summary.html',
+  '卡拉漢的第 67.4 支援群（重巡洋艦 2、輕巡洋艦 3、驅逐艦 8）遭遇阿部弘毅中將含戰艦 2 艘、正要砲擊亨德森機場的部隊，第 67.4 支援群受到重創，卡拉漢與斯科特分別在旗艦舊金山號與輕巡洋艦亞特蘭大號上陣亡，兩人都追授榮譽勳章；'
+  + '其後威利斯·李以戰艦華盛頓號、南達科他號與驅逐艦 4 艘臨時編成的第 64 特遣艦隊，在薩沃島周邊巡弋迎擊日艦',
+  []);
+const WP_NBG = wikipedia1212('Naval Battle of Guadalcanal', 1390719074,
+  '資訊框日期 12–15 November 1942。指揮官列美方海爾賽、卡拉漢（陣亡）、斯科特（陣亡）、威利斯·李，日方山本五十六、阿部弘毅（負傷）、近藤信竹、田中賴三、角田覺治、三川軍一。'
+  + '兵力：美方艦隊航艦 1、戰艦 2、重巡洋艦 2、輕巡洋艦 3、驅逐艦 13（第一夜重巡洋艦 2、輕巡洋艦 3、驅逐艦 8；第二夜戰艦 2、驅逐艦 4）；日方戰艦 2、重巡洋艦 6、輕巡洋艦 4、驅逐艦 22、運輸船 11。'
+  + '損失：美方第一階段輕巡洋艦 2 艘、驅逐艦 4 艘沉沒，第二階段驅逐艦 3 艘沉沒，另有飛機 36 架，共 1,732 人死亡；日方戰艦 2 艘、重巡洋艦 1 艘、驅逐艦 3 艘沉沒，運輸船 11 艘損失，飛機 64 架，共 1,900 人死亡（不含運輸船損失）',
+  ['attacker.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const JAWP_ABE = jaWikipedia1212('阿部弘毅', 110628977, '1942 年 11 月 1 日晉升海軍中將，11 月 12–15 日第三次所羅門海戰率以第 11 戰隊為中心的挺身攻擊隊，所屬戰艦 2 艘沉沒，被追究責任編入預備役。只供核對日方指揮官的職務');
+const JAWP_TANAKA = jaWikipedia1212('田中頼三', 111235080, '1941 年 9 月 15 日起任第 2 水雷戰隊司令官，瓜島戰役期間指揮增援部隊，第三次所羅門海戰中指揮運輸作戰。只供核對日方指揮官的職務');
+
 const side =(factionName, faction, commanders, forcesEstimate, casualtiesEstimate) => ({ factionName, faction, commanders, forcesEstimate, casualtiesEstimate });
 const cmd = (name, title) => ({ name, title });
 const pair = (attacker, defender) => ({
@@ -588,7 +651,69 @@ export const PACIFICWAR_BATTLES = [
     victor: 'attacker', victorStatement: '日軍撤出瓜達康納爾島',
     strategicOutcome: '日本在南太平洋轉入守勢（NHHC）',
     significance: 'NHHC 認為連同中途島海戰，瓜島的勝利可能是太平洋戰爭的轉捩點',
-    relatedBattleIds: [], sources: [NHHC_GUADALCANAL, NHHC_GUADALCANAL_END, WP_GUADALCANAL],
+    relatedBattleIds: ['bat_pw_savo_island_1942', 'bat_pw_santa_cruz_1942', 'bat_pw_naval_guadalcanal_1942'], sources: [NHHC_GUADALCANAL, NHHC_GUADALCANAL_END, WP_GUADALCANAL],
+  },
+  {
+    id: 'bat_pw_savo_island_1942', name: '薩沃島海戰', year: 1942, startDate: '1942-08-09', endDate: '1942-08-09',
+    scale: 'battle', modes: ['naval'], theaters: ['south'],
+    locationAncient: '英屬所羅門群島薩沃島附近海域', locationModern: '索羅門群島薩沃島附近海域',
+    coordinates: [159.817, -9.133],
+    locationNote: '交戰海域在瓜達康納爾島西北的薩沃島附近，地圖座標取維基百科資訊框的位置',
+    summary: '盟軍登陸瓜達康納爾島後，日本海軍第 8 艦隊以巡洋艦 7 艘、驅逐艦 1 艘從拉包爾與卡維恩沿「狹道」南下，夜襲掩護登陸部隊的盟軍艦艇。'
+      + '盟軍措手不及，美國巡洋艦 3 艘沉沒、澳洲巡洋艦 1 艘自沉，日方只受輕傷，三川軍一沒有攻擊盟軍運輸船即返航。日方稱「第一次所羅門海戰」。'
+      + '日期：NHHC 戰役頁記 8 月 9 日，NHHC 戰鬥序列頁與英文維基百科資訊框記 8 月 8–9 日。',
+    attacker: side('日本', 'axis', [cmd('三川軍一', '第 8 艦隊司令長官')],
+      'NHHC：巡洋艦 7 艘、驅逐艦 1 艘（英文維基百科：重巡洋艦 5、輕巡洋艦 2、驅逐艦 1）',
+      'NHHC：只受輕傷；英文維基百科：58 人死亡，重巡洋艦 2 艘與輕巡洋艦 1 艘受損'),
+    defender: side('美國、澳洲', 'allies', [cmd('克拉奇利', '盟軍警戒部隊指揮官（英國海軍）'), cmd('特納', '兩棲部隊指揮官')],
+      'NHHC：警戒部隊巡洋艦 8 艘、驅逐艦 15 艘，實際參戰巡洋艦 5 艘、驅逐艦 7 艘（英文維基百科：重巡洋艦 6、輕巡洋艦 2、驅逐艦 15）',
+      'NHHC：1,023 人死亡、709 人受傷，巡洋艦 4 艘損失（美國 3 艘、澳洲 1 艘）；英文維基百科：1,077 人死亡'),
+    ...pair('日本', '美國、澳洲'),
+    victor: 'attacker', victorStatement: '盟軍巡洋艦 4 艘損失，日方只受輕傷（NHHC）',
+    strategicOutcome: '日艦沒有攻擊盟軍運輸船即返航；NHHC 認為若運輸船也被擊毀，瓜島戰役與太平洋戰爭的下一階段可能有不同發展',
+    significance: 'NHHC 稱這是美國海軍單一艦隊交戰中最慘重的失敗',
+    relatedBattleIds: ['bat_pw_guadalcanal_1942'], sources: [NHHC_SAVO, NHHC_SAVO_OOB, WP_SAVO, JAWP_MIKAWA],
+  },
+  {
+    id: 'bat_pw_santa_cruz_1942', name: '聖克魯斯群島海戰', year: 1942, startDate: '1942-10-26', endDate: '1942-10-26',
+    scale: 'battle', modes: ['naval', 'air'], theaters: ['south'],
+    locationAncient: '英屬所羅門群島聖克魯斯群島北方海域', locationModern: '索羅門群島聖克魯斯群島北方海域',
+    coordinates: [164, -8],
+    locationNote: '交戰海域在聖克魯斯群島北方（NHHC），地圖座標取維基百科資訊框的概略位置',
+    summary: '日本陸軍進攻瓜島亨德森機場時，日本海軍把航艦與其他大型艦艇部署在所羅門群島南部附近，企圖誘出並擊敗盟軍艦隊。10 月 26 日上午雙方在聖克魯斯群島北方以艦載機互相攻擊，'
+      + '美方航艦 1 艘沉沒、1 艘重創後撤出戰區；日方 2 艘航艦也嚴重受損、損失飛機 99 架，同樣撤退。日方稱「南太平洋海戰」。'
+      + '日期：NHHC 記 10 月 26 日，英文維基百科資訊框記 10 月 25–27 日。',
+    attacker: side('日本', 'axis', [cmd('近藤信竹', '第 2 艦隊司令長官'), cmd('南雲忠一', '第 3 艦隊司令長官')],
+      '英文維基百科：艦隊航艦 3、輕航艦 1、戰艦 4、重巡洋艦 8、輕巡洋艦 2、驅逐艦 24、飛機 199 架',
+      'NHHC：飛機 99 架，2 艘航艦、重巡洋艦 1 艘、輕巡洋艦 1 艘嚴重受損；英文維基百科：400–500 人死亡'),
+    defender: side('美國', 'allies', [cmd('金凱德', '兩支航艦部隊的統一指揮官'), cmd('默里', '大黃蜂號航艦群指揮官')],
+      '英文維基百科：艦隊航艦 2、戰艦 1、重巡洋艦 3、輕巡洋艦 3、驅逐艦 14、飛機 136 架',
+      'NHHC：航艦 1 艘沉沒、1 艘重創，驅逐艦 1 艘沉沒、2 艘重創，飛機 81 架；英文維基百科：266 人死亡'),
+    ...pair('日本', '美國'),
+    victor: 'attacker', victorStatement: '美艦被迫撤出戰區，日方取得戰術勝利（NHHC）',
+    strategicOutcome: '日本無法補充損失的老練飛行員，航艦部隊此後不再大規模參與瓜島戰役（NHHC）',
+    significance: 'NHHC 認為日方飛行員的損失有助於盟軍取得較長期的戰略優勢',
+    relatedBattleIds: ['bat_pw_guadalcanal_1942'], sources: [NHHC_SANTA_CRUZ, NHHC_ONI_SANTA_CRUZ, WP_SANTA_CRUZ, JAWP_KONDO, JAWP_NAGUMO],
+  },
+  {
+    id: 'bat_pw_naval_guadalcanal_1942', name: '瓜達康納爾海戰', year: 1942, startDate: '1942-11-12', endDate: '1942-11-15',
+    scale: 'battle', modes: ['naval', 'air'], theaters: ['south'],
+    locationAncient: '英屬所羅門群島瓜達康納爾島附近海域', locationModern: '索羅門群島瓜達康納爾島附近海域',
+    coordinates: [159.895, -9.186],
+    locationNote: '交戰海域在瓜達康納爾島周邊，地圖座標取維基百科資訊框的位置',
+    summary: '11 月上旬日本組織運輸船團，載運 7,000 名部隊與裝備增援瓜達康納爾島，並派海軍部隊砲擊亨德森機場。第一夜，卡拉漢的支援群遭遇阿部弘毅含戰艦 2 艘的砲擊部隊，'
+      + '美艦受到重創，卡拉漢、斯科特陣亡；之後威利斯·李以戰艦 2 艘、驅逐艦 4 艘臨時編成的特遣艦隊在薩沃島周邊迎擊日艦。美國海軍阻止了砲擊，並擊沉大部分運輸船。日方稱「第三次所羅門海戰」。',
+    attacker: side('日本', 'axis', [cmd('阿部弘毅', '挺身攻擊隊（第 11 戰隊）指揮官，負傷'), cmd('近藤信竹', '第 2 艦隊司令長官'), cmd('田中賴三', '第 2 水雷戰隊司令官，指揮運輸作戰')],
+      'NHHC：運輸船團載運部隊 7,000 人；英文維基百科：戰艦 2、重巡洋艦 6、輕巡洋艦 4、驅逐艦 22、運輸船 11',
+      'NHHC：戰艦 2 艘、重巡洋艦 1 艘、驅逐艦 3 艘、運輸船 11 艘、飛機 64 架；英文維基百科：1,900 人死亡（不含運輸船損失）'),
+    defender: side('美國', 'allies', [cmd('卡拉漢', '第 67.4 支援群指揮官，陣亡'), cmd('斯科特', '少將，在亞特蘭大號上陣亡'), cmd('威利斯·李', '第 64 特遣艦隊指揮官')],
+      '英文維基百科：艦隊航艦 1、戰艦 2、重巡洋艦 2、輕巡洋艦 3、驅逐艦 13（第一夜重巡洋艦 2、輕巡洋艦 3、驅逐艦 8；第二夜戰艦 2、驅逐艦 4）',
+      'NHHC：輕巡洋艦 2 艘、驅逐艦 4 艘、飛機 35 架，另有驅逐艦 3 艘受損；英文維基百科：第一階段輕巡洋艦 2 艘、驅逐艦 4 艘沉沒，第二階段驅逐艦 3 艘沉沒，飛機 36 架，共 1,732 人死亡'),
+    ...pair('日本', '美國'),
+    victor: 'defender', victorStatement: '美國海軍阻止日軍砲擊亨德森機場，並擊沉大部分運輸船（NHHC）',
+    strategicOutcome: '日本驅逐所羅門群島東部盟軍的最後一次重大嘗試失敗（NHHC）',
+    significance: '卡拉漢、斯科特是二戰中唯二在水面交戰陣亡的美國海軍將官（NHHC）',
+    relatedBattleIds: ['bat_pw_guadalcanal_1942'], sources: [NHHC_NBG, NHHC_NBG_OOB, NHHC_NBG_SUMMARY, WP_NBG, JAWP_ABE, JAWP_KONDO, JAWP_TANAKA],
   },
   {
     id: 'bat_pw_kokoda_1942', name: '科科達小徑戰役', year: 1942, startDate: '1942-07-21', endDate: '1942-11-16',

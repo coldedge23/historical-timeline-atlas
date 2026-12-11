@@ -79,5 +79,8 @@ test('pacificwar: the known overlaps collapse into groups (handover item 3-18)',
   assert.deepEqual(groupOf('pwar_endgame', 'bat_pw_leyte_1944'), ['bat_pw_leyte_1944', 'bat_pw_leyte_gulf_1944']);
   // 第二批 2a 的布納–戈納在科科達旁邊，併入同一組（太平洋規劃 v13 的 13.7）。
   assert.deepEqual(groupOf('pwar_attrition', 'bat_pw_kokoda_1942'), ['bat_pw_bismarck_sea_1943', 'bat_pw_buna_gona_1942', 'bat_pw_kokoda_1942']);
+  // 太平洋規劃 v14 第 13.7 節：薩沃島、瓜達康納爾海戰與瓜島戰役在同一位置收合；聖克魯斯群島距離較遠，自成一點。
+  assert.deepEqual(groupOf('pwar_attrition', 'bat_pw_guadalcanal_1942'), ['bat_pw_guadalcanal_1942', 'bat_pw_naval_guadalcanal_1942', 'bat_pw_savo_island_1942']);
+  assert.deepEqual(groupOf('pwar_attrition', 'bat_pw_santa_cruz_1942'), ['bat_pw_santa_cruz_1942']);
   assert.deepEqual(groupOf('pwar_expansion', 'bat_pw_malaya_1941'), ['bat_pw_malaya_1941'], 'Malaya and Singapore stay apart');
 });

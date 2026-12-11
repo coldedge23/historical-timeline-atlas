@@ -8605,6 +8605,30 @@
     "pacificwar",
     "pwar_expansion",
     "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_mikawa_gunichi": [
+    "pacificWarAtlas:fig_pw_mikawa_gunichi",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_kondo_nobutake": [
+    "pacificWarAtlas:fig_pw_kondo_nobutake",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_kinkaid": [
+    "pacificWarAtlas:fig_pw_kinkaid",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_willis_lee": [
+    "pacificWarAtlas:fig_pw_willis_lee",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
    ]
   },
   "taiwanPage": {

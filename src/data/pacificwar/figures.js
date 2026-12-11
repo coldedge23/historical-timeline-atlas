@@ -211,4 +211,38 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     shortBio: '美國陸軍將領，生於德意志帝國西普魯士的弗拉托。第 6 軍團 1943 年 2 月起在西南太平洋作戰，由他指揮（美國陸軍軍事史中心）；歷經比亞克島、雷伊泰島與呂宋島等戰役。1967 年 8 月 20 日死於賓夕法尼亞州福吉谷。',
     source: { ...wikipediaFigure('Walter Krueger', 1381985818, 'Born 26 January 1881, Flatow, West Prussia, German Empire — Died 20 August 1967, Valley Forge, Pennsylvania'), reviewedAt: '2026-12-11', accessedAt: '2026-12-11' },
   }),
+  // 第二批 2b：瓜達康納爾島周邊海戰（太平洋規劃 v14 第十三節，2026-12-12）。金凱德、威利斯·李有 NHHC 的生卒（主要來源）；
+  // 三川軍一、近藤信竹只有英文維基百科資訊框（輔助來源），日文維基百科的生卒相同，列為核對。金凱德原本已在雷伊泰灣海戰的指揮官欄。
+  figure({
+    id: 'fig_pw_mikawa_gunichi', name: '三川軍一', faction: 'axis', role: '日本海軍將領',
+    birth: '1888', death: '1981', birthDeathDisplay: '1888 年 8 月 29 日 – 1981 年 2 月 25 日', birthplace: '日本廣島縣',
+    shortBio: '日本海軍將領，1942 年 7 月任第 8 艦隊司令長官，同年 8 月率巡洋艦部隊夜襲薩沃島附近的盟軍艦艇，盟軍巡洋艦 4 艘損失（NHHC）。生於廣島縣，1981 年 2 月 25 日死於奈良縣生駒。',
+    source: { ...wikipediaFigure('Gunichi Mikawa', 1390746384, 'Born 29 August 1888, Takada-mura, Hiroshima — Died 25 February 1981, Ikoma, Nara'), reviewedAt: '2026-12-12', accessedAt: '2026-12-12' },
+    moreSources: [{ ...crossCheck('Wikipedia (日本語): 三川軍一', 'https://ja.wikipedia.org/w/index.php?title=%E4%B8%89%E5%B7%9D%E8%BB%8D%E4%B8%80&oldid=110782806',
+      '1888 年（明治 21 年）8 月 29 日 – 1981 年（昭和 56 年）2 月 25 日，和英文維基百科一致', true), reviewedAt: '2026-12-12', accessedAt: '2026-12-12' }],
+  }),
+  figure({
+    id: 'fig_pw_kondo_nobutake', name: '近藤信竹', faction: 'axis', role: '日本海軍將領',
+    birth: '1886', death: '1953', birthDeathDisplay: '1886 年 9 月 25 日 – 1953 年 2 月 19 日', birthplace: '日本大阪',
+    shortBio: '日本海軍將領，1941 年 9 月起任第 2 艦隊司令長官，1942 年參加中途島作戰，同年 10 月參加聖克魯斯群島海戰（南太平洋海戰）、11 月參加瓜達康納爾海戰（第三次所羅門海戰）。生於大阪，1953 年 2 月 19 日死於東京世田谷。',
+    source: { ...wikipediaFigure('Nobutake Kondō', 1379816568, 'Born 25 September 1886, Osaka — Died 19 February 1953, Setagaya, Tokyo'), reviewedAt: '2026-12-12', accessedAt: '2026-12-12' },
+    moreSources: [{ ...crossCheck('Wikipedia (日本語): 近藤信竹', 'https://ja.wikipedia.org/w/index.php?title=%E8%BF%91%E8%97%A4%E4%BF%A1%E7%AB%B9&oldid=111174452',
+      '1886 年（明治 19 年）9 月 25 日 – 1953 年（昭和 28 年）2 月 19 日，和英文維基百科一致；第 2 艦隊司令長官任期與參戰經過取自本條目', true), reviewedAt: '2026-12-12', accessedAt: '2026-12-12' }],
+  }),
+  figure({
+    id: 'fig_pw_kinkaid', name: '金凱德', faction: 'allies', role: '美國海軍將領',
+    birth: '1888', death: '1972', birthDeathDisplay: '1888 年 4 月 3 日 – 1972 年 11 月 17 日', birthplace: '美國新罕布夏州漢諾威',
+    shortBio: '美國海軍將領，聖克魯斯群島海戰時統一指揮美方兩支航艦部隊（NHHC），後任第 7 艦隊司令，參與雷伊泰灣海戰。生於新罕布夏州漢諾威，1972 年 11 月 17 日死於馬里蘭州貝塞斯達。',
+    source: { ...wikipediaFigure('Thomas C. Kinkaid', 1388785017, 'Born 3 April 1888, Hanover, New Hampshire — Died 17 November 1972, Bethesda, Maryland'), reviewedAt: '2026-12-12', accessedAt: '2026-12-12' },
+    moreSources: [{ ...officialBirthDeath('Naval History and Heritage Command: Admiral Thomas C. Kinkaid, USN (1888–1972)', 'https://www.history.navy.mil/our-collections/photography/us-people/k/kinkaid-thomas-c.html',
+      'NHHC 人物照片集說明：1888 年 4 月 3 日生於新罕布夏州漢諾威，1972 年 11 月 17 日去世'), reviewedAt: '2026-12-12' }],
+  }),
+  figure({
+    id: 'fig_pw_willis_lee', name: '威利斯·李', faction: 'allies', role: '美國海軍將領',
+    birth: '1888', death: '1945', birthDeathDisplay: '1888 年 5 月 11 日 – 1945 年 8 月 25 日', birthplace: '美國肯塔基州納特利',
+    shortBio: '美國海軍將領，瓜達康納爾海戰時以戰艦華盛頓號、南達科他號與驅逐艦 4 艘臨時編成第 64 特遣艦隊，在薩沃島周邊迎擊日艦（NHHC）。生於肯塔基州納特利，1945 年 8 月 25 日在緬因州波特蘭外海的卡斯科灣，乘小艇前往旗艦懷俄明號途中因冠狀動脈血栓去世（NHHC）。',
+    source: { ...wikipediaFigure('Willis Augustus Lee', 1384495050, 'Born 11 May 1888, Natlee, Kentucky — Died 25 August 1945, USS Wyoming (BB-32), off the coast of Maine'), reviewedAt: '2026-12-12', accessedAt: '2026-12-12' },
+    moreSources: [{ ...officialBirthDeath('Naval History and Heritage Command: Lee, Willis Augustus', 'https://www.history.navy.mil/research/library/biographical-files/modern-biographical-files-ndl/modern-bios-l/lee-willis-augustus.html',
+      'NHHC 海軍部圖書館人物檔：1888 年 5 月 11 日生於肯塔基州納特利；1945 年 8 月 25 日在緬因州波特蘭外海卡斯科灣，乘小艇前往旗艦懷俄明號途中因冠狀動脈血栓去世'), reviewedAt: '2026-12-12' }],
+  }),
 ];
