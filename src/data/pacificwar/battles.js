@@ -76,7 +76,8 @@ const WP_PHILIPPINES = wikipedia('Philippines campaign (1941–1942)', 138945158
 
 const NHHC_WAKE = nhhc('The Forsaken Defenders of Wake Island', '1941/philippines/defenders-of-wake.html',
   '12 月 8 日（威克島當地日期）日機空襲；12 月 11 日梶岡定道少將指揮的攻略部隊以約 450 名特別陸戰隊進攻失敗，日方陣亡 200 人以上、驅逐艦 2 艘沉沒；'
-  + '12 月 23 日日軍登陸 1,500 人，坎寧安中校下令投降。守軍：陸戰隊第 1 防禦營官兵 449 人（德弗羅少校指揮）與 VMF-211 戰鬥機中隊、海軍 68 人、陸軍 5 人，另有平民 1,216 人',
+  + '12 月 23 日日軍登陸 1,500 人，坎寧安中校下令投降。守軍：陸戰隊第 1 防禦營官兵 449 人（德弗羅少校指揮）與 VMF-211 戰鬥機中隊、海軍 68 人、陸軍 5 人，另有平民 1,216 人（泛美航空 70 人、承包商員工 1,146 人）。'
+  + '損失：陸戰隊 49 人陣亡、32 人受傷，海軍 3 人陣亡、5 人受傷，陸軍無損失，平民 70 人死亡、20 人受傷；受傷合計 37 人和維基百科資訊框的 49 人不同，美方損失欄只供核對（Ivan 決定維持資訊框數字、簡介並列，2026-12-11）',
   ['startDate', 'endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate']);
 const WP_WAKE = wikipedia('Battle of Wake Island', 1389451713,
   '資訊框損失：美方 52 人陣亡、49 人受傷、2 人失蹤、433 人被俘；平民 70 人死亡、1,104 人被拘留。日方第二次登陸約 600 人傷亡',
@@ -170,6 +171,10 @@ const NHHC_TARAWA = nhhc('Tarawa: Breaking into the Gilberts', '1943/tarawa.html
   ['startDate', 'endDate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
 const NHHC_TARAWA_LANDINGS = nhhc('Tarawa Landings and Combat Operations, 20–23 November 1943', '1943/tarawa/tarawa-landings.html',
   '照片說明：第 5 兩棲部隊地面部隊指揮官霍蘭·史密斯少將與陸戰隊第 2 師師長朱利安·史密斯少將視察貝提歐島', ['attacker.commanders']);
+// 日方兵力各來源不一：維持維基百科資訊框，簡介並列 H-Gram 的總數（Ivan 決定，2026-12-11）。
+const HGRAM_GALVANIC = hgram('H-Gram 025-1, Operation Galvanic—Tarawa and Makin (Samuel J. Cox)', 'h-gram-025/h-025-1.html',
+  '塔拉瓦環礁由超過 4,500 名日軍防守，主要在有機場的貝提歐島，由柴崎惠次少將指揮（原文 defended by over 4,500 Japanese troops）。未分守軍與勞工，也沒有戰車數，只供核對日方兵力',
+  []);
 const WP_TARAWA = wikipedia('Battle of Tarawa', 1388964706,
   '資訊框日期 20–23 November 1943。指揮官列美方史普魯恩斯、特納、霍蘭·史密斯、朱利安·史密斯等，日方柴崎惠次（戰死）。'
   + '兵力：美方 35,000 人（陸戰隊 18,000 人）；日方守軍 2,636 人與建設勞工 2,200 人（朝鮮人 1,200、日本人 1,000）、戰車 14 輛。損失：美國海軍 687 人死亡',
@@ -285,8 +290,12 @@ const NHHC_OKINAWA_OVERVIEW = nhhc('Battle of Okinawa: Historic Overview & Impor
   '巴克納中將的第 10 軍團（陸軍第 7、96 師與陸戰隊第 1、6 師）4 月 1 日在沖繩西岸登陸，未遇抵抗；之後在首里防線傷亡慘重。'
   + '大和號率輕巡洋艦矢矧與 8 艘驅逐艦 6 日出擊，7 日遭米契爾的艦載機攻擊沉沒。海軍因神風特攻有近 5,000 人死亡、同數受傷，36 艘艦艇沉沒、350 艘以上受損，是海軍在二戰中代價最高的一戰',
   ['attacker.commanders', 'attacker.casualtiesEstimate']);
+// 日方兵力與損失各來源不一：維持維基百科資訊框，簡介並列 H-Gram 的數字（Ivan 決定，2026-12-11）。
+const HGRAM_OKINAWA_BACKGROUND = hgram('H-Gram 044-1, Background to Okinawa (Samuel J. Cox)', 'h-gram-044/h-044-1.html',
+  '沖繩約有 77,000 名日軍，另有 20,000 名被徵用的沖繩人，全部由牛島滿中將指揮（原文 about 77,000 troops on Okinawa, and another 20,000 native Okinawans pressed into service）。只供核對日方兵力',
+  []);
 const HGRAM_OKINAWA_VICTORY = hgram('H-Gram 049-1, Victory at Okinawa (Samuel J. Cox)', 'h-gram-049/h-049-1.html',
-  '沖繩日軍指揮官牛島滿中將 1945 年 6 月 19 日發出訣別電，6 月 22 日與參謀長自殺。頁面另記多達 110,000 名日軍與沖繩輔助人員戰死、最後只有 106 名日軍與 238 名沖繩輔助人員投降、多達 150,000 名沖繩平民死亡，和本戰役現有的日方損失不同，只供核對（補輔助來源第三批，2026-12-05）',
+  '沖繩日軍指揮官牛島滿中將 1945 年 6 月 19 日發出訣別電，6 月 22 日與參謀長自殺。頁面另記多達 110,000 名日軍與沖繩輔助人員戰死、最後只有 106 名日軍與 238 名沖繩輔助人員投降、多達 150,000 名沖繩平民死亡，和本戰役現有的日方損失不同，只供核對（補輔助來源第三批，2026-12-05；Ivan 決定維持資訊框數字、簡介並列，2026-12-11）',
   ['defender.commanders']);
 const WP_OKINAWA = wikipedia('Battle of Okinawa', 1389461024,
   '資訊框日期 1 April – 22 June 1945。指揮官列美方尼米茲、巴克納（陣亡）、史普魯恩斯、米契爾等，日方第 32 軍牛島滿（自殺）、長勇、八原博通等。兵力：美方第 10 軍團約 541,000 人（戰鬥部隊約 183,000 人，增至約 250,000 人）；'
@@ -380,7 +389,8 @@ export const PACIFICWAR_BATTLES = [
     scale: 'battle', modes: ['amphibious'], theaters: ['central'],
     locationAncient: '威克島', locationModern: '美國威克島',
     coordinates: [166.63, 19.29],
-    summary: '日機在 12 月 8 日（威克島當地日期）空襲威克島。12 月 11 日日軍首次登陸被岸砲與戰機擊退，損失兩艘驅逐艦；12 月 23 日日軍再度登陸，守軍投降。',
+    summary: '日機在 12 月 8 日（威克島當地日期）空襲威克島。12 月 11 日日軍首次登陸被岸砲與戰機擊退，損失兩艘驅逐艦；12 月 23 日日軍再度登陸，守軍投降。'
+      + '美方損失各來源不一：NHHC 記陸戰隊 49 人陣亡、32 人受傷，海軍 3 人陣亡、5 人受傷（受傷合計 37 人）；英文維基百科資訊框記受傷 49 人。',
     attacker: side('日本', 'axis', [cmd('梶岡定道', '攻略部隊指揮官')],
       '首次登陸（12 月 11 日）特別陸戰隊約 450 人；12 月 23 日登陸 1,500 人',
       '12 月 11 日陣亡 200 人以上、驅逐艦 2 艘沉沒；第二次登陸約 600 人傷亡'),
@@ -577,7 +587,8 @@ export const PACIFICWAR_BATTLES = [
     locationAncient: '吉爾伯特群島塔拉瓦環礁貝提歐島', locationModern: '吉里巴斯塔拉瓦環礁貝提歐島',
     coordinates: [172.93, 1.35],
     summary: '美軍進攻吉爾伯特群島（電流行動），陸戰隊第 2 師在塔拉瓦環礁的貝提歐島登陸。潮水使後續登陸艇擱淺在礁盤外，官兵只能涉水數百碼上岸，傷亡慘重。'
-      + '激戰三天後，島上有組織的抵抗在 11 月 23 日結束，日軍守備部隊幾乎全數戰死。',
+      + '激戰三天後，島上有組織的抵抗在 11 月 23 日結束，日軍守備部隊幾乎全數戰死。'
+      + '日方兵力各來源不一：英文維基百科資訊框記守軍 2,636 人與建設勞工 2,200 人；NHHC H-Gram 025-1 記超過 4,500 名日軍。',
     attacker: side('美國', 'allies', [cmd('霍蘭·史密斯', '第 5 兩棲部隊地面部隊指揮官'), cmd('朱利安·史密斯', '陸戰隊第 2 師師長')],
       '35,000 人（陸戰隊 18,000 人）',
       '陸戰隊 1,009 人陣亡、2,101 人受傷；護航航艦利斯康灣號遭潛艦擊沉，646 人死亡'),
@@ -588,7 +599,7 @@ export const PACIFICWAR_BATTLES = [
     victor: 'attacker', victorStatement: '美軍攻佔貝提歐島，日軍守備部隊幾乎全滅',
     strategicOutcome: '美軍取得進攻馬紹爾群島的跳板，並確保與夏威夷之間的交通線（NHHC）',
     significance: '美軍傷亡之高出乎官兵與美國民眾意料（NHHC）；尼米茲下令全面檢討，教訓用在之後的瓜加林登陸（H-Gram 026-1）',
-    relatedBattleIds: [], sources: [NHHC_TARAWA, NHHC_TARAWA_LANDINGS, { ...HGRAM_KWAJALEIN, claims: [] }, WP_TARAWA],
+    relatedBattleIds: [], sources: [NHHC_TARAWA, NHHC_TARAWA_LANDINGS, { ...HGRAM_KWAJALEIN, claims: [] }, HGRAM_GALVANIC, WP_TARAWA],
   },
   {
     id: 'bat_pw_kwajalein_1944', name: '瓜加林戰役', year: 1944, startDate: '1944-01-31', endDate: '1944-02-06',
@@ -750,7 +761,9 @@ export const PACIFICWAR_BATTLES = [
     coordinates: [128, 26.5],
     locationNote: '地圖座標取維基百科資訊框的位置',
     summary: '美軍進攻琉球群島的沖繩本島（冰山行動），1,600 艘以上艦艇組成二戰最大的兩棲攻擊部隊。第 10 軍團 4 月 1 日在西岸登陸未遇抵抗，之後在首里防線傷亡慘重。'
-      + '海上的艦隊長期承受神風特攻，戰艦大和號 4 月 7 日出擊途中被擊沉。6 月 22 日戰鬥結束，大量沖繩平民死於戰火。',
+      + '海上的艦隊長期承受神風特攻，戰艦大和號 4 月 7 日出擊途中被擊沉。6 月 22 日戰鬥結束，大量沖繩平民死於戰火。'
+      + '日方兵力與損失各來源不一：英文維基百科資訊框記約 76,000 名以上士兵與約 40,000 名以上沖繩徵召人員，94,136 名軍人死亡、7,401 人被俘；'
+      + 'NHHC H-Gram 044-1 記約 77,000 名日軍與 20,000 名被徵用的沖繩人，H-Gram 049-1 記多達 110,000 名日軍與沖繩輔助人員戰死，最後只有 106 名日軍與 238 名沖繩輔助人員投降。',
     attacker: side('美國', 'allies', [cmd('史普魯恩斯', '第 5 艦隊司令'), cmd('巴克納', '第 10 軍團司令，陣亡'), cmd('米契爾', '第 58 特遣艦隊司令')],
       '艦艇 1,600 艘以上、海軍人員 350,000 人（NHHC）；第 10 軍團約 541,000 人（維基百科資訊框）',
       '傷亡 49,151 人，其中 12,520 人陣亡或失蹤；海軍 36 艘艦艇沉沒、350 艘以上受損'),
@@ -761,6 +774,6 @@ export const PACIFICWAR_BATTLES = [
     victor: 'attacker', victorStatement: '美軍佔領沖繩本島',
     strategicOutcome: '美軍取得進攻日本本土的前進基地，可以對日本本土進行戰略轟炸與封鎖（NHHC）',
     significance: 'NHHC 稱之為二戰最慘烈的戰役之一，也是美國海軍在二戰中代價最高的一戰；海軍陣亡人數首次超過受傷人數',
-    relatedBattleIds: [], sources: [NHHC_OKINAWA, NHHC_OKINAWA_OVERVIEW, HGRAM_OKINAWA_VICTORY, WP_OKINAWA],
+    relatedBattleIds: [], sources: [NHHC_OKINAWA, NHHC_OKINAWA_OVERVIEW, HGRAM_OKINAWA_BACKGROUND, HGRAM_OKINAWA_VICTORY, WP_OKINAWA],
   },
 ];
