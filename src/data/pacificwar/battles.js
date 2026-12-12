@@ -485,6 +485,15 @@ const WP_MANILA = wikipedia1212('Battle of Manila (1945)', 1389604208,
 const JAWP_IWABUCHI = jaWikipedia1212('岩淵三次', 111124213, '指揮為防衛馬尼拉組織的根據地隊；第 14 方面軍司令官山下奉文的方針是把馬尼拉當作不設防城市，岩淵強烈反對，市民因此捲入戰鬥。1945 年 2 月 26 日在司令部自殺，特進海軍中將。只供核對日方指揮官的職務');
 const JAWP_YOKOYAMA = jaWikipedia1212('横山静雄', 111034013, '1944 年 12 月派往菲律賓，1945 年 3 月兼任第 41 軍司令官；戰後在馬尼拉法庭被判死刑，後減刑。只供核對日方指揮官的漢字');
 
+// 蓋格補進貝里琉、沖繩的指揮官欄（2026-12-12，Ivan 同意；太平洋規劃 v17 第 13.14 節）。
+const USMCU_GEIGER = {
+  title: 'Marine Corps University: General Roy Stanley Geiger',
+  url: 'https://www.usmcu.edu/Research/Marine-Corps-History-Division/People/Whos-Who-in-Marine-Corps-History/Gagnon-Ingram/General-Roy-Stanley-Geiger/', ...REVIEWED_1212,
+  claimScope: '美國陸戰隊歷史處人物簡歷：1944 年 4 月第 1 兩棲軍改稱第 3 兩棲軍，蓋格率領該軍在 7、8 月收復關島，9、10 月攻佔帛琉群島南部；'
+    + '沖繩戰役中指揮第 3 兩棲軍，第 10 軍團司令巴克納中將陣亡後接掌第 10 軍團直到作戰成功結束，是第一位指揮軍團規模部隊的陸戰隊將領',
+  claims: ['attacker.commanders'],
+};
+
 const side =(factionName, faction, commanders, forcesEstimate, casualtiesEstimate) => ({ factionName, faction, commanders, forcesEstimate, casualtiesEstimate });
 const cmd = (name, title) => ({ name, title });
 const pair = (attacker, defender) => ({
@@ -990,7 +999,7 @@ export const PACIFICWAR_BATTLES = [
     coordinates: [134.25, 7],
     summary: '為掩護麥克阿瑟進攻菲律賓的右翼，美軍進攻帛琉群島（僵局二號行動）。陸戰隊第 1 師 9 月 15 日登陸貝里琉，師長預言四天可以拿下，'
       + '但日軍改採縱深防禦，以烏穆爾布羅戈山區的坑道陣地頑抗。陸軍第 81 步兵師 10 月 20 日接替陸戰隊，11 月 27 日才宣告肅清。',
-    attacker: side('美國', 'allies', [cmd('魯珀特斯', '陸戰隊第 1 師師長')],
+    attacker: side('美國', 'allies', [cmd('魯珀特斯', '陸戰隊第 1 師師長'), cmd('蓋格', '第 3 兩棲軍軍長')],
       '47,561 人', '1,544 人陣亡、6,843 人受傷'),
     defender: side('日本', 'axis', [cmd('井上貞衛', '第 14 師團長'), cmd('中川州男', '貝里琉守備部隊指揮官，自殺')],
       '南帛琉群島 12,393 人，其中貝里琉與恩格塞布斯約 10,900 人',
@@ -999,7 +1008,7 @@ export const PACIFICWAR_BATTLES = [
     victor: 'attacker', victorStatement: '美軍佔領貝里琉島',
     strategicOutcome: '美軍取得帛琉南部，確保進攻雷伊泰的側翼（NHHC）',
     significance: '日軍放棄灘頭決戰、改以坑道縱深防禦的轉變，在此戰中充分展現（NHHC）',
-    relatedBattleIds: [], sources: [NHHC_PELELIU, WP_PELELIU],
+    relatedBattleIds: [], sources: [NHHC_PELELIU, WP_PELELIU, USMCU_GEIGER],
   },
   {
     id: 'bat_pw_leyte_gulf_1944', name: '雷伊泰灣海戰', year: 1944, startDate: '1944-10-23', endDate: '1944-10-26',
@@ -1109,7 +1118,7 @@ export const PACIFICWAR_BATTLES = [
       + '海上的艦隊長期承受神風特攻，戰艦大和號 4 月 7 日出擊途中被擊沉。6 月 22 日戰鬥結束，大量沖繩平民死於戰火。'
       + '日方兵力與損失各來源不一：英文維基百科資訊框記約 76,000 名以上士兵與約 40,000 名以上沖繩徵召人員，94,136 名軍人死亡、7,401 人被俘；'
       + 'NHHC H-Gram 044-1 記約 77,000 名日軍與 20,000 名被徵用的沖繩人，H-Gram 049-1 記多達 110,000 名日軍與沖繩輔助人員戰死，最後只有 106 名日軍與 238 名沖繩輔助人員投降。',
-    attacker: side('美國', 'allies', [cmd('史普魯恩斯', '第 5 艦隊司令'), cmd('巴克納', '第 10 軍團司令，陣亡'), cmd('米契爾', '第 58 特遣艦隊司令')],
+    attacker: side('美國', 'allies', [cmd('史普魯恩斯', '第 5 艦隊司令'), cmd('巴克納', '第 10 軍團司令，陣亡'), cmd('蓋格', '第 3 兩棲軍軍長，巴克納陣亡後接掌第 10 軍團'), cmd('米契爾', '第 58 特遣艦隊司令')],
       '艦艇 1,600 艘以上、海軍人員 350,000 人（NHHC）；第 10 軍團約 541,000 人（維基百科資訊框）',
       '傷亡 49,151 人，其中 12,520 人陣亡或失蹤；海軍 36 艘艦艇沉沒、350 艘以上受損'),
     defender: side('日本', 'axis', [cmd('牛島滿', '第 32 軍司令官，自殺')],
@@ -1119,6 +1128,6 @@ export const PACIFICWAR_BATTLES = [
     victor: 'attacker', victorStatement: '美軍佔領沖繩本島',
     strategicOutcome: '美軍取得進攻日本本土的前進基地，可以對日本本土進行戰略轟炸與封鎖（NHHC）',
     significance: 'NHHC 稱之為二戰最慘烈的戰役之一，也是美國海軍在二戰中代價最高的一戰；海軍陣亡人數首次超過受傷人數',
-    relatedBattleIds: [], sources: [NHHC_OKINAWA, NHHC_OKINAWA_OVERVIEW, HGRAM_OKINAWA_BACKGROUND, HGRAM_OKINAWA_VICTORY, WP_OKINAWA],
+    relatedBattleIds: [], sources: [NHHC_OKINAWA, NHHC_OKINAWA_OVERVIEW, HGRAM_OKINAWA_BACKGROUND, HGRAM_OKINAWA_VICTORY, WP_OKINAWA, USMCU_GEIGER],
   },
 ];
