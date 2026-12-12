@@ -494,6 +494,97 @@ const USMCU_GEIGER = {
   claims: ['attacker.commanders'],
 };
 
+// 第三批 3a：所羅門群島北進與拉包爾（2026-12-12；太平洋規劃 v18 第 14 節）。
+const hgram1212 = (title, path, claimScope, claims) => ({ ...hgram(title, path, claimScope, claims), ...REVIEWED_1212 });
+const HGRAM_CENTRAL_SOLOMONS = hgram1212('H-Gram 020-2, Central Solomons Campaign (Samuel J. Cox)', 'h-gram-020/h-020-2-central-solomons-campaign.html',
+  '1943 年 6 月 30 日陸軍與陸戰隊在新喬治亞島多處登陸，主要目標是蒙達機場，同日數千名陸軍在新喬治亞島南方的倫多瓦島登陸，特納的兩棲部隊旗艦麥考利號（McCawley）當天遭魚雷擊沉。'
+  + '新喬治亞島日軍指揮官佐佐木登少將（NHHC 拼作 Noburo Sasaki）在全島節節抵抗、造成美軍重大傷亡，之後殘部乘駁船渡過庫拉灣撤往科隆班加拉島，部分日軍在新喬治亞島抵抗到 10 月。'
+  + '本頁把庫拉灣、科隆班加拉、維拉灣等海戰都寫成中所羅門戰役的一部分',
+  ['startDate', 'defender.commanders']);
+const HGRAM_VELLA_LAVELLA = hgram1212('H-Gram 022-5, Battle of Vella Lavella—The Last Japanese Victory, 6–7 October 1943 (Samuel J. Cox)', 'h-gram-022/h-022-5.html',
+  '新喬治亞島戰鬥後日軍撤往科隆班加拉島，海爾賽越過科隆班加拉改攻防守較弱的維拉拉維拉島；日軍從科隆班加拉成功撤出約 9,000 人（大部分兵力）。'
+  + '10 月初維拉拉維拉島日軍剩不到 600 人，伊集院松治少將奉命撤出最後的部隊，6–7 日夜間爆發維拉拉維拉海戰，NHHC 稱這是中所羅門戰役最後一場主要戰鬥',
+  ['endDate']);
+const HYPERWAR_CARTWHEEL_NG = {
+  title: 'HyperWar (ibiblio): Cartwheel: The Reduction of Rabaul, Chapter X〈The Conquest of New Georgia: Vella Lavella and Kolombangara〉（美國陸軍官方戰史，John Miller Jr. 著，HTML 轉載）',
+  url: 'https://www.ibiblio.org/hyperwar/USA/USA-P-Rabaul/USA-P-Rabaul-10.html', ...REVIEWED_1212, auxiliary: true, accessedAt: '2026-12-12',
+  claimScope: '第 6 章記 D 日為 6 月 30 日。第 10 章：日軍在 9 月 28–29 日與 10 月 1–3 日夜間撤出科隆班加拉；最後一戰是 10 月 6–7 日夜間的維拉拉維拉海戰；日方指揮官為佐佐木將軍。'
+    + '表 2 美軍在新喬治亞的傷亡：陣亡與傷重死亡 1,094 人、受傷 3,873 人。轉載網站不是官方，列為輔助來源',
+  claims: ['endDate', 'attacker.casualtiesEstimate'],
+};
+const CMH_NEW_GEORGIA = {
+  ...CMH_ASIATIC_PACIFIC, ...REVIEWED_1212,
+  claimScope: 'Northern Solomons 一段：6 月 20 日陸戰隊、次日陸軍在新喬治亞島塞吉角先期登陸；蒙達 8 月 5 日、拜羅科 8 月 25 日失守。'
+    + '同一段把主攻寫成「began on 10 June 1943 ... with a landing on Rendova Island」，和前文 6 月 20 日先期登陸矛盾，本模組不採，倫多瓦登陸日期依 NHHC（6 月 30 日）',
+  claims: [],
+};
+const WP_NEW_GEORGIA = wikipedia1212('New Georgia campaign', 1389455102,
+  '資訊框日期 30 June – 7 October 1943，座標南緯 8.5 度、東經 157.333 度。指揮官列盟軍麥克阿瑟、海爾賽、特納、威爾金森、梅里爾、格里斯沃爾德、赫斯特等，日方草鹿任一、今村均、Minoru Sasaki（佐佐木登）等。'
+  + '兵力：盟軍約 43,000 人；日方 10,500 人。損失：盟軍 1,195 人死亡、3,873 人受傷、飛機 93 架；日方 1,671 人死亡、飛機 358 架',
+  ['attacker.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const JAWP_SASAKI = jaWikipedia1212('佐々木登', 112000440, '南東支隊長任內指揮新喬治亞島防衛；條目引美國陸軍官方戰史，稱日軍在劣勢下讓 9,400 名士兵成功撤退。只供核對日方指揮官的漢字與職務');
+
+const HGRAM_CHERRYBLOSSOM_PAGE = ['H-Gram 024-1, Operation Cherryblossom—The Invasion of Bougainville and Victory in the Solomon Islands (Samuel J. Cox)', 'h-gram-024/h-024-1.html'];
+const HGRAM_BOUGAINVILLE = hgram1212(...HGRAM_CHERRYBLOSSOM_PAGE,
+  '車輪作戰（Operation Cartwheel）不直接攻佔拉包爾，改在周邊建立據點加以孤立；在布干維爾島建機場可讓戰鬥機與戰術轟炸機航程涵蓋拉包爾。島上與鄰近小島有第 17 軍約 40,000 名戰鬥部隊與 20,000 名建設部隊，集中在南北兩端的機場。'
+  + '作戰屬麥克阿瑟的西南太平洋戰區，由海爾賽（第 3 艦隊司令）負責規劃與作戰，戰術指揮由第 3 艦隊兩棲部隊指揮官威爾金森少將負責，他指揮整個作戰到 11 月 16 日；岸上部隊由第 1 兩棲軍軍長范德格里夫特少將指揮（陸戰隊第 3 師、陸軍第 37 步兵師等）。'
+  + '登陸點選在奧古斯塔皇后灣的托羅基納角附近，守軍只有約 2,000 至 3,000 人。11 月 1 日拂曉 12 艘運輸船與貨船載陸戰隊第 3 師 14,000 人與海軍工兵 400 多人上岸。'
+  + '聖喬治角海戰：11 月 24–25 日夜間日方 5 艘驅逐艦從拉包爾運兵 920 人到布卡，伯克（Arleigh Burke）的驅逐艦攔截。12 月 17 日起盟軍陸基戰鬥機與戰術轟炸機頻繁空襲拉包爾。'
+  + '1944 年 3 月日軍穿越山區對奧古斯塔皇后灣的灘頭與機場發動大反攻，結果慘敗；之後澳軍接手布干維爾的佔領，並對殘餘日軍發動攻勢直到戰爭結束',
+  ['startDate', 'attacker.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate']);
+const HGRAM_EMPRESS_AUGUSTA = hgram1212(...HGRAM_CHERRYBLOSSOM_PAGE,
+  '奧古斯塔皇后灣海戰一段（標題 1–2 November 1943）：大森仙太郎少將率重巡洋艦 2 艘等從拉包爾出擊，原本奉命會合 5 艘載約 1,000 名日軍的運兵驅逐艦準備逆登陸，途中建議運兵驅逐艦返回、其餘艦艇繼續攻擊美軍運輸船，獲准。'
+  + '梅里爾少將的第 39 特遣艦隊迎擊；美方驅逐艦福特號（Foote）艦尾被魚雷炸斷，18 人死亡、17 人受傷；日方輕巡洋艦 Sendai 與驅逐艦 Hatsukaze 沉沒（Hatsukaze 240 人全員罹難），日方人員死亡各說 198 至 658 人（Morison 估 320 人）；'
+  + '天亮後約 100 架日機空襲，約 25 架被擊落。大森作戰失敗後被解職（艦名漢字未核對）',
+  ['attacker.commanders', 'defender.commanders', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const HGRAM_RABAUL = hgram1212(...HGRAM_CHERRYBLOSSOM_PAGE,
+  '奧古斯塔皇后灣海戰後，肯尼的第 5 航空隊空襲拉包爾，損失轟炸機與戰鬥機 18 架。古賀峯一從特魯克派栗田健男的重巡洋艦部隊進駐拉包爾，準備攻擊美軍登陸與支援部隊；'
+  + '海爾賽（第 3 艦隊司令）命謝爾曼少將的第 38 特遣艦隊（薩拉托加號、普林斯頓號）在 11 月 5 日空襲，出動 97 架飛機；拉包爾原估有 150 架以上戰鬥機防守，日方航艦飛行隊 11 月 1 日進駐後實際更多。'
+  + '港內 7 艘日本巡洋艦 6 艘受損、4 艘重創，日方取消巡洋艦部隊的反擊；NHHC 寫明這次空襲達成保護布干維爾灘頭、不受強大日本水面部隊攻擊的目的。美方損失戰鬥機 5 架、轟炸機 5 架，飛行員 7 人、機組員 8 人陣亡或失蹤（含操作損失共 13 架）。'
+  + '11 月 11 日第二次艦載機空襲由兩支航艦大隊（艦隊航艦 3 艘、輕航艦 2 艘）執行，日方驅逐艦 Suzunami 沉沒，輕巡洋艦 Agano、驅逐艦 Naganami 重創；日機反擊美方航艦約 35 架被擊落，美方航艦未被命中，損失復仇者式 6 架、地獄貓式 8 架。'
+  + '之後古賀把Zuikaku、Shokaku 飛行隊殘部撤回特魯克。本頁並指出，自珍珠港事件以來雙方都不曾以航艦攻擊如此防守嚴密的主要基地（艦名漢字未核對）',
+  ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const NHHC_EMPRESS_AUGUSTA = nhhc1212('Battle of Empress Augusta Bay', '1943/beyond-guadalcanal/empress-augusta-bay.html',
+  'On 1–2 November 1943，梅里爾少將（A. Stanton Merrill）的特遣艦隊擊退日方，確保布干維爾的初期灘頭。美方第 39 特遣艦隊：第 12 巡洋艦分隊輕巡洋艦 4 艘（蒙彼利埃、克里夫蘭、哥倫比亞、丹佛）與第 45、46 驅逐艦分隊。'
+  + '日方大森仙太郎的托羅基納攔截部隊：重巡洋艦 Myoko、Haguro，輕巡洋艦 Sendai、Agano，驅逐艦 Shigure、Samidare、Shiratsuyu、Naganami、Hatsukaze、Wakatsuki（艦名漢字未核對）。'
+  + '結果日方輕巡洋艦與驅逐艦各 1 艘沉沒，重巡洋艦 2 艘、驅逐艦 2 艘重創；美方 7 艘受損，無艦沉沒，人員傷亡相對輕微；之後的空襲日方損失飛機 17 架',
+  ['startDate', 'endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const WP_EMPRESS_AUGUSTA = wikipedia1212('Battle of Empress Augusta Bay', 1383486320,
+  '資訊框日期 1–2 November 1943。指揮官列美方梅里爾、Arleigh Burke，日方大森仙太郎、伊集院松治。兵力：美方輕巡洋艦 4、驅逐艦 8；日方重巡洋艦 2、輕巡洋艦 2、驅逐艦 6、飛機 100 架。'
+  + '損失：美方輕巡洋艦 1 艘、驅逐艦 2 艘受損，19 人死亡；日方輕巡洋艦 1 艘、驅逐艦 1 艘沉沒，其他艦受損，飛機 25 架被擊落，198–658 人死亡',
+  ['attacker.forcesEstimate', 'attacker.casualtiesEstimate']);
+const JAWP_EMPRESS_AUGUSTA = jaWikipedia1212('ブーゲンビル島沖海戦', 106878942, '日方稱「ブーゲンビル島沖海戦」，1943 年 11 月 2 日；連合襲擊部隊指揮官大森仙太郎（第 5 戰隊司令官），上級為南東方面艦隊司令長官草鹿任一；美方稱 Battle of Empress Augusta Bay。只供核對日方名稱與指揮官漢字');
+const JAWP_OMORI = jaWikipedia1212('大森仙太郎', 110290681, '1942 年 11 月任第 5 戰隊司令官，1943 年 11 月參加布干維爾島沖海戰慘敗後解職。只供核對日方指揮官的漢字與職務');
+
+const CMH_BOUGAINVILLE = {
+  ...CMH_ASIATIC_PACIFIC, ...REVIEWED_1212,
+  claimScope: 'Northern Solomons 一段：特雷熱里群島 10 月 25–27 日登陸；11 月 1 日陸戰隊在布干維爾島奧古斯塔皇后灣登陸，11 月下旬灘頭穩固；1944 年 2 月 14 日攻佔綠島；1944 年 3 月日軍大反攻失敗，「Success at Bougainville isolated all Japanese forces left in the Solomons」',
+  claims: ['endDate'],
+};
+const HYPERWAR_CARTWHEEL_BOUG = {
+  title: 'HyperWar (ibiblio): Cartwheel: The Reduction of Rabaul, Chapter XIII〈Bougainville: The Landings〉、Chapter XVII〈Bougainville: The Japanese Counteroffensive〉（美國陸軍官方戰史，John Miller Jr. 著，HTML 轉載）',
+  url: 'https://www.ibiblio.org/hyperwar/USA/USA-P-Rabaul/USA-P-Rabaul-17.html', ...REVIEWED_1212, auxiliary: true, accessedAt: '2026-12-12',
+  claimScope: '第 13 章注 14：第 1 兩棲軍在奧古斯塔皇后灣到 12 月 15 日的傷亡為陣亡 293 人、受傷 1,071 人、失蹤 95 人；陸戰隊第 3 師清點日軍屍體 2,100 具。'
+    + '第 17 章：日軍反攻在 3 月 27 日結束並開始撤退；反攻中日軍陣亡超過 5,000 人、受傷超過 3,000 人，第 14 軍陣亡 263 人。轉載網站不是官方，列為輔助來源',
+  claims: ['endDate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate'],
+};
+const WP_BOUGAINVILLE = wikipedia1212('Bougainville campaign', 1389460875,
+  '資訊框日期 1 November 1943 – 21 August 1945（整個戰役，含澳軍階段；本模組只採美軍主要作戰階段，資訊框的總兵力與總損失口徑不同，不採）。'
+  + '內文：登陸由威爾金森指揮，第 1 兩棲軍（范德格里夫特）登陸兵力 14,321 人；蓋格 11 月 9 日接掌第 1 兩棲軍；格里斯沃爾德的第 14 軍 12 月 15 日接替第 1 兩棲軍。'
+  + '日方百武晴吉的第 17 軍約 40,000 人，草鹿任一指揮南東方面艦隊，日軍兵力估計 45,000 至 65,000 人。3 月 9 日日軍開始反攻，3 月 27 日 Americal 師把日軍逐出 260 高地，戰鬥結束',
+  ['endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate']);
+
+const NHHC_RABAUL_STRIKES = nhhc1212('Rabaul Strikes Imagery', '1943/beyond-guadalcanal/rabaul-strikes.html',
+  '照片圖庫頁，頁首 Air Strikes on Rabaul 2–11 November 1943；圖說有 11 月 2 日陸軍航空隊第 3 轟炸大隊攻擊拉包爾港內（Simpson Harbor）的日本艦艇（前一夜在奧古斯塔皇后灣海戰受損的重巡洋艦 Haguro 也在港內），11 月 5 日薩拉托加號艦載機攻擊',
+  ['startDate', 'endDate']);
+const WP_RABAUL = wikipedia1212('Bombing of Rabaul (November 1943)', 1382438263,
+  '資訊框日期 2–11 November 1943，座標南緯 4.199 度、東經 152.168 度。指揮官列盟軍肯尼、海爾賽、謝爾曼，日方古賀峯一、草鹿任一。'
+  + '兵力：盟軍艦隊航艦 3、輕航艦 2，艦載機 282 架、陸基飛機 349 架；日方巡洋艦 10、驅逐艦 11、飛機 200 架。'
+  + '損失：盟軍艦載機 10 架、陸基飛機 19 架（11 月 2 日）；日方驅逐艦 1 艘沉沒、巡洋艦 4 艘重創、2 艘輕傷，飛機 52 架',
+  ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate']);
+const JAWP_KUSAKA = jaWikipedia1212('草鹿任一', 111165009, '1942 年 12 月 24 日任南東方面艦隊司令長官（兼第 11 航空艦隊司令長官）直到終戰，以拉包爾為根據地展開航空戰。只供核對日方指揮官的漢字與職務');
+const JAWP_HYAKUTAKE = jaWikipedia1212('百武晴吉', 111499116, '1942 年 5 月 18 日任第 17 軍司令官；同年 11 月第 8 方面軍新設後，第 17 軍只負責所羅門方面。只供核對日方指揮官的漢字與職務');
+
 const side =(factionName, faction, commanders, forcesEstimate, casualtiesEstimate) => ({ factionName, faction, commanders, forcesEstimate, casualtiesEstimate });
 const cmd = (name, title) => ({ name, title });
 const pair = (attacker, defender) => ({
@@ -834,6 +925,95 @@ export const PACIFICWAR_BATTLES = [
     strategicOutcome: '日軍從拉包爾經海路增援萊城的船團遭殲滅',
     significance: '麥克阿瑟稱之為「決定性的空中交戰」；Anzac Portal 稱之為西南太平洋區域的關鍵戰役之一',
     relatedBattleIds: [], sources: [DVA_BISMARCK, WP_BISMARCK],
+  },
+  {
+    id: 'bat_pw_new_georgia_1943', name: '新喬治亞戰役', year: 1943, startDate: '1943-06-30', endDate: '1943-10-07',
+    scale: 'campaign', modes: ['amphibious', 'land', 'naval'], theaters: ['south'],
+    locationAncient: '英屬所羅門群島新喬治亞群島', locationModern: '索羅門群島新喬治亞群島',
+    coordinates: [157.333, -8.5],
+    locationNote: '範圍含新喬治亞島、倫多瓦島、科隆班加拉島與維拉拉維拉島；地圖座標取維基百科資訊框的位置（新喬治亞島）',
+    summary: '盟軍沿所羅門群島北上，目標是新喬治亞島的蒙達機場。6 月 20、21 日陸戰隊與陸軍先在塞吉角登陸，6 月 30 日主力在新喬治亞島多處與南方的倫多瓦島登陸。'
+      + '日軍指揮官佐佐木登節節抵抗，蒙達 8 月 5 日、拜羅科 8 月 25 日失守，殘部渡過庫拉灣撤往科隆班加拉島。海爾賽越過科隆班加拉，改攻防守較弱的維拉拉維拉島；'
+      + '日軍 9 月底到 10 月初撤出科隆班加拉，10 月 6–7 日夜間撤出維拉拉維拉最後的部隊，同夜爆發維拉拉維拉海戰。期間的庫拉灣、科隆班加拉、維拉灣等海戰不另立條目。'
+      + '範圍：本筆採新喬治亞群島整體（英文維基百科資訊框 6 月 30 日到 10 月 7 日）；NHHC 稱這一段為中所羅門戰役。',
+    attacker: side('盟軍', 'allies', [cmd('特納', '兩棲部隊指揮官（登陸時）'), cmd('格里斯沃爾德', '第 14 軍軍長')],
+      '英文維基百科：約 43,000 人',
+      '美國陸軍官方戰史（轉載）：美軍在新喬治亞陣亡與傷重死亡 1,094 人、受傷 3,873 人；英文維基百科：盟軍 1,195 人死亡、3,873 人受傷、飛機 93 架'),
+    defender: side('日本', 'axis', [cmd('佐佐木登', '南東支隊長，新喬治亞島日軍指揮官')],
+      '英文維基百科：10,500 人；NHHC：日軍從科隆班加拉撤出約 9,000 人',
+      '英文維基百科：1,671 人死亡、飛機 358 架'),
+    ...pair('盟軍', '日本'),
+    victor: 'attacker', victorStatement: '盟軍攻下蒙達機場（CMH），日軍撤出科隆班加拉與維拉拉維拉（NHHC）',
+    strategicOutcome: '盟軍取得新喬治亞群島的機場，海爾賽越過日軍兵力較多的科隆班加拉、改攻維拉拉維拉（NHHC）',
+    significance: 'NHHC 指出 10 月 6–7 日的維拉拉維拉海戰是中所羅門戰役最後一場主要戰鬥，也是日方在這場戰爭中最後一次重大勝利',
+    relatedBattleIds: [], sources: [HGRAM_CENTRAL_SOLOMONS, HGRAM_VELLA_LAVELLA, CMH_NEW_GEORGIA, HYPERWAR_CARTWHEEL_NG, WP_NEW_GEORGIA, JAWP_SASAKI],
+  },
+  {
+    id: 'bat_pw_bougainville_1943', name: '布干維爾戰役', year: 1943, startDate: '1943-11-01', endDate: '1944-03-27',
+    scale: 'campaign', modes: ['amphibious', 'land'], theaters: ['south'],
+    locationAncient: '布干維爾島奧古斯塔皇后灣托羅基納角', locationModern: '巴布亞紐幾內亞布干維爾島',
+    coordinates: [155.1, -6.02],
+    locationNote: '美軍灘頭在布干維爾島中部西岸的奧古斯塔皇后灣；地圖座標取維基百科資訊框的位置',
+    summary: '車輪作戰不直接攻佔拉包爾，改在周邊建立據點加以孤立；在布干維爾島建機場，可讓戰鬥機與戰術轟炸機的航程涵蓋拉包爾。島上日軍集中在南北兩端的機場，美軍選在中部西岸奧古斯塔皇后灣的托羅基納角登陸，那裡守軍只有約 2,000 至 3,000 人。'
+      + '登陸前盟軍先在 10 月 25–27 日佔領東南方的特雷熱里群島。11 月 1 日陸戰隊第 3 師約 14,000 人上岸，當夜出擊的日本艦隊被擊退（奧古斯塔皇后灣海戰），11 月 5 日、11 日美軍航艦空襲拉包爾，日方取消以巡洋艦部隊反擊灘頭的計畫。'
+      + '11 月 24–25 日夜間美軍驅逐艦攔截日方運兵驅逐艦（聖喬治角海戰，不另立條目）；12 月 15 日陸軍第 14 軍接替第 1 兩棲軍；1944 年 2 月 14 日盟軍攻佔綠島。'
+      + '1944 年 3 月日軍穿越山區對灘頭與機場發動大反攻，3 月 27 日反攻結束、日軍開始撤退。之後澳軍接手布干維爾的佔領，並對殘餘日軍發動攻勢直到戰爭結束（NHHC），這一段不併入本筆的日期與數字。',
+    attacker: side('美國', 'allies', [cmd('海爾賽', '第 3 艦隊司令，負責規劃與作戰'), cmd('威爾金森', '第 3 艦隊兩棲部隊指揮官，指揮整個作戰到 11 月 16 日'),
+      cmd('范德格里夫特', '第 1 兩棲軍軍長（登陸時）'), cmd('蓋格', '11 月 9 日接掌第 1 兩棲軍'), cmd('格里斯沃爾德', '第 14 軍軍長，12 月 15 日接替第 1 兩棲軍')],
+      'NHHC：11 月 1 日登陸陸戰隊第 3 師 14,000 人與海軍工兵 400 多人（英文維基百科：登陸兵力 14,321 人）',
+      '美國陸軍官方戰史（轉載）：第 1 兩棲軍到 12 月 15 日陣亡 293 人、受傷 1,071 人、失蹤 95 人；1944 年 3 月日軍反攻期間第 14 軍陣亡 263 人'),
+    defender: side('日本', 'axis', [cmd('百武晴吉', '第 17 軍司令官'), cmd('草鹿任一', '南東方面艦隊司令長官')],
+      'NHHC：布干維爾島與鄰近小島有第 17 軍約 40,000 名戰鬥部隊與 20,000 名建設部隊，登陸點附近守軍約 2,000 至 3,000 人；英文維基百科：估計 45,000 至 65,000 人',
+      '美國陸軍官方戰史（轉載）：到 12 月 15 日陸戰隊第 3 師清點日軍屍體 2,100 具；1944 年 3 月反攻中陣亡超過 5,000 人、受傷超過 3,000 人'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美軍守住托羅基納灘頭與機場，1944 年 3 月日軍大反攻失敗（CMH）',
+    strategicOutcome: 'CMH 指出布干維爾的勝利孤立了所羅門群島剩餘的日軍；12 月 17 日起盟軍陸基戰鬥機與戰術轟炸機頻繁空襲拉包爾（NHHC）',
+    significance: '布干維爾的機場讓拉包爾進入盟軍陸基戰鬥機與戰術轟炸機的航程，是車輪作戰孤立拉包爾的關鍵（NHHC）',
+    relatedBattleIds: ['bat_pw_empress_augusta_bay_1943', 'bat_pw_rabaul_raids_1943'],
+    sources: [HGRAM_BOUGAINVILLE, CMH_BOUGAINVILLE, HYPERWAR_CARTWHEEL_BOUG, WP_BOUGAINVILLE, JAWP_HYAKUTAKE, JAWP_KUSAKA],
+  },
+  {
+    id: 'bat_pw_empress_augusta_bay_1943', name: '奧古斯塔皇后灣海戰', year: 1943, startDate: '1943-11-01', endDate: '1943-11-02',
+    scale: 'battle', modes: ['naval'], theaters: ['south'],
+    locationAncient: '布干維爾島奧古斯塔皇后灣外海', locationModern: '巴布亞紐幾內亞布干維爾島奧古斯塔皇后灣外海',
+    coordinates: [155.15, -6.4],
+    locationNote: '梅里爾把攔截點選在奧古斯塔皇后灣以西（NHHC）；地圖座標取維基百科資訊框的位置',
+    summary: '美軍登陸布干維爾島當天，大森仙太郎率重巡洋艦 2 艘等從拉包爾出擊，原本要護送運兵驅逐艦逆登陸，途中改為只以艦隊攻擊奧古斯塔皇后灣的美軍運輸船。'
+      + '梅里爾事先由偵察機掌握日艦動向，11 月 2 日凌晨率第 39 特遣艦隊在灣口以西攔截。日方輕巡洋艦與驅逐艦各 1 艘沉沒、另 4 艘重創；美方驅逐艦福特號艦尾被魚雷炸斷，但無艦沉沒，灘頭得以確保。'
+      + '日方稱「布干維爾島沖海戰」。',
+    attacker: side('日本', 'axis', [cmd('大森仙太郎', '第 5 戰隊司令官，托羅基納攔截部隊指揮官')],
+      'NHHC：重巡洋艦 2、輕巡洋艦 2、驅逐艦 6（英文維基百科同，另列飛機 100 架）',
+      'NHHC：輕巡洋艦 1 艘、驅逐艦 1 艘沉沒，重巡洋艦 2 艘、驅逐艦 2 艘重創；人員死亡各說 198 至 658 人（NHHC H-Gram，Morison 估 320 人）；天亮後的空襲損失飛機約 25 架（H-Gram；NHHC 戰役頁記 17 架）'),
+    defender: side('美國', 'allies', [cmd('梅里爾', '第 39 特遣艦隊指揮官')],
+      'NHHC：輕巡洋艦 4 艘與 2 個驅逐艦分隊（英文維基百科：驅逐艦 8 艘）',
+      'NHHC：7 艘受損，無艦沉沒；驅逐艦福特號 18 人死亡、17 人受傷（H-Gram）；英文維基百科：19 人死亡'),
+    ...pair('日本', '美國'),
+    victor: 'defender', victorStatement: '日艦被擊退，布干維爾的初期灘頭得以確保（NHHC）',
+    strategicOutcome: '日艦沒能攻擊奧古斯塔皇后灣的登陸部隊，大森作戰失敗後被解職（NHHC H-Gram）',
+    significance: 'NHHC 指出大森原想重演三川軍一在薩沃島的夜襲，結果被事先掌握日艦動向的梅里爾攔截',
+    relatedBattleIds: ['bat_pw_bougainville_1943'],
+    sources: [NHHC_EMPRESS_AUGUSTA, HGRAM_EMPRESS_AUGUSTA, WP_EMPRESS_AUGUSTA, JAWP_EMPRESS_AUGUSTA, JAWP_OMORI],
+  },
+  {
+    id: 'bat_pw_rabaul_raids_1943', name: '拉包爾空襲', year: 1943, startDate: '1943-11-02', endDate: '1943-11-11',
+    scale: 'battle', modes: ['air'], theaters: ['south'],
+    locationAncient: '新不列顛島拉包爾', locationModern: '巴布亞紐幾內亞新不列顛島拉包爾',
+    coordinates: [152.168, -4.199],
+    locationNote: '空襲目標是拉包爾港內（Simpson Harbor）的日本艦艇與周邊機場；地圖座標取維基百科資訊框的位置',
+    summary: '本筆指 1943 年 11 月 2–11 日盟軍為掩護布干維爾登陸對拉包爾的一組空襲。11 月 2 日肯尼的第 5 航空隊轟炸拉包爾港內的日本艦艇。日方從特魯克派栗田健男的重巡洋艦部隊進駐拉包爾，準備攻擊布干維爾的登陸部隊；'
+      + '海爾賽手上沒有可以對抗的重巡洋艦，命謝爾曼的航艦部隊在 11 月 5 日空襲拉包爾，港內 7 艘巡洋艦 6 艘受損，日方取消反擊。11 月 11 日美軍再以 5 艘航艦空襲，擊沉驅逐艦 1 艘，並擊退日機對航艦的反擊。'
+      + '12 月 17 日起盟軍陸基飛機從布干維爾頻繁空襲拉包爾（NHHC），不併入本筆。',
+    attacker: side('美國', 'allies', [cmd('海爾賽', '第 3 艦隊司令'), cmd('謝爾曼', '第 38 特遣艦隊指揮官'), cmd('肯尼', '第 5 航空隊司令')],
+      'NHHC H-Gram：11 月 5 日航艦 2 艘（薩拉托加號、普林斯頓號）出動飛機 97 架；11 月 11 日艦隊航艦 3 艘、輕航艦 2 艘；英文維基百科：艦載機 282 架、陸基飛機 349 架',
+      'NHHC H-Gram：11 月 2 日第 5 航空隊損失轟炸機與戰鬥機 18 架；11 月 5 日損失戰鬥機 5 架、轟炸機 5 架（含操作損失共 13 架），飛行員與機組員 15 人陣亡或失蹤；11 月 11 日日機反擊時損失復仇者式 6 架、地獄貓式 8 架，航艦未被命中'),
+    defender: side('日本', 'axis', [cmd('草鹿任一', '南東方面艦隊司令長官'), cmd('栗田健男', '重巡洋艦部隊指揮官')],
+      'NHHC H-Gram：11 月 5 日港內巡洋艦 7 艘，防空戰鬥機原估 150 架以上，航艦飛行隊 11 月 1 日進駐後實際更多；英文維基百科：巡洋艦 10、驅逐艦 11、飛機 200 架',
+      'NHHC H-Gram：11 月 5 日巡洋艦 6 艘受損、其中 4 艘重創；11 月 11 日驅逐艦 1 艘沉沒，輕巡洋艦與驅逐艦各 1 艘重創，反擊美方航艦的日機約 35 架被擊落；英文維基百科：驅逐艦 1 艘沉沒、巡洋艦 4 艘重創、2 艘輕傷，飛機 52 架'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '日方巡洋艦部隊重創，取消反擊布干維爾登陸部隊（NHHC H-Gram）',
+    strategicOutcome: 'NHHC 寫明空襲達成保護布干維爾灘頭、不受強大日本水面部隊攻擊的目的；日方航艦飛行隊損失慘重，殘部撤回特魯克',
+    significance: 'NHHC 指出這是珍珠港事件以來雙方第一次以航艦攻擊防守如此嚴密的主要基地',
+    relatedBattleIds: ['bat_pw_bougainville_1943'], sources: [NHHC_RABAUL_STRIKES, HGRAM_RABAUL, WP_RABAUL, JAWP_KUSAKA],
   },
   {
     id: 'bat_pw_tarawa_1943', name: '塔拉瓦戰役', year: 1943, startDate: '1943-11-20', endDate: '1943-11-23',
