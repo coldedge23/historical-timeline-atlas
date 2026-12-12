@@ -92,7 +92,7 @@ export const Header = ({
       </div>
       <div className="header-navigation">
         <div className="context-selectors">
-          <label><span>歷史體系</span><select aria-label="歷史體系" value={civilizationMode} onChange={(e) => onSelectCivilizationMode(e.target.value)}>
+          <label><span>歷史體系</span><select aria-label="歷史體系" style={{ '--civ-name-chars': (civById(civilizationMode) || DEFAULT_CIV).name.length }} value={civilizationMode} onChange={(e) => onSelectCivilizationMode(e.target.value)}>
             {CIVILIZATIONS.map((civ) => <option key={civ.id} value={civ.id}>{civ.name}</option>)}
           </select></label>
           <label><span>時期</span>{byPeriod ?

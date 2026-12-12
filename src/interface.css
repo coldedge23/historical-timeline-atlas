@@ -136,10 +136,12 @@ input { caret-color:var(--atlas-accent); }
  .header-navigation { gap:8px; flex-wrap:wrap; padding:8px 0; }
  .context-selectors { width:100%; gap:8px; }
  .context-selectors label { flex-direction:column; align-items:stretch; gap:4px; }
- .context-selectors label:first-child { flex:0 0 29%; }
+ .context-selectors label:first-child { flex:0 0 auto; }
  .context-selectors label:last-child { flex:1; }
  .context-selectors label>span { display:none; }
  .context-selectors select { width:100%; max-width:none; font-size:14px; height:42px; padding-left:8px; }
+ /* 歷史體系選單寬度依目前名稱的字數（全形字每字 1em）加左右內距、邊框與 4 像素餘裕，剩下的空間給時期選單 */
+ .context-selectors label:first-child select { width:calc(var(--civ-name-chars, 7) * 1em + 42px); }
  .primary-navigation { flex:1; margin:0; gap:2px; }
  .primary-navigation button { flex:1; padding:10px 6px; min-height:44px; gap:5px; font-size:13px; }
  .primary-navigation button svg { display:none; }
