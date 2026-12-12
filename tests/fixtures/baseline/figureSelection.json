@@ -8629,6 +8629,24 @@
     "pacificwar",
     "pwar_expansion",
     "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_geiger": [
+    "pacificWarAtlas:fig_pw_geiger",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_harry_schmidt": [
+    "pacificWarAtlas:fig_pw_harry_schmidt",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_iwabuchi_sanji": [
+    "pacificWarAtlas:fig_pw_iwabuchi_sanji",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
    ]
   },
   "taiwanPage": {

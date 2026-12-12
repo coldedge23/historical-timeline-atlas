@@ -181,11 +181,11 @@ const WP_TARAWA = wikipedia('Battle of Tarawa', 1388964706,
   ['defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate']);
 
 const HGRAM_KWAJALEIN = hgram('H-Gram 026-1, Operation Flintlock—The Invasion of Kwajalein, 31 January 1944 (Samuel J. Cox)', 'h-gram-026/h-026-1.html',
-  '1944 年 1 月 31 日北部攻擊部隊開始讓陸戰隊第 4 師（施密特少將）登陸羅伊—那慕爾，2 月 2 日羅伊—那慕爾肅清；南部陸軍第 7 步兵師 2 月 1 日登陸瓜加林島，激戰持續到 2 月 6 日。'
+  '1944 年 1 月 31 日北部攻擊部隊開始讓陸戰隊第 4 師（哈利·施密特少將）登陸羅伊—那慕爾，2 月 2 日羅伊—那慕爾肅清；南部陸軍第 7 步兵師 2 月 1 日登陸瓜加林島，激戰持續到 2 月 6 日。'
   + '兩棲部隊由特納指揮。整個作戰美軍 372 人陣亡（羅伊—那慕爾 195、南部 177）；羅伊—那慕爾的日軍守軍 3,563 人只有 91 人被俘，南部守軍 5,112 人只有 174 人被俘',
   ['startDate', 'endDate', 'attacker.commanders', 'attacker.casualtiesEstimate', 'defender.forcesEstimate', 'defender.casualtiesEstimate']);
 const WP_KWAJALEIN = wikipedia('Battle of Kwajalein', 1389575431,
-  '資訊框日期 31 January – 3 February 1944（本模組採 NHHC：瓜加林島的戰鬥持續到 2 月 6 日）。指揮官列美方特納、霍蘭·史密斯、施密特、科利特等，日方秋山門造（戰死）等。'
+  '資訊框日期 31 January – 3 February 1944（本模組採 NHHC：瓜加林島的戰鬥持續到 2 月 6 日）。指揮官列美方特納、霍蘭·史密斯、哈利·施密特、科利特等，日方秋山門造（戰死）等。'
   + '兵力：美方 46,670 人；日方瓜加林約 5,000、羅伊—那慕爾約 3,000 人。損失：美方瓜加林 142 人陣亡、羅伊—那慕爾 206 人陣亡；日方瓜加林 4,300 人、羅伊—那慕爾 3,500 人陣亡',
   ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.casualtiesEstimate']);
 
@@ -273,7 +273,7 @@ const WP_LUZON = wikipedia('Battle of Luzon', 1389548318,
   ['endDate', 'attacker.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
 
 const NHHC_IWO_JIMA = nhhc('Battle of Iwo Jima', '1945/battle-of-iwo-jima.html',
-  '標題期間 19 February–26 March 1945（分離行動）：第 5 艦隊（史普魯恩斯上將）負責運輸、砲火與空中支援，遠征部隊（第 56 特遣部隊）由霍蘭·史密斯將軍指揮，主力是施密特少將的第 5 兩棲軍（陸戰隊第 3、4、5 師）。'
+  '標題期間 19 February–26 March 1945（分離行動）：第 5 艦隊（史普魯恩斯上將）負責運輸、砲火與空中支援，遠征部隊（第 56 特遣部隊）由霍蘭·史密斯將軍指揮，主力是哈利·施密特少將的第 5 兩棲軍（陸戰隊第 3、4、5 師）。'
   + '約 60,000 名美軍對約 21,000 名日軍。日軍指揮官栗林忠道記取貝里琉的教訓，以坑道與碉堡逐步消耗美軍，3 月 23 日在指揮所自殺。3 月 14 日宣布佔領，26 日宣告「安全」。'
   + '美軍 6,871 人陣亡、19,217 人受傷；日軍約 21,000 名守軍中只有 216 人被俘',
   ['startDate', 'endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
@@ -431,6 +431,59 @@ const WP_NBG = wikipedia1212('Naval Battle of Guadalcanal', 1390719074,
   ['attacker.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
 const JAWP_ABE = jaWikipedia1212('阿部弘毅', 110628977, '1942 年 11 月 1 日晉升海軍中將，11 月 12–15 日第三次所羅門海戰率以第 11 戰隊為中心的挺身攻擊隊，所屬戰艦 2 艘沉沒，被追究責任編入預備役。只供核對日方指揮官的職務');
 const JAWP_TANAKA = jaWikipedia1212('田中頼三', 111235080, '1941 年 9 月 15 日起任第 2 水雷戰隊司令官，瓜島戰役期間指揮增援部隊，第三次所羅門海戰中指揮運輸作戰。只供核對日方指揮官的職務');
+
+// 第二批 2c：馬里亞納與馬尼拉（太平洋規劃 v15 第十三節，2026-12-12 以內建瀏覽器查閱）。
+const NHHC_GUAM_TINIAN_PAGE = ['Operation Forager Continued: Landings on Guam and Tinian', '1944/guam-tinian.html'];
+const NHHC_GUAM = nhhc1212(...NHHC_GUAM_TINIAN_PAGE,
+  '頁名日期 21 and 24 July 1944。關島一段：1941 年 12 月 7 日被日軍佔領的美國屬地關島，收復登陸原定 1944 年 6 月 18 日，因菲律賓海海戰與塞班島的激烈抵抗延後一個多月。'
+  + '登陸部隊為蓋格少將（Roy S. Geiger）指揮的第 3 兩棲軍（陸戰隊第 3 師、第 1 臨時旅，加上陸軍第 77 步兵師），第 53 特遣艦隊（第 5 艦隊南方攻擊部隊）由 Richard L. Connolly 少將指揮。'
+  + '守軍約 19,000 人。7 月 21 日陸戰隊第 3 師在阿桑、第 1 臨時旅在阿加特登陸；7 月 25 日夜日軍最後一次萬歲衝鋒被擊退，28 日奧羅特半島肅清；7 月 31 日美軍開始最後攻勢，'
+  + '8 月 7–8 日攻下聖羅莎山，兩天後蓋格宣布關島的有組織抵抗結束。少數日軍在叢林中躲到日本投降後；關島隨後成為支援收復菲律賓的大型後勤基地',
+  ['startDate', 'endDate', 'attacker.commanders', 'defender.forcesEstimate']);
+const NHHC_TINIAN = nhhc1212(...NHHC_GUAM_TINIAN_PAGE,
+  '天寧島一段：天寧島在塞班島西南不到 6 英里，登陸部隊（陸戰隊兩個師與陸軍一個團級戰鬥隊）從已在塞班島作戰的部隊抽調；第 51 特遣艦隊（聯合遠征部隊）指揮官特納中將（Richmond K. Turner）決定在西北的白色海灘登陸。'
+  + '7 月 24 日陸戰隊第 2 師在天寧鎮外海佯攻，第 4 師在白色海灘登陸，駐塞班島的陸軍第 24 軍重砲隔海支援。美軍損失 389 人陣亡、1,816 人受傷；約 9,000 名日軍大多戰死或自殺，俘虜很少，平民自殺遠少於塞班島。'
+  + '1944 年 8 月 1 日宣布天寧島肅清。常被稱為太平洋戰爭中「完美」的兩棲作戰；1944 年 12 月起成為戰略轟炸日本本土的主要基地，執行兩次原子彈任務的第 509 混合大隊 1945 年 5 月進駐北機場',
+  ['startDate', 'endDate', 'attacker.commanders', 'defender.forcesEstimate', 'attacker.casualtiesEstimate']);
+const CMH_MARIANAS = {
+  ...CMH_ASIATIC_PACIFIC, ...REVIEWED_1212,
+  claimScope: 'Western Pacific 一段：兩棲攻擊在塞班島 6 月 15 日、關島 7 月 20 日、天寧島 7 月 23 日（1944 年）發起。關島、天寧島的日期比 NHHC 與英文維基百科早一天，本模組採 NHHC',
+  claims: [],
+};
+const WP_GUAM = wikipedia1212('Battle of Guam (1944)', 1388516584,
+  '資訊框日期 21 July – 10 August 1944。指揮官列美方 Richard L. Conolly（NHHC 拼作 Connolly）、蓋格（Roy Geiger）、特內奇（Allen H. Turnage）、布魯斯（Andrew D. Bruce）、謝潑德（Lemuel C. Shepherd Jr.），日方高品彪（戰死）、小畑英良。'
+  + '兵力：美方海軍與陸戰隊 37,292 人、陸軍 19,245 人，資訊框寫總計 65,787 人（前兩項相加為 56,537 人，和總計不符）；日方陸軍 11,500 人、海軍 5,000 人、航空 2,000 人，共 18,500 人。'
+  + '損失：美方陸戰隊 1,567 人死亡、5,308 人受傷，陸軍 177 人死亡、662 人受傷，海軍 16 人死亡、42 人受傷，合計 1,760 人死亡、6,012 人受傷（至 1944 年 8 月 10 日）；日方 18,377 人死亡、1,250 人被俘（至 1945 年 8 月 31 日）；平民 600 人以上死亡',
+  ['defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const JAWP_OBATA = jaWikipedia1212('小畑英良', 109975026, '1944 年 2 月 25 日任第 31 軍司令官；塞班陷落後第 31 軍司令部在關島重編負責防守，最後在又木山戰鬥司令部壕自決。只供核對日方指揮官的職務');
+const JAWP_TAKASHINA = jaWikipedia1212('高品彪', 111116357, '1943 年 10 月任第 29 師團長，1944 年師團派往關島防守；關島之戰中指揮作戰，7 月 28 日脫出師團司令部壕時中彈戰死。只供核對日方指揮官的職務');
+const WP_TINIAN = wikipedia1212('Battle of Tinian', 1386830584,
+  '資訊框日期 24 July – 1 August 1944，地點座標北緯 15 度、東經 145.63 度。指揮官列美方哈利·施密特（Harry Schmidt）、華生（Thomas E. Watson）、凱茨（Clifton B. Cates），日方 Kiyochi Ogata（漢字未核對）、角田覺治、Goichi Oie（漢字未核對）。'
+  + '兵力：美方 40,000 人；日方 9,000 人。損失：美方岸上 290 人死亡、1,515 人受傷、24 人失蹤，海上 63 人死亡、177 人受傷；日方 5,745 人死亡、404 人被俘；平民 2,610 人死亡',
+  ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const JAWP_KAKUTA = jaWikipedia1212('角田覚治', 108154556, '1943 年 7 月就任重新編成為基地航空部隊的第 1 航空艦隊司令長官；1944 年 8 月 2 日在天寧島戰死。只供核對日方指揮官的職務');
+
+const CMH_MANILA = {
+  ...CMH_ASIATIC_PACIFIC, ...REVIEWED_1212,
+  claimScope: 'Luzon 一段：日軍指揮官山下奉文不打算防守中部平原與馬尼拉灣一帶，只想牽制麥克阿瑟的主力以拖延盟軍進逼日本；但以海軍為主的強大日軍不顧山下的計畫固守馬尼拉，馬尼拉在苦戰一個月後於 3 月陷落',
+  claims: [],
+};
+const HYPERWAR_TRIUMPH_MANILA = {
+  title: 'HyperWar (ibiblio): Triumph in the Philippines, Chapter XIII〈Manila: The Defenders and the Defenses〉、Chapter XVI〈Manila: The Last Resistance〉（CMH Pub 5-10 的 HTML 轉載）',
+  url: 'https://www.ibiblio.org/hyperwar/USA/USA-P-Triumph/USA-P-Triumph-16.html', ...REVIEWED_1212, auxiliary: true, accessedAt: '2026-12-12',
+  claimScope: '第 13 章：Okochi（漢字未核對）把馬尼拉的海軍編成馬尼拉海軍防衛部隊，由第 31 特別根據地隊司令官岩淵三次指揮，之後增至近 16,000 名海軍部隊；Okochi 離開時把作戰指揮權交給橫山靜雄中將與振武集團。'
+    + '第 16 章：第 14 軍軍長格里斯沃爾德 3 月 3 日晚間向克呂格回報馬尼拉地區有組織的抵抗已經停止；第 1 騎兵師最先進入馬尼拉，第 37 步兵師肅清城內最後的抵抗。'
+    + '第 14 軍從 2 月 3 日到 3 月 3 日在市區傷亡：陣亡 1,010 人、受傷 5,565 人（表 5）；日軍在馬尼拉及周邊約 16,000 人戰死，其中岩淵 17,000 人守軍的馬尼拉海軍防衛部隊至少 12,500 人，其餘渡馬里基納河逃脫。'
+    + '估計約 100,000 名菲律賓平民在戰鬥中喪生；王城區（Intramuros）幾乎夷平。轉載網站不是官方，列為輔助來源（書目見 CMH 出版目錄頁）',
+  claims: ['startDate', 'endDate', 'attacker.commanders', 'defender.commanders', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate'],
+};
+const WP_MANILA = wikipedia1212('Battle of Manila (1945)', 1389604208,
+  '資訊框日期 February 3rd – March 3rd 1945。指揮官列美方麥克阿瑟、格里斯沃爾德（Oscar Griswold）、拜特勒（Robert S. Beightler）、史溫（Joseph M. Swing）等，日方山下奉文、武藤章、橫山靜雄、岩淵三次（自殺）等。'
+  + '兵力：美軍 35,000 人、菲律賓游擊隊 3,000 人；日方海軍與陸戰隊 12,500 人、陸軍 4,500 人。'
+  + '損失：美方 1,010 人陣亡、5,565 人受傷；日方 16,000 人戰死（馬尼拉海軍防衛部隊至少 12,500 人）；平民 100,000 人以上死亡，總傷亡 250,000 人',
+  ['startDate', 'endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const JAWP_IWABUCHI = jaWikipedia1212('岩淵三次', 111124213, '指揮為防衛馬尼拉組織的根據地隊；第 14 方面軍司令官山下奉文的方針是把馬尼拉當作不設防城市，岩淵強烈反對，市民因此捲入戰鬥。1945 年 2 月 26 日在司令部自殺，特進海軍中將。只供核對日方指揮官的職務');
+const JAWP_YOKOYAMA = jaWikipedia1212('横山静雄', 111034013, '1944 年 12 月派往菲律賓，1945 年 3 月兼任第 41 軍司令官；戰後在馬尼拉法庭被判死刑，後減刑。只供核對日方指揮官的漢字');
 
 const side =(factionName, faction, commanders, forcesEstimate, casualtiesEstimate) => ({ factionName, faction, commanders, forcesEstimate, casualtiesEstimate });
 const cmd = (name, title) => ({ name, title });
@@ -801,7 +854,7 @@ export const PACIFICWAR_BATTLES = [
     locationNote: '戰鬥分在環礁北端的羅伊—那慕爾與南端的瓜加林島，地圖座標取維基百科資訊框的位置',
     summary: '美軍進攻馬紹爾群島（燧發槍行動），同時攻擊瓜加林環礁南北兩端：陸戰隊第 4 師登陸北端的羅伊—那慕爾，陸軍第 7 步兵師登陸南端的瓜加林島。'
       + '美軍運用塔拉瓦的教訓，先由水下爆破隊偵察海灘、以兩棲車越過礁盤，傷亡遠低於塔拉瓦。',
-    attacker: side('美國', 'allies', [cmd('特納', '兩棲部隊指揮官'), cmd('霍蘭·史密斯', '第 5 兩棲部隊地面部隊指揮官'), cmd('施密特', '陸戰隊第 4 師師長')],
+    attacker: side('美國', 'allies', [cmd('特納', '兩棲部隊指揮官'), cmd('霍蘭·史密斯', '第 5 兩棲部隊地面部隊指揮官'), cmd('哈利·施密特', '陸戰隊第 4 師師長')],
       '46,670 人', '372 人陣亡（羅伊—那慕爾 195、南部 177）'),
     defender: side('日本', 'axis', [cmd('秋山門造', '瓜加林守備部隊指揮官，戰死')],
       '羅伊—那慕爾 3,563 人、南部 5,112 人（NHHC）',
@@ -866,7 +919,49 @@ export const PACIFICWAR_BATTLES = [
     victor: 'attacker', victorStatement: '美軍佔領塞班島',
     strategicOutcome: '日本的「絕對國防圈」被突破，B-29 轟炸機可由此轟炸東京（NHHC）；東條內閣隨後總辭',
     significance: 'NHHC 稱之為當時美國對日作戰中最大膽、也最令人不安的行動',
-    relatedBattleIds: ['bat_pw_philippine_sea_1944'], sources: [NHHC_SAIPAN, HGRAM_FORAGER, WP_SAIPAN],
+    relatedBattleIds: ['bat_pw_philippine_sea_1944', 'bat_pw_guam_1944', 'bat_pw_tinian_1944'], sources: [NHHC_SAIPAN, HGRAM_FORAGER, WP_SAIPAN],
+  },
+  {
+    id: 'bat_pw_guam_1944', name: '關島戰役（1944）', year: 1944, startDate: '1944-07-21', endDate: '1944-08-10',
+    scale: 'battle', modes: ['amphibious', 'land'], theaters: ['central'],
+    locationAncient: '馬里亞納群島關島（日軍佔領下的美國屬地）', locationModern: '美國關島',
+    coordinates: [144.6631, 13.4028],
+    locationNote: '登陸灘頭在關島西岸的阿桑與阿加特；地圖座標取維基百科資訊框的位置',
+    summary: '征糧者行動的一環。收復關島的登陸原定 6 月 18 日，因菲律賓海海戰與塞班島的激烈抵抗延後一個多月；7 月 21 日陸戰隊第 3 師在阿桑、第 1 臨時旅在阿加特登陸，陸軍第 77 步兵師隨後投入。'
+      + '日軍反覆逆襲，7 月 25 日夜最後一次萬歲衝鋒被擊退，28 日奧羅特半島肅清；美軍向北推進，8 月 10 日蓋格宣布有組織的抵抗結束，少數日軍在叢林中躲到日本投降後。'
+      + '名稱加年份，以區別 1941 年 12 月日軍佔領關島之戰（本模組未收）。登陸日期：NHHC 與英文維基百科記 7 月 21 日，美國陸軍軍事史中心戰役簡介記 7 月 20 日。',
+    attacker: side('美國', 'allies', [cmd('蓋格', '第 3 兩棲軍軍長'), cmd('康諾利', '第 53 特遣艦隊（南方攻擊部隊）指揮官')],
+      '英文維基百科：總計 65,787 人（另列海軍與陸戰隊 37,292 人、陸軍 19,245 人，兩項相加和總計不符）',
+      '英文維基百科：1,760 人死亡、6,012 人受傷（至 1944 年 8 月 10 日）'),
+    defender: side('日本', 'axis', [cmd('高品彪', '第 29 師團長，戰死'), cmd('小畑英良', '第 31 軍司令官，自殺')],
+      'NHHC：約 19,000 人；英文維基百科：陸軍 11,500 人、海軍 5,000 人、航空 2,000 人，共 18,500 人',
+      '英文維基百科：18,377 人死亡、1,250 人被俘（至 1945 年 8 月 31 日）；平民 600 人以上死亡'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美軍收復關島，蓋格 8 月 10 日宣布有組織的抵抗結束（NHHC）',
+    strategicOutcome: '關島成為支援收復菲律賓的大型後勤基地（NHHC）',
+    significance: 'NHHC 指出這是收復並解放 1941 年 12 月 7 日被日軍佔領的美國屬地',
+    relatedBattleIds: ['bat_pw_saipan_1944', 'bat_pw_tinian_1944'], sources: [NHHC_GUAM, CMH_MARIANAS, WP_GUAM, JAWP_TAKASHINA, JAWP_OBATA],
+  },
+  {
+    id: 'bat_pw_tinian_1944', name: '天寧島戰役', year: 1944, startDate: '1944-07-24', endDate: '1944-08-01',
+    scale: 'battle', modes: ['amphibious', 'land'], theaters: ['central'],
+    locationAncient: '馬里亞納群島天寧島', locationModern: '美國北馬里亞納群島天寧島',
+    coordinates: [145.633, 15],
+    locationNote: '天寧島在塞班島西南不到 6 英里（NHHC）；地圖座標取維基百科條目的位置',
+    summary: '天寧島在塞班島西南不到 6 英里，美軍抽調在塞班島作戰的部隊直接渡海進攻。7 月 24 日陸戰隊第 2 師在天寧鎮外海佯攻，第 4 師在西北的白色海灘登陸，駐塞班島的陸軍重砲隔海支援。'
+      + '美軍穩定南進，8 月 1 日宣布肅清全島；約 9,000 名日軍大多戰死或自殺，平民自殺遠少於塞班島。之後天寧島成為轟炸日本本土的主要基地，投下原子彈的部隊也從這裡出發。'
+      + '登陸日期：NHHC 與英文維基百科記 7 月 24 日，美國陸軍軍事史中心戰役簡介記 7 月 23 日。',
+    attacker: side('美國', 'allies', [cmd('哈利·施密特', '第 5 兩棲軍軍長'), cmd('特納', '第 51 特遣艦隊（聯合遠征部隊）指揮官')],
+      '英文維基百科：40,000 人',
+      'NHHC：389 人陣亡、1,816 人受傷；英文維基百科：岸上 290 人死亡、1,515 人受傷、24 人失蹤，海上 63 人死亡、177 人受傷'),
+    defender: side('日本', 'axis', [cmd('角田覺治', '第 1 航空艦隊司令長官，戰死')],
+      'NHHC：約 9,000 人（英文維基百科同）',
+      'NHHC：大多戰死或自殺，俘虜很少；英文維基百科：5,745 人死亡、404 人被俘；平民 2,610 人死亡'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '1944 年 8 月 1 日宣布天寧島肅清（NHHC）',
+    strategicOutcome: '天寧島 1944 年 12 月起成為戰略轟炸日本本土的主要基地，執行兩次原子彈任務的第 509 混合大隊 1945 年 5 月進駐北機場（NHHC）',
+    significance: 'NHHC 指出天寧島常被稱為太平洋戰爭中「完美」的兩棲作戰',
+    relatedBattleIds: ['bat_pw_saipan_1944', 'bat_pw_guam_1944'], sources: [NHHC_TINIAN, CMH_MARIANAS, WP_TINIAN, JAWP_KAKUTA],
   },
   {
     id: 'bat_pw_philippine_sea_1944', name: '菲律賓海海戰', year: 1944, startDate: '1944-06-19', endDate: '1944-06-20',
@@ -965,7 +1060,27 @@ export const PACIFICWAR_BATTLES = [
     strategicOutcome: '美軍收復呂宋島與菲律賓首都馬尼拉（麥克阿瑟的首要目標，H-Gram 040-3）',
     significance: '美國陸軍官方戰史稱呂宋中部平原與馬尼拉灣是菲律賓最主要的戰略目標，1945 年 3 月初即已確保；4 月底美軍已握有進攻日本本土所需的幾乎全部基地'
       + '（Smith《Triumph in the Philippines》結論，HyperWar 轉載）',
-    relatedBattleIds: [], sources: [HGRAM_LINGAYEN, CMH_TRIUMPH, HYPERWAR_TRIUMPH, WP_LUZON],
+    relatedBattleIds: ['bat_pw_manila_1945'], sources: [HGRAM_LINGAYEN, CMH_TRIUMPH, HYPERWAR_TRIUMPH, WP_LUZON],
+  },
+  {
+    id: 'bat_pw_manila_1945', name: '馬尼拉戰役', year: 1945, startDate: '1945-02-03', endDate: '1945-03-03',
+    scale: 'battle', modes: ['land', 'siege'], theaters: ['philippines'],
+    locationAncient: '菲律賓馬尼拉', locationModern: '菲律賓馬尼拉',
+    coordinates: [120.967, 14.583],
+    locationNote: '戰鬥遍及馬尼拉市區，最後集中在王城區（Intramuros）；地圖座標取維基百科資訊框的位置',
+    summary: '呂宋島戰役的一部分。美軍在仁牙因灣登陸後南下，2 月 3 日起第 1 騎兵師率先進入馬尼拉。山下奉文原本不打算防守馬尼拉，但以海軍為主、由岩淵三次指揮的馬尼拉海軍防衛部隊不顧此計畫在城內固守（美國陸軍軍事史中心）。'
+      + '美軍逐區巷戰，最後攻入王城區，3 月 3 日晚間格里斯沃爾德回報馬尼拉地區有組織的抵抗停止。城市大半被毀，美國陸軍官方戰史估計約 100,000 名菲律賓平民喪生；岩淵三次 2 月 26 日在司令部自殺（日文維基百科）。',
+    attacker: side('美國、菲律賓', 'allies', [cmd('格里斯沃爾德', '第 14 軍軍長'), cmd('麥克阿瑟', '西南太平洋戰區總司令')],
+      '英文維基百科：美軍 35,000 人、菲律賓游擊隊 3,000 人',
+      '美國陸軍官方戰史（HyperWar 轉載）與英文維基百科：1,010 人陣亡、5,565 人受傷'),
+    defender: side('日本', 'axis', [cmd('岩淵三次', '馬尼拉海軍防衛部隊指揮官，自殺'), cmd('橫山靜雄', '振武集團指揮官')],
+      '美國陸軍官方戰史（HyperWar 轉載）：馬尼拉海軍防衛部隊近 16,000 人（傷亡段落記岩淵守軍 17,000 人）；英文維基百科：海軍與陸戰隊 12,500 人、陸軍 4,500 人',
+      '美國陸軍官方戰史（HyperWar 轉載）與英文維基百科：約 16,000 人戰死，其中馬尼拉海軍防衛部隊至少 12,500 人；平民約 100,000 人死亡'),
+    ...pair('美國、菲律賓', '日本'),
+    victor: 'attacker', victorStatement: '馬尼拉在苦戰一個月後於 3 月陷落（美國陸軍軍事史中心）',
+    strategicOutcome: '美軍收復菲律賓首都馬尼拉',
+    significance: '美國陸軍官方戰史估計約 100,000 名菲律賓平民在戰鬥中喪生，王城區幾乎夷平，馬尼拉的經濟、政治與社會生活幾乎必須從頭開始（HyperWar 轉載）',
+    relatedBattleIds: ['bat_pw_luzon_1945'], sources: [CMH_MANILA, CMH_TRIUMPH, HYPERWAR_TRIUMPH_MANILA, WP_MANILA, JAWP_IWABUCHI, JAWP_YOKOYAMA],
   },
   {
     id: 'bat_pw_iwo_jima_1945', name: '硫磺島戰役', year: 1945, startDate: '1945-02-19', endDate: '1945-03-26',
@@ -974,7 +1089,7 @@ export const PACIFICWAR_BATTLES = [
     coordinates: [141.32, 24.78],
     summary: '美軍進攻火山列島的硫磺島（分離行動），目的是取得護航戰鬥機與受損 B-29 轟炸機緊急降落用的機場。陸戰隊 2 月 19 日登陸，23 日在摺鉢山升起國旗。'
       + '栗林忠道記取貝里琉的教訓，以坑道與碉堡逐步消耗美軍，美軍進展以碼計算。3 月 26 日美軍宣告硫磺島「安全」，日軍守備部隊幾乎全數戰死。',
-    attacker: side('美國', 'allies', [cmd('史普魯恩斯', '第 5 艦隊司令'), cmd('霍蘭·史密斯', '遠征部隊（第 56 特遣部隊）指揮官'), cmd('施密特', '第 5 兩棲軍軍長')],
+    attacker: side('美國', 'allies', [cmd('史普魯恩斯', '第 5 艦隊司令'), cmd('霍蘭·史密斯', '遠征部隊（第 56 特遣部隊）指揮官'), cmd('哈利·施密特', '第 5 兩棲軍軍長')],
       '突擊部隊約 60,000 人', '6,871 人陣亡、19,217 人受傷'),
     defender: side('日本', 'axis', [cmd('栗林忠道', '硫磺島守備部隊指揮官，自殺')],
       '約 21,000 人', '約 21,000 名守軍中只有 216 人被俘'),

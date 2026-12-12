@@ -82,5 +82,8 @@ test('pacificwar: the known overlaps collapse into groups (handover item 3-18)',
   // 太平洋規劃 v14 第 13.7 節：薩沃島、瓜達康納爾海戰與瓜島戰役在同一位置收合；聖克魯斯群島距離較遠，自成一點。
   assert.deepEqual(groupOf('pwar_attrition', 'bat_pw_guadalcanal_1942'), ['bat_pw_guadalcanal_1942', 'bat_pw_naval_guadalcanal_1942', 'bat_pw_savo_island_1942']);
   assert.deepEqual(groupOf('pwar_attrition', 'bat_pw_santa_cruz_1942'), ['bat_pw_santa_cruz_1942']);
+  // 規劃 13.7：關島、天寧島和塞班島在此比例尺下收成一組；馬尼拉和呂宋島戰役也收成一組。
+  assert.deepEqual(groupOf('pwar_advance', 'bat_pw_saipan_1944'), ['bat_pw_guam_1944', 'bat_pw_saipan_1944', 'bat_pw_tinian_1944']);
+  assert.deepEqual(groupOf('pwar_endgame', 'bat_pw_manila_1945'), ['bat_pw_luzon_1945', 'bat_pw_manila_1945']);
   assert.deepEqual(groupOf('pwar_expansion', 'bat_pw_malaya_1941'), ['bat_pw_malaya_1941'], 'Malaya and Singapore stay apart');
 });

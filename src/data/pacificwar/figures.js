@@ -245,4 +245,30 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     moreSources: [{ ...officialBirthDeath('Naval History and Heritage Command: Lee, Willis Augustus', 'https://www.history.navy.mil/research/library/biographical-files/modern-biographical-files-ndl/modern-bios-l/lee-willis-augustus.html',
       'NHHC 海軍部圖書館人物檔：1888 年 5 月 11 日生於肯塔基州納特利；1945 年 8 月 25 日在緬因州波特蘭外海卡斯科灣，乘小艇前往旗艦懷俄明號途中因冠狀動脈血栓去世'), reviewedAt: '2026-12-12' }],
   }),
+  // 第二批 2c：馬里亞納與馬尼拉（太平洋規劃 v15 第十三節，2026-12-12）。蓋格、哈利·施密特有美國陸戰隊大學人物簡歷的生卒（主要來源）；
+  // 岩淵三次只有英文維基百科資訊框（輔助來源），日文維基百科的生卒相同，列為核對。哈利·施密特原本已在瓜加林、硫磺島的指揮官欄（原名「施密特」）。
+  figure({
+    id: 'fig_pw_geiger', name: '蓋格', faction: 'allies', role: '美國陸戰隊將領',
+    birth: '1885', death: '1947', birthDeathDisplay: '1885 年 1 月 25 日 – 1947 年 1 月 23 日', birthplace: '美國佛羅里達州米德爾堡',
+    shortBio: '美國陸戰隊將領，率第 3 兩棲軍收復關島，之後參與帛琉南部與沖繩作戰；沖繩戰役中巴克納陣亡後代理第 10 軍團司令，是第一位指揮軍團規模部隊的陸戰隊將領（美國陸戰隊大學）。生於佛羅里達州米德爾堡，1947 年 1 月 23 日死於馬里蘭州貝塞斯達。',
+    source: { ...wikipediaFigure('Roy Geiger', 1390604470, 'Born January 25, 1885, Middleburg, Florida — Died January 23, 1947, Bethesda, Maryland'), reviewedAt: '2026-12-12', accessedAt: '2026-12-12' },
+    moreSources: [{ ...officialBirthDeath('Marine Corps University: General Roy Stanley Geiger', 'https://www.usmcu.edu/Research/Marine-Corps-History-Division/People/Whos-Who-in-Marine-Corps-History/Gagnon-Ingram/General-Roy-Stanley-Geiger/',
+      '美國陸戰隊歷史處人物簡歷：1885 年 1 月 25 日生於佛羅里達州米德爾堡，1947 年 1 月 23 日去世；1944 年 7、8 月率第 3 兩棲軍收復關島'), reviewedAt: '2026-12-12' }],
+  }),
+  figure({
+    id: 'fig_pw_harry_schmidt', name: '哈利·施密特', faction: 'allies', role: '美國陸戰隊將領',
+    birth: '1886', death: '1968', birthDeathDisplay: '1886 年 9 月 25 日 – 1968 年 2 月 10 日', birthplace: '美國內布拉斯加州霍爾德里奇',
+    shortBio: '美國陸戰隊將領，在馬紹爾群島與塞班島作戰時任陸戰隊第 4 師師長，1944 年 7 月 12 日接掌第 5 兩棲軍，率部攻佔天寧島，之後指揮第 5 兩棲軍參與硫磺島戰役（美國陸戰隊大學）。生於內布拉斯加州霍爾德里奇，1968 年 2 月 10 日去世。',
+    source: { ...wikipediaFigure('Harry Schmidt (USMC)', 1379833318, 'Born September 25, 1886, Holdrege, Nebraska — Died February 10, 1968'), reviewedAt: '2026-12-12', accessedAt: '2026-12-12' },
+    moreSources: [{ ...officialBirthDeath('Marine Corps University: General Harry Schmidt', 'https://www.usmcu.edu/Research/Marine-Corps-History-Division/People/Whos-Who-in-Marine-Corps-History/Scannell-Upshur/General-Harry-Schmidt/',
+      '美國陸戰隊歷史處人物簡歷：1886 年 9 月 25 日生於內布拉斯加州霍爾德里奇，1968 年 2 月 10 日去世；1944 年 7 月 12 日接掌第 5 兩棲軍，率部攻佔天寧島'), reviewedAt: '2026-12-12' }],
+  }),
+  figure({
+    id: 'fig_pw_iwabuchi_sanji', name: '岩淵三次', faction: 'axis', role: '日本海軍將領',
+    birth: '1895', death: '1945', birthDeathDisplay: '1895 年 3 月 2 日 – 1945 年 2 月 26 日', birthplace: '日本新潟縣三條',
+    shortBio: '日本海軍將領，任第 31 特別根據地隊司令官，指揮馬尼拉海軍防衛部隊在馬尼拉固守（美國陸軍官方戰史）；反對把馬尼拉當作不設防城市，市民因此捲入戰鬥。生於新潟縣三條，1945 年 2 月 26 日在馬尼拉的司令部自殺（日文維基百科）。',
+    source: { ...wikipediaFigure('Sanji Iwabuchi', 1385011354, 'Born 2 March 1895, Sanjō, Niigata — Died 26 February 1945, Intramuros, Manila'), reviewedAt: '2026-12-12', accessedAt: '2026-12-12' },
+    moreSources: [{ ...crossCheck('Wikipedia (日本語): 岩淵三次', 'https://ja.wikipedia.org/w/index.php?title=%E5%B2%A9%E6%B7%B5%E4%B8%89%E6%AC%A1&oldid=111124213',
+      '1895 年（明治 28 年）3 月 2 日 – 1945 年（昭和 20 年）2 月 26 日，和英文維基百科一致；反對不設防城市方針與自殺經過取自本條目', true), reviewedAt: '2026-12-12', accessedAt: '2026-12-12' }],
+  }),
 ];
