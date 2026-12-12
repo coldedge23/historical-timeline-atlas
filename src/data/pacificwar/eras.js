@@ -29,7 +29,7 @@ export const PACIFICWAR_ERA_DEFS = [
     dateRangeDisplay: '1942 年 6 月 – 1943 年 11 月',
     shortEra: '1942–1943',
     tagline: '中途島・瓜達康納爾・新幾內亞',
-    description: '從中途島海戰到塔拉瓦登陸前夕。',
+    description: '從中途島海戰到塔拉瓦登陸前夕。盟軍沿所羅門群島北進，在新幾內亞攻下萊城。',
     highlightFigures: [],
   },
   {
@@ -40,7 +40,7 @@ export const PACIFICWAR_ERA_DEFS = [
     dateRangeDisplay: '1943 年 11 月 – 1944 年 10 月',
     shortEra: '1943–1944',
     tagline: '塔拉瓦・馬里亞納・帛琉',
-    description: '從塔拉瓦登陸到雷伊泰島登陸前夕。盟軍另一路沿新幾內亞北岸推進，以跳躍式登陸奪取荷蘭迪亞、比亞克島。',
+    description: '從塔拉瓦登陸到雷伊泰島登陸前夕。盟軍登陸新不列顛與阿德默勒爾蒂群島，孤立拉包爾；另一路沿新幾內亞北岸推進，以跳躍式登陸奪取荷蘭迪亞、比亞克島。',
     highlightFigures: [],
   },
   {

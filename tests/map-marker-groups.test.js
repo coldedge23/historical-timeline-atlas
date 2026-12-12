@@ -78,7 +78,7 @@ test('pacificwar: the known overlaps collapse into groups (handover item 3-18)',
     ['evt_pw_gyokuon_broadcast_1945', 'evt_pw_surrender_missouri_1945', 'evt_pw_tokyo_air_raid_1945']);
   assert.deepEqual(groupOf('pwar_endgame', 'bat_pw_leyte_1944'), ['bat_pw_leyte_1944', 'bat_pw_leyte_gulf_1944']);
   // 第二批 2a 的布納–戈納在科科達旁邊，併入同一組（太平洋規劃 v13 的 13.7）。
-  assert.deepEqual(groupOf('pwar_attrition', 'bat_pw_kokoda_1942'), ['bat_pw_bismarck_sea_1943', 'bat_pw_buna_gona_1942', 'bat_pw_kokoda_1942']);
+  assert.deepEqual(groupOf('pwar_attrition', 'bat_pw_kokoda_1942'), ['bat_pw_bismarck_sea_1943', 'bat_pw_buna_gona_1942', 'bat_pw_kokoda_1942', 'bat_pw_lae_1943']);
   // 太平洋規劃 v14 第 13.7 節：薩沃島、瓜達康納爾海戰與瓜島戰役在同一位置收合；聖克魯斯群島距離較遠，自成一點。
   assert.deepEqual(groupOf('pwar_attrition', 'bat_pw_guadalcanal_1942'), ['bat_pw_guadalcanal_1942', 'bat_pw_naval_guadalcanal_1942', 'bat_pw_savo_island_1942']);
   assert.deepEqual(groupOf('pwar_attrition', 'bat_pw_santa_cruz_1942'), ['bat_pw_santa_cruz_1942']);
@@ -86,6 +86,9 @@ test('pacificwar: the known overlaps collapse into groups (handover item 3-18)',
   assert.deepEqual(groupOf('pwar_attrition', 'bat_pw_bougainville_1943'), ['bat_pw_bougainville_1943', 'bat_pw_empress_augusta_bay_1943', 'evt_pw_yamamoto_shot_down_1943']);
   assert.deepEqual(groupOf('pwar_attrition', 'bat_pw_new_georgia_1943'), ['bat_pw_new_georgia_1943']);
   assert.deepEqual(groupOf('pwar_attrition', 'bat_pw_rabaul_raids_1943'), ['bat_pw_rabaul_raids_1943']);
+  // 第三批 3b：格洛斯特角與阿德默勒爾蒂群島相距約 3.6 度，各自獨立。
+  assert.deepEqual(groupOf('pwar_advance', 'bat_pw_cape_gloucester_1943'), ['bat_pw_cape_gloucester_1943']);
+  assert.deepEqual(groupOf('pwar_advance', 'bat_pw_admiralty_islands_1944'), ['bat_pw_admiralty_islands_1944']);
   // 規劃 13.7：關島、天寧島和塞班島在此比例尺下收成一組；馬尼拉和呂宋島戰役也收成一組。
   assert.deepEqual(groupOf('pwar_advance', 'bat_pw_saipan_1944'), ['bat_pw_guam_1944', 'bat_pw_saipan_1944', 'bat_pw_tinian_1944']);
   assert.deepEqual(groupOf('pwar_endgame', 'bat_pw_manila_1945'), ['bat_pw_luzon_1945', 'bat_pw_manila_1945']);

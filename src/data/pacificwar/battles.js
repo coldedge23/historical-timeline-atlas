@@ -585,6 +585,81 @@ const WP_RABAUL = wikipedia1212('Bombing of Rabaul (November 1943)', 1382438263,
 const JAWP_KUSAKA = jaWikipedia1212('草鹿任一', 111165009, '1942 年 12 月 24 日任南東方面艦隊司令長官（兼第 11 航空艦隊司令長官）直到終戰，以拉包爾為根據地展開航空戰。只供核對日方指揮官的漢字與職務');
 const JAWP_HYAKUTAKE = jaWikipedia1212('百武晴吉', 111499116, '1942 年 5 月 18 日任第 17 軍司令官；同年 11 月第 8 方面軍新設後，第 17 軍只負責所羅門方面。只供核對日方指揮官的漢字與職務');
 
+// 第三批 3b：萊城、新不列顛與阿德默勒爾蒂群島（2026-12-12；太平洋規劃 v19 第 14 節）。
+const AWM_LAE = {
+  title: 'Australian War Memorial: Capture of Lae',
+  url: 'https://www.awm.gov.au/collection/E84347', ...REVIEWED_1212,
+  claimScope: '澳洲戰爭紀念館戰役條目：攻取萊城採鉗形攻勢，第 9 師 9 月 4 日在萊城以東登陸；美軍第 503 傘兵團 9 月 5 日空降奪取馬卡姆河谷的納扎布機場，9 月 7 日起運輸機把第 7 師運進納扎布；'
+    + '兩師 9 月 16 日都抵達萊城，第 7 師先進城。日軍約 1,500 人陣亡、約 2,000 人被俘，近 6,500 人突圍逃脫；第 9 師陣亡 150 人，第 7 師戰鬥中陣亡 38 人，另有 59 人（第 2/33 營）在莫士比港的飛機事故中喪生',
+  claims: ['startDate', 'endDate', 'attacker.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate'],
+};
+const CMH_LAE = {
+  ...CMH_ASIATIC_PACIFIC, ...REVIEWED_1212,
+  claimScope: '新幾內亞相關段落：第 9 澳洲師與美國陸軍工兵特種旅 1943 年 9 月 4 日在萊城以東登陸；次日美國陸軍傘兵從莫士比港起飛，空降奪取萊城西北的納扎布，CMH 稱這是美軍在太平洋的第一次空降作戰，之後第 7 澳洲師空運進納扎布；'
+    + '第 7、第 9 澳洲師協同進攻，9 月 16 日攻下萊城。第 5 澳洲師與美國陸軍一個團 9 月 11 日攻下薩拉馬瓦。萊城成為前進海軍基地，納扎布成為主要空軍基地',
+  claims: ['startDate', 'endDate'],
+};
+const WP_LAE = wikipedia1212('Landing at Lae', 1385685412,
+  '資訊框日期 4–16 September 1943，座標南緯 6.733 度、東經 147 度。指揮官列盟軍伍滕（George Wootten）、巴比（Daniel Barbey），日方安達二十三、Ryoichi Shoge（漢字未核對）。'
+  + '參戰單位：澳軍第 1 軍、第 9 師，美軍第 7 兩棲部隊；日軍第 18 軍、第 51 師團、Shoge 支隊。內文：第 7 師 9 月 16 日先進入萊城，第 9 師次日進城',
+  ['attacker.commanders', 'defender.commanders']);
+const WP_SALAMAUA_LAE = wikipedia1212('Salamaua–Lae campaign', 1389460903,
+  '資訊框日期 22 April – 16 September 1943（整個薩拉馬瓦—萊城戰役，口徑大於本筆，總兵力與總損失不採）。指揮官列盟軍麥克阿瑟、布雷米、赫林、伍滕、瓦西（George Vasey）等，日方安達二十三、中野英光（Hidemitsu Nakano）',
+  ['attacker.commanders', 'defender.commanders']);
+const JAWP_ADACHI = jaWikipedia1212('安達二十三', 105209378, '1942 年 11 月 9 日任第 18 軍司令官，負責東部新幾內亞。只供核對日方指揮官的漢字與職務');
+const JAWP_NAKANO = jaWikipedia1212('中野英光', 109422308, '1941 年 11 月任第 51 師團長，1942 年 11 月編入第 18 軍，在萊城、薩拉馬瓦之戰失利後翻越山區撤退（サラワケット越え）。只供核對日方指揮官的漢字與職務');
+
+const NHHC_CAPE_GLOUCESTER = nhhc1212('On to New Britain: The Cape Gloucester Landings 26 December 1943–16 January 1944', '1943/beyond-guadalcanal/cape-gloucester.html',
+  '照片圖庫頁，頁首標題的期間 26 December 1943–16 January 1944；圖說記第一波登陸格洛斯特角在 1943 年 12 月 26 日',
+  ['startDate', 'endDate']);
+const CMH_NEW_BRITAIN = {
+  ...CMH_ASIATIC_PACIFIC, ...REVIEWED_1212,
+  claimScope: '新不列顛與阿德默勒爾蒂群島相關段落：奪取新不列顛島西部從 1943 年 12 月 15 日陸軍在阿拉維登陸開始，12 月 26 日陸戰隊在格洛斯特角登陸；1944 年 2 月中旬紐西蘭部隊攻佔綠島，2 月底麥克阿瑟的部隊登陸阿德默勒爾蒂群島。'
+    + '阿德默勒爾蒂群島提供兩座重轟炸機機場與兩座航艦機型機場，錫阿德勒港（Seeadler Harbor）成為太平洋最大的海軍基地之一；之後三個月完成包圍，孤立拉包爾約 10 萬名日軍守備部隊，CMH 稱這奠定此後「蛙跳」（leap-frog）的模式',
+  claims: [],
+};
+const HYPERWAR_GREEN_INFERNO = {
+  title: 'HyperWar (ibiblio): Cape Gloucester: The Green Inferno（美國陸戰隊二戰紀念專刊，Bernard C. Nalty 著，HTML 轉載）',
+  url: 'https://www.ibiblio.org/hyperwar/USMC/USMC-C-Gloucester/index.html', ...REVIEWED_1212, auxiliary: true, accessedAt: '2026-12-12',
+  claimScope: '1943 年 12 月 26 日清晨魯珀特斯（William H. Rupertus）的陸戰隊第 1 師在格洛斯特角附近的 YELLOW 海灘登陸，主要目標是格洛斯特角北端的兩座機場。'
+    + '新不列顛西部守軍是松田巌少將的松田部隊（第 4 船舶團司令部提供參謀），今村均把松田部隊編入酒井康中將的第 17 師團；松田估計上岸的陸戰隊約 2,500 人，只有實際人數的一成。'
+    + '陸戰隊攻佔機場後，1 月在阿奧吉里嶺（Aogiri Ridge）與 660 高地擊退日軍反擊。陸戰隊第 1 師在整個西新不列顛作戰陣亡 310 人、受傷 1,083 人，約為日方估計傷亡的四分之一。轉載網站不是官方，列為輔助來源',
+  claims: ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate'],
+};
+const HYPERWAR_CARTWHEEL_GLOUCESTER = {
+  title: 'HyperWar (ibiblio): Cartwheel: The Reduction of Rabaul, Chapter XIV〈Crossing the Straits〉（美國陸軍官方戰史，John Miller Jr. 著，HTML 轉載）',
+  url: 'https://www.ibiblio.org/hyperwar/USA/USA-P-Rabaul/USA-P-Rabaul-14.html', ...REVIEWED_1212, auxiliary: true, accessedAt: '2026-12-12',
+  claimScope: '魯珀特斯的 BACKHANDER 特遣部隊以陸戰隊第 1 師兩個團級戰鬥隊與第 12 陸戰隊防禦營等為突擊部隊；格洛斯特角日軍主力是松田的第 65 旅團與第 4 船舶團，第 17 師團長酒井康取得作戰指揮權。'
+    + '2 月 23 日今村均命酒井的全部部隊撤回拉包爾。陸戰隊第 1 師以陣亡 310 人、受傷 1,083 人的代價取得戰術勝利；格洛斯特角始終沒有成為重要的空軍基地，本章評估阿拉維與格洛斯特角的作戰對削弱拉包爾或推進菲律賓大概不是必要的。轉載網站不是官方，列為輔助來源',
+  claims: ['attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'attacker.casualtiesEstimate'],
+};
+const WP_CAPE_GLOUCESTER = wikipedia1212('Battle of Cape Gloucester', 1385748167,
+  '資訊框日期 26 December 1943 – 16 January 1944，座標南緯 5.45 度、東經 148.417 度。指揮官列美方魯珀特斯、William J. Whaling、Julian N. Frisbie，日方酒井康（Yasushi Sakai）、松田巌（Iwao Matsuda）。'
+  + '損失：美方 310 人死亡、1,083 人受傷（和美國陸軍官方戰史整個西新不列顛作戰的數字相同，口徑可能大於資訊框日期）；日方 2,000 人死亡',
+  ['attacker.commanders', 'defender.commanders', 'defender.casualtiesEstimate']);
+const JAWP_SAKAI = jaWikipedia1212('酒井康 (陸軍軍人)', 110915611, '第 17 師團長，參加新不列顛島之戰（ニューブリテン島の戦い）。只供核對日方指揮官的漢字與職務');
+const JAWP_MATSUDA = jaWikipedia1212('松田巌 (陸軍軍人)', 110332619, '1943 年 2 月任第 4 船舶團長赴新不列顛島，同年 10 月任第 65 旅團長，指揮格洛斯特角一帶的作戰（日方稱ツルブの戦い），之後轉進拉包爾。只供核對日方指揮官的漢字與職務');
+
+const CMH_ADMIRALTIES_BOOK = {
+  title: 'U.S. Army Center of Military History: The Admiralties: Operations of the 1st Cavalry Division, 29 February – 18 May 1944（American Forces in Action，1946 年初版，PDF）',
+  url: 'https://history.army.mil/portals/143/Images/Publications/catalog/100-3.pdf', ...REVIEWED_1212,
+  claimScope: '美國陸軍軍事史中心出版的官方專書，書名的作戰期間為 1944 年 2 月 29 日到 5 月 18 日；本模組只核對到書名，內文未逐頁查閱',
+  claims: ['startDate', 'endDate'],
+};
+const HYPERWAR_CARTWHEEL_ADMIRALTIES = {
+  title: 'HyperWar (ibiblio): Cartwheel: The Reduction of Rabaul, Chapter XVI〈Action in the Admiralties〉（美國陸軍官方戰史，John Miller Jr. 著，HTML 轉載）',
+  url: 'https://www.ibiblio.org/hyperwar/USA/USA-P-Rabaul/USA-P-Rabaul-16.html', ...REVIEWED_1212, auxiliary: true, accessedAt: '2026-12-12',
+  claimScope: '麥克阿瑟原訂約 4 月 1 日攻取馬努斯島與卡維恩，空軍偵察認為阿德默勒爾蒂群島守軍薄弱後，改為不晚於 2 月 29 日派騎兵第 1 師在洛斯內格羅斯島的莫莫特機場附近「武力偵察」。'
+    + '分配給克呂格阿拉莫部隊的阿德默勒爾蒂作戰兵力共 45,110 人，騎兵第 1 師師長斯威夫特（Innis P. Swift），首波 BREWER 偵察部隊由騎兵第 1 旅旅長蔡斯（William C. Chase）指揮，約 1,000 人。'
+    + '2 月初守軍有 2 個步兵大隊、第 51 運輸聯隊與數個海軍分遣隊，由兼任第 51 運輸聯隊長的 Yoshio Ezaki 大佐（漢字未核對）指揮。洛斯內格羅斯 3 月底肅清，克呂格 5 月 18 日正式宣布作戰結束。'
+    + '整個作戰（含 4 月攻佔外圍島嶼）騎兵第 1 師陣亡 326 人、受傷 1,189 人、失蹤 4 人，回報埋葬日軍 3,280 人、俘虜 75 人，克呂格估計日軍另自行處理約 1,100 具屍體。轉載網站不是官方，列為輔助來源',
+  claims: ['endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate'],
+};
+const WP_ADMIRALTIES = wikipedia1212('Admiralty Islands campaign', 1385686077,
+  '資訊框日期 29 February – 18 May 1944，座標南緯 2.033 度、東經 147.267 度。指揮官列盟軍麥克阿瑟、斯威夫特、蔡斯、Verne D. Mudge，日方今村均、Yoshio Ezaki（漢字未核對，資訊框標示陣亡）。'
+  + '兵力：盟軍 35,000 人，日方 4,000 人。損失：盟軍 326 人陣亡、1,189 人受傷、4 人失蹤；日方 3,280 人陣亡、75 人被俘',
+  ['startDate', 'endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate']);
+
 const side =(factionName, faction, commanders, forcesEstimate, casualtiesEstimate) => ({ factionName, faction, commanders, forcesEstimate, casualtiesEstimate });
 const cmd = (name, title) => ({ name, title });
 const pair = (attacker, defender) => ({
@@ -1014,6 +1089,72 @@ export const PACIFICWAR_BATTLES = [
     strategicOutcome: 'NHHC 寫明空襲達成保護布干維爾灘頭、不受強大日本水面部隊攻擊的目的；日方航艦飛行隊損失慘重，殘部撤回特魯克',
     significance: 'NHHC 指出這是珍珠港事件以來雙方第一次以航艦攻擊防守如此嚴密的主要基地',
     relatedBattleIds: ['bat_pw_bougainville_1943'], sources: [NHHC_RABAUL_STRIKES, HGRAM_RABAUL, WP_RABAUL, JAWP_KUSAKA],
+  },
+  {
+    id: 'bat_pw_lae_1943', name: '萊城戰役', year: 1943, startDate: '1943-09-04', endDate: '1943-09-16',
+    scale: 'battle', modes: ['amphibious', 'land'], theaters: ['south'],
+    locationAncient: '澳洲託管新幾內亞領地胡昂灣萊城', locationModern: '巴布亞紐幾內亞莫羅貝省萊城',
+    coordinates: [147.0, -6.733],
+    locationNote: '登陸灘頭在萊城以東，空降點納扎布在萊城西北的馬卡姆河谷；地圖座標取維基百科資訊框的位置',
+    summary: '盟軍以鉗形攻勢攻取日軍在胡昂灣的基地萊城。9 月 4 日伍滕的澳軍第 9 師由巴比的美軍第 7 兩棲部隊載運，在萊城以東登陸；'
+      + '9 月 5 日美軍第 503 傘兵團從莫士比港起飛，空降奪取萊城西北馬卡姆河谷的納扎布機場，CMH 稱這是美軍在太平洋的第一次空降作戰；9 月 7 日起運輸機把瓦西的澳軍第 7 師運進納扎布。'
+      + '兩師從東、西兩面夾擊，9 月 16 日都抵達萊城，第 7 師先進城（AWM）。當地日軍屬安達二十三的第 18 軍，主力是中野英光的第 51 師團，近 6,500 人翻山突圍。'
+      + '南方的薩拉馬瓦 9 月 11 日由澳軍第 5 師與美軍一個團攻下（CMH），不併入本筆。萊城之後成為盟軍的前進海軍基地，納扎布成為主要空軍基地（CMH）。',
+    attacker: side('盟軍', 'allies', [cmd('伍滕', '澳軍第 9 師師長'), cmd('瓦西', '澳軍第 7 師師長'), cmd('巴比', '美軍第 7 兩棲部隊指揮官')],
+      'AWM：澳軍第 9 師（海上登陸）、第 7 師（空運進納扎布）與美軍第 503 傘兵團；總人數待考',
+      'AWM：澳軍第 9 師陣亡 150 人，第 7 師戰鬥中陣亡 38 人，另有 59 人在莫士比港的飛機事故中喪生'),
+    defender: side('日本', 'axis', [cmd('安達二十三', '第 18 軍司令官'), cmd('中野英光', '第 51 師團長')],
+      '待考',
+      'AWM：約 1,500 人陣亡、約 2,000 人被俘，近 6,500 人突圍逃脫'),
+    ...pair('盟軍', '日本'),
+    victor: 'attacker', victorStatement: '澳軍第 7、第 9 師 9 月 16 日攻下萊城（CMH、AWM）',
+    strategicOutcome: '萊城成為盟軍的前進海軍基地，納扎布成為主要空軍基地（CMH）；AWM 指出近 6,500 名日軍突圍逃脫',
+    significance: 'CMH 稱納扎布空降是美軍在太平洋的第一次空降作戰',
+    relatedBattleIds: [], sources: [AWM_LAE, CMH_LAE, WP_LAE, WP_SALAMAUA_LAE, JAWP_ADACHI, JAWP_NAKANO],
+  },
+  {
+    id: 'bat_pw_cape_gloucester_1943', name: '格洛斯特角戰役', year: 1943, startDate: '1943-12-26', endDate: '1944-01-16',
+    scale: 'battle', modes: ['amphibious', 'land'], theaters: ['south'],
+    locationAncient: '澳洲託管新幾內亞領地新不列顛島格洛斯特角', locationModern: '巴布亞紐幾內亞新不列顛島格洛斯特角',
+    coordinates: [148.417, -5.45],
+    locationNote: '登陸海灘在格洛斯特角東側，目標是岬角北端的兩座機場；地圖座標取維基百科資訊框的位置',
+    summary: '盟軍在新不列顛島西部建立據點，控制新幾內亞與新不列顛之間的海峽。12 月 15 日美國陸軍先在南岸的阿拉維登陸（CMH），不併入本筆。'
+      + '12 月 26 日魯珀特斯的陸戰隊第 1 師在格洛斯特角東側的海灘登陸，目標是岬角北端的兩座機場；守軍是松田巌的第 65 旅團等部，上級為第 17 師團長酒井康。'
+      + '陸戰隊攻佔機場後，1 月在阿奧吉里嶺（Aogiri Ridge）與 660 高地擊退日軍反擊，NHHC 記這段登陸作戰到 1944 年 1 月 16 日。'
+      + '1944 年 2 月 23 日今村均命酒井的部隊撤回拉包爾，陸戰隊之後沿北岸推進到塔拉西亞（美國陸軍官方戰史），不併入本筆的日期與數字。',
+    attacker: side('美國', 'allies', [cmd('魯珀特斯', '陸戰隊第 1 師師長')],
+      '美國陸軍官方戰史（轉載）：突擊部隊為陸戰隊第 1 師兩個團級戰鬥隊與第 12 陸戰隊防禦營等；陸戰隊專刊（轉載）：松田巌估計上岸的陸戰隊約 2,500 人，只有實際人數的一成',
+      '美國陸軍官方戰史與陸戰隊專刊（轉載）：陸戰隊第 1 師在整個西新不列顛作戰陣亡 310 人、受傷 1,083 人（含 1 月 16 日以後；英文維基百科資訊框同列這組數字），本筆日期範圍內的數字待考'),
+    defender: side('日本', 'axis', [cmd('松田巌', '第 65 旅團長，格洛斯特角日軍指揮官'), cmd('酒井康', '第 17 師團長')],
+      '待考',
+      '英文維基百科：2,000 人死亡；陸戰隊專刊（轉載）：陸戰隊第 1 師的傷亡約為日方估計傷亡的四分之一'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '陸戰隊攻佔格洛斯特角機場，日軍反擊失敗（陸戰隊專刊）',
+    strategicOutcome: '盟軍取得新不列顛島西部，突破新幾內亞與新不列顛之間的海峽；美國陸軍官方戰史指出格洛斯特角始終沒有成為重要的空軍基地',
+    significance: 'CMH 把阿拉維、格洛斯特角與阿德默勒爾蒂群島寫成包圍、孤立拉包爾的一環；美國陸軍官方戰史評估這兩次登陸的戰略重要性低於車輪作戰的其他行動',
+    relatedBattleIds: [], sources: [NHHC_CAPE_GLOUCESTER, CMH_NEW_BRITAIN, HYPERWAR_GREEN_INFERNO, HYPERWAR_CARTWHEEL_GLOUCESTER, WP_CAPE_GLOUCESTER, JAWP_SAKAI, JAWP_MATSUDA],
+  },
+  {
+    id: 'bat_pw_admiralty_islands_1944', name: '阿德默勒爾蒂群島戰役', year: 1944, startDate: '1944-02-29', endDate: '1944-05-18',
+    scale: 'campaign', modes: ['amphibious', 'land'], theaters: ['south'],
+    locationAncient: '澳洲託管新幾內亞領地阿德默勒爾蒂群島', locationModern: '巴布亞紐幾內亞馬努斯省',
+    coordinates: [147.267, -2.033],
+    locationNote: '首波登陸在洛斯內格羅斯島東岸的莫莫特機場附近，之後擴及馬努斯島與外圍島嶼；地圖座標取維基百科資訊框的位置',
+    summary: '群島英文為 Admiralty Islands，又譯海軍部群島，在新不列顛島西北。麥克阿瑟原訂 4 月 1 日左右進攻，空軍偵察認為守軍薄弱後，改為立即「武力偵察」。'
+      + '2 月 29 日蔡斯率騎兵第 1 師約 1,000 人在洛斯內格羅斯島登陸，奪取莫莫特機場附近的陣地；Yoshio Ezaki 大佐（漢字未核對）指揮的守軍兵力占優，連夜反擊，但沒有突破美軍防線。'
+      + '騎兵第 1 師（師長斯威夫特）陸續增援，之後登陸馬努斯島、攻下洛倫高機場；洛斯內格羅斯 3 月底肅清，外圍島嶼 4 月攻佔，克呂格 5 月 18 日正式宣布作戰結束（美國陸軍官方戰史）。'
+      + '群島的錫阿德勒港成為太平洋最大的海軍基地之一，配合新不列顛的據點完成對拉包爾的包圍（CMH）。',
+    attacker: side('美國', 'allies', [cmd('克呂格', '阿拉莫部隊指揮官'), cmd('斯威夫特', '騎兵第 1 師師長'), cmd('蔡斯', '騎兵第 1 旅旅長，首波登陸部隊指揮官')],
+      '美國陸軍官方戰史（轉載）：分配給阿德默勒爾蒂作戰的兵力共 45,110 人，2 月 29 日首波約 1,000 人；英文維基百科：35,000 人',
+      '美國陸軍官方戰史（轉載）：整個作戰騎兵第 1 師陣亡 326 人、受傷 1,189 人、失蹤 4 人'),
+    defender: side('日本', 'axis', [cmd('Yoshio Ezaki（漢字未核對）', '大佐，第 51 運輸聯隊長，阿德默勒爾蒂群島守軍指揮官')],
+      '美國陸軍官方戰史（轉載）：2 月初守軍有 2 個步兵大隊、第 51 運輸聯隊與數個海軍分遣隊；英文維基百科：4,000 人',
+      '美國陸軍官方戰史（轉載）：騎兵第 1 師回報埋葬日軍 3,280 人、俘虜 75 人，克呂格估計日軍另自行處理約 1,100 具屍體'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '騎兵第 1 師佔領莫莫特、洛倫高機場與錫阿德勒港（美國陸軍官方戰史）',
+    strategicOutcome: '群島提供兩座重轟炸機機場與兩座航艦機型機場，錫阿德勒港成為太平洋最大的海軍基地之一；之後三個月完成包圍，孤立拉包爾約 10 萬名日軍（CMH）',
+    significance: 'CMH 稱孤立拉包爾的作戰奠定此後「蛙跳」（leap-frog）的模式',
+    relatedBattleIds: [], sources: [CMH_ADMIRALTIES_BOOK, CMH_NEW_BRITAIN, HYPERWAR_CARTWHEEL_ADMIRALTIES, WP_ADMIRALTIES],
   },
   {
     id: 'bat_pw_tarawa_1943', name: '塔拉瓦戰役', year: 1943, startDate: '1943-11-20', endDate: '1943-11-23',

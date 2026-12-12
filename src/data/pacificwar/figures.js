@@ -322,4 +322,21 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     moreSources: [{ ...crossCheck('Naval History and Heritage Command: H-Gram 024-1, Operation Cherryblossom (Samuel J. Cox)', 'https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-024/h-024-1.html',
       '謝爾曼曾任列克星頓號艦長，珊瑚海海戰艦沉時最後離艦；11 月 5 日率第 38 特遣艦隊（薩拉托加號、普林斯頓號）空襲拉包爾；只供核對戰役事蹟，不支持生卒'), reviewedAt: '2026-12-12' }],
   }),
+  // 第三批 3b：萊城（2026-12-12；太平洋規劃 v19 第 14 節）。
+  figure({
+    id: 'fig_pw_wootten', name: '伍滕', faction: 'allies', role: '澳洲陸軍將領',
+    birth: '1893', death: '1970', birthDeathDisplay: '1893 年 5 月 1 日 – 1970 年 3 月 31 日', birthplace: '澳洲新南威爾斯雪梨馬里克維爾',
+    shortBio: '澳洲陸軍將領，1943 年 3 月任第 9 師師長，同年 9 月到 1944 年 1 月率該師在新幾內亞的萊城、芬什港與薩特爾堡獲勝（ADB）；1943 年 9 月 4 日第 9 師在萊城以東登陸（AWM）。生於雪梨馬里克維爾，1970 年 3 月 31 日死於康科德的退伍軍人總醫院（ADB）。',
+    source: { ...wikipediaFigure('George Wootten', 1379864062, 'Born 1 May 1893, Marrickville, New South Wales — Died 31 March 1970, Concord, New South Wales'), reviewedAt: '2026-12-12', accessedAt: '2026-12-12' },
+    moreSources: [{ ...officialBirthDeath('Australian Dictionary of Biography: Wootten, Sir George Frederick (1893–1970)', 'https://adb.anu.edu.au/biography/wootten-sir-george-frederick-12073',
+      '澳洲國家傳記辭典（A. J. Hill 撰，第 16 卷，2002 年）：1893 年 5 月 1 日生於雪梨馬里克維爾；1943 年 3 月任第 9 師師長，同年 9 月到 1944 年 1 月率師在萊城、芬什港與薩特爾堡獲勝；1970 年 3 月 31 日死於康科德的退伍軍人總醫院'), reviewedAt: '2026-12-12' }],
+  }),
+  figure({
+    id: 'fig_pw_adachi_hatazo', name: '安達二十三', faction: 'axis', role: '日本陸軍將領',
+    birth: '1890', death: '1947', birthDeathDisplay: '1890 年 6 月 17 日 – 1947 年 9 月 10 日', birthplace: '日本石川縣',
+    shortBio: '日本陸軍將領，1942 年 11 月 9 日任第 18 軍司令官，負責東部新幾內亞（日文維基百科）；1943 年 9 月盟軍攻取萊城時，當地日軍屬第 18 軍（英文維基百科）。生於石川縣，1947 年 9 月 10 日死於拉包爾（英文維基百科）。',
+    source: { ...wikipediaFigure('Hatazō Adachi', 1385547620, 'Born June 17, 1890, Ishikawa Prefecture, Japan — Died 10 September 1947, Rabaul, Bismarck Archipelago, Australia'), reviewedAt: '2026-12-12', accessedAt: '2026-12-12' },
+    moreSources: [{ ...crossCheck('Wikipedia (日本語): 安達二十三', 'https://ja.wikipedia.org/w/index.php?title=%E5%AE%89%E9%81%94%E4%BA%8C%E5%8D%81%E4%B8%89&oldid=105209378',
+      '1890 年（明治 23 年）6 月 17 日 – 1947 年（昭和 22 年）9 月 10 日，和英文維基百科一致；第 18 軍司令官的就任日期取自本條目', true), reviewedAt: '2026-12-12', accessedAt: '2026-12-12' }],
+  }),
 ];
