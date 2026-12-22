@@ -46,6 +46,8 @@ export const PACIFICWAR_REF_FIGURES = [
   { datasetId: 'europeWarAtlas', id: 'fig_ew_churchill', faction: 'allies' },
   // 第四批 4b：莫斯黑德指揮澳軍第 1 軍，掛婆羅洲三場戰役。
   { datasetId: 'europeWarAtlas', id: 'fig_ew_morshead', faction: 'allies' },
+  // 第四批 4c：李梅掛飢餓作戰與東京大轟炸。
+  { datasetId: 'europeWarAtlas', id: 'fig_ew_lemay', faction: 'allies' },
 ];
 
 // 本模組在專題資料集清單（src/data/topicDatasets.js）裡的描述。

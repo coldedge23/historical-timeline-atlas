@@ -180,6 +180,18 @@ const AFLCMC_YAWATA = {
   claims: [],
 };
 
+// 第四批 4c（2026-12-22 查閱；太平洋規劃 v23 第 15 節）。
+const HGRAM_053_1 = (claimScope, claims) => ({
+  title: 'Naval History and Heritage Command: H-Gram 053-1, The End of the Imperial Japanese Navy (Samuel J. Cox)',
+  url: 'https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-053/h-053-1.html', ...REVIEWED_1222, claimScope, claims,
+});
+const AF_FIRE_RAIDS = {
+  title: 'U.S. Air Force (Hill Air Force Base / National Museum of the U.S. Air Force): Fire Bomb Raids',
+  url: 'https://www.hill.af.mil/About-Us/Fact-Sheets/Display/Article/196201/fire-bomb-raids/', ...REVIEWED_1222,
+  claimScope: '李梅 1945 年 1 月 20 日接掌第 21 轟炸機司令部，把日間高空精準轟炸改為夜間低空燃燒彈轟炸；第一個目標是東京，3 月 9 日至 10 日夜間出動 B-29 334 架，燒毀近 16 平方英里市區',
+  claims: ['date', 'endDate'],
+};
+
 export const PACIFICWAR_EVENTS = [
   {
     // 華夏（近現代中華）已有 evt_1943_cairo_conference「開羅會議宣告臺灣歸還中華民國」，依 P14 做法 B 另建；兩邊的時間與地點一致。
@@ -327,14 +339,15 @@ export const PACIFICWAR_EVENTS = [
     title: '東京大轟炸',
     summary: '3 月 9 日夜間至 10 日，美軍 B-29 轟炸機對東京發動第一次燃燒彈轟炸，估計約 10 萬人死亡。',
     detail: 'NHHC 記這次是對東京的第一次燃燒彈轟炸，在 9 日至 10 日夜間進行，估計奪走約 100,000 人的生命；此後各大城市的工業與住宅混合區多被夷平。'
-      + '維基百科資訊框記出動轟炸機 325 架（279 架飛抵目標），超過 100 萬人無家可歸。',
+      + '維基百科資訊框記出動轟炸機 325 架（279 架飛抵目標），超過 100 萬人無家可歸。指揮第 21 轟炸機司令部的李梅把戰術改為夜間低空投擲燃燒彈，東京是第一個目標（美國空軍）。',
     locationNameAncient: '東京',
     locationNameModern: '日本東京',
     coordinates: [139.8, 35.7],
     faction: 'allies',
-    figureIds: [],
-    tags: ['東京大轟炸', 'B-29', '燃燒彈'],
+    figureIds: ['fig_ew_lemay'],
+    tags: ['東京大轟炸', '李梅', 'B-29', '燃燒彈'],
     sources: [
+      AF_FIRE_RAIDS,
       nhhcVictory('對東京的第一次燃燒彈轟炸在 1945 年 3 月 9 日至 10 日夜間進行，估計奪走約 100,000 人的生命', ['date', 'endDate']),
       wpEvent('Bombing of Tokyo (10 March 1945)', 1382017037, '資訊框日期 9/10 March 1945；座標 35.699°N 139.796°E；美方轟炸機 325 架（279 架飛抵目標），損失 14 架；日方 90,000 至 100,000 人死亡（最常見的估計），超過 100 萬人無家可歸'),
     ],
@@ -486,5 +499,45 @@ export const PACIFICWAR_EVENTS = [
     sources: [AF_SAUNDERS, AFLCMC_YAWATA,
       { ...wpEvent1222('Bombing of Yawata (June 1944)', 1375716268, '資訊框：15–16 June 1944，33.883°N 130.883°E；75 架出擊，47 架轟炸目標一帶；6 月 15 日 16:16 起飛，日本時間 0:38 起抵達八幡；損失 7 架，機組員 57 人與記者 1 人死亡'), claims: ['date'] },
       { ...wpEvent1222('Bombing of Yawata (June 1944)', 1375716268, '1944 年 6 月 16 日未明，75 架出擊、47 架轟炸八幡市等地；北九州五市 270 人以上死亡'), title: 'Wikipedia (日本語): 八幡空襲', url: `https://ja.wikipedia.org/w/index.php?title=${encodeURIComponent('八幡空襲')}&oldid=111498789`, claims: ['date'] }],
+  },
+  // 第四批 4c（2026-12-22）。
+  {
+    id: 'evt_pw_operation_starvation_1945',
+    year: 1945,
+    date: '1945-03-27',
+    endDate: '1945-08-15',
+    title: '飢餓作戰（水雷封鎖日本）',
+    summary: '美軍 B-29 在下關海峽與日本主要港口外空投水雷，切斷海上運輸，行動從 3 月 27 日夜間持續到戰爭結束。',
+    detail: '尼米茲大力主張這項作戰，李梅投入第 313 轟炸聯隊執行。3 月 27 日夜間首次出動 102 架 B-29 布雷下關海峽，之後擴及東京、名古屋、神戶、大阪與日本海側港口，7 月 9 日起進入「全面封鎖」階段。'
+      + '全程出動 1,529 架次、布下水雷 12,135 枚，日本船隻約 670 艘沉沒或重創，美方損失 B-29 15 架、機組員 103 人。戰爭最後六個月，水雷擊沉的日本船隻比其他原因的總和還多（NHHC）。',
+    locationNameAncient: '下關海峽與日本各主要港口',
+    locationNameModern: '日本山口縣下關市與福岡縣北九州市之間的關門海峽',
+    coordinates: [130.93, 33.95],
+    locationNote: '布雷範圍遍及日本沿海；地圖座標取首次布雷的下關海峽作代表位置',
+    faction: 'allies',
+    figureIds: ['fig_pw_nimitz', 'fig_ew_lemay'],
+    tags: ['飢餓作戰', '尼米茲', '李梅', '水雷', 'B-29'],
+    sources: [HGRAM_053_1('飢餓作戰一節：尼米茲大力主張，李梅支持並擴大規模；3 月 27 日夜第 313 聯隊 102 架 B-29 布雷下關海峽，損失 3 架；5 月 3 日起擴及東京、名古屋、神戶、大阪；7 月 9 日起到戰爭結束為「全面封鎖」。1,529 架次、46 次任務、12,135 枚水雷，損失 B-29 15 架、機組員 103 人；約 670 艘船沉沒或重創（近 500 艘沉沒），超過 125 萬噸', ['date', 'endDate']),
+      wpEvent1222('Operation Starvation', 1377736010, '尼米茲堅持推動，阿諾德指派李梅執行；3 月 27 日開始布雷；15 架飛機損失，670 艘船沉沒或受損'),
+      { ...wpEvent1222('Operation Starvation', 1377736010, '1945 年 3 月 27 日夜間首次在關門海峽投下水雷。只供核對日本當地日期'), title: 'Wikipedia (日本語): 飢餓作戦', url: `https://ja.wikipedia.org/w/index.php?title=${encodeURIComponent('飢餓作戦')}&oldid=111935457` }],
+  },
+  {
+    id: 'evt_pw_kure_raids_1945',
+    year: 1945,
+    date: '1945-07-24',
+    endDate: '1945-07-28',
+    title: '吳港空襲',
+    summary: '美軍航艦部隊兩度大舉空襲吳港與瀨戶內海，日本海軍殘存的大型軍艦幾乎全部沉沒或重創。',
+    detail: '海爾賽奉尼米茲的命令，以第 38 特遣艦隊在 7 月 24 日出動 1,363 架次、28 日出動 1,602 架次。日艦因缺乏燃料停泊港內，戰艦伊勢、日向、榛名號坐底，航艦天城號 29 日傾覆坐底。'
+      + '美國海軍損失飛機 101 架、88 人死亡（NHHC）；英文維基百科記盟軍 102 人死亡、飛機 133 架。英國航艦部隊被排除在吳港攻擊之外，改攻大阪一帶。美軍航艦 3 月 19 日已空襲過吳港，英文維基百科記當時沒有日艦沉沒。',
+    locationNameAncient: '廣島縣吳市吳軍港',
+    locationNameModern: '日本廣島縣吳市',
+    coordinates: [132.55, 34.23],
+    locationNote: '地圖座標取維基百科資訊框的位置',
+    faction: 'allies',
+    figureIds: ['fig_pw_halsey', 'fig_pw_nimitz'],
+    tags: ['吳港', '海爾賽', '尼米茲', '航空母艦'],
+    sources: [HGRAM_053_1('吳港與瀨戶內海空襲一節（標題寫 24–28 July 1945）：海爾賽奉尼米茲命令攻擊；7 月 24 日 1,363 架次、28 日 1,602 架次；伊勢、日向、榛名號坐底，天城號 7 月 29 日坐底；美國海軍損失飛機 101 架、88 人死亡；英國第 37 特遣艦隊改攻大阪一帶；3 月 19 日第 58 特遣艦隊約 240 架曾空襲吳港', ['date', 'endDate']),
+      wpEvent1222('Attacks on Kure and the Seto Inland Sea', 1375594690, '資訊框：24–28 July 1945；座標 34.23°N 132.55°E；盟軍 102 人死亡、飛機 133 架；3 月 19 日的空襲沒有日艦沉沒')],
   },
 ];

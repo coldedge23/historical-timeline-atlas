@@ -8737,6 +8737,12 @@
     "pacificwar",
     "pwar_expansion",
     "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_ito_seiichi": [
+    "pacificWarAtlas:fig_pw_ito_seiichi",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
    ]
   },
   "taiwanPage": {

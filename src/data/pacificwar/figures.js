@@ -396,4 +396,17 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     moreSources: [{ ...crossCheck('Wikipedia (日本語): 高木武雄', `https://ja.wikipedia.org/w/index.php?title=${encodeURIComponent('高木武雄')}&oldid=110204230`,
       '1892 年 1 月 25 日生於福島縣石城郡大野村（今磐城市）；1944 年 7 月 6 日在塞班島戰死；死亡經過有不同說法', true), reviewedAt: '2026-12-22', accessedAt: '2026-12-22' }],
   }),
+  // 第四批 4c（2026-12-22；太平洋規劃 v23 第 15 節）。
+  figure({
+    id: 'fig_pw_ito_seiichi', name: '伊藤整一', faction: 'axis', role: '日本海軍將領',
+    birth: '1890', death: '1945', birthDeathDisplay: '1890 年 7 月 26 日 – 1945 年 4 月 7 日', birthplace: '日本福岡縣三池郡高田町',
+    shortBio: '日本海軍將領，1941 年 8 月起任軍令部次長，1944 年 12 月任第 2 艦隊司令長官（日文維基百科）。1945 年 4 月率大和號出擊沖繩，起初認為任務徒勞而反對（NHHC）；4 月 7 日大和號沉沒時隨艦陣亡，死後追晉海軍大將。',
+    source: { ...wikipediaFigure('Seiichi Itō', 1390337052, 'Born July 26, 1890, Miyama, Fukuoka, Japan — Died April 7, 1945, North of Okinawa'), reviewedAt: '2026-12-22', accessedAt: '2026-12-22' },
+    moreSources: [
+      { ...crossCheck('Naval History and Heritage Command: H-Gram 044-3', 'https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-044/h-044-3.html',
+        '第 2 艦隊司令長官，起初反對任務；1945 年 4 月 7 日隨大和號沉沒，死後追晉海軍大將。未寫出生日期'), reviewedAt: '2026-12-22' },
+      { ...crossCheck('Wikipedia (日本語): 伊藤整一', `https://ja.wikipedia.org/w/index.php?title=${encodeURIComponent('伊藤整一')}&oldid=110012513`,
+        '1890 年 7 月 26 日生於福岡縣三池郡高田町（現みやま市）；1945 年 4 月 7 日戰死；1944 年 12 月 23 日任第 2 艦隊司令長官', true), reviewedAt: '2026-12-22', accessedAt: '2026-12-22' },
+    ],
+  }),
 ];

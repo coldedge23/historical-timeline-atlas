@@ -12020,6 +12020,27 @@
    ],
    "event": null
   },
+  "pacificWarAtlas>bat_pw_submarine_campaign_1941": {
+   "attacker": [
+    "美國",
+    "待考",
+    "潛艦 52 艘損失，軍官 374 人與士兵 3,131 人死亡（NHHC；含大西洋 2 艘與非戰鬥損失）",
+    [
+     [
+      "洛克伍德",
+      "太平洋艦隊潛艦部隊司令（1943 年 2 月起）",
+      null
+     ]
+    ]
+   ],
+   "defender": [
+    "日本",
+    "待考",
+    "軍艦 201 艘、540,192 噸，500 總噸以上商船 1,113 艘、4,779,902 總噸沉沒（美國海軍損害報告第 58 號）；人員傷亡待考",
+    []
+   ],
+   "event": null
+  },
   "pacificWarAtlas>bat_pw_dutch_east_indies_1942": {
    "attacker": [
     "日本",
@@ -13354,6 +13375,43 @@
       "牛島滿",
       "第 32 軍司令官，自殺",
       "pacificWarAtlas:fig_pw_ushijima_mitsuru"
+     ]
+    ]
+   ],
+   "event": null
+  },
+  "pacificWarAtlas>bat_pw_bonomisaki_1945": {
+   "attacker": [
+    "美國",
+    "艦載機 390 架（NHHC）；英文維基百科：386 架",
+    "飛機 10 架、12 人（NHHC）；英文維基百科：97 人死亡、122 人受傷，含同日神風特攻擊中漢考克號等艦的損失",
+    [
+     [
+      "米契爾",
+      "第 58 特遣艦隊司令",
+      "pacificWarAtlas:fig_pw_mitscher"
+     ],
+     [
+      "謝爾曼",
+      "第 58.3 特遣支隊指揮官",
+      "pacificWarAtlas:fig_pw_sherman_frederick"
+     ]
+    ]
+   ],
+   "defender": [
+    "日本",
+    "戰艦大和號、輕巡洋艦矢矧號、驅逐艦 8 艘",
+    "大和號、矢矧號與驅逐艦 4 艘沉沒，約 4,242 人死亡（NHHC）；英文維基百科：4,137 人死亡",
+    [
+     [
+      "伊藤整一",
+      "第 2 艦隊司令長官，戰死",
+      "pacificWarAtlas:fig_pw_ito_seiichi"
+     ],
+     [
+      "古村啟藏",
+      "第 2 水雷戰隊司令官",
+      null
      ]
     ]
    ],

@@ -65,7 +65,7 @@ test('built catalog: the pack is attributed to WWII Pacific and carries its eras
 });
 
 test('cross-pack figures: a reference copy pointing at the home pack, not a rebuilt record', () => {
-  assert.deepEqual(PACIFICWAR_REF_FIGURES.map((r) => r.id), ['fig_jp_showa_emperor', 'fig_jp_tojo_hideki', 'fig_jp_yamamoto_isoroku', 'fig_ew_roosevelt', 'fig_ew_churchill', 'fig_ew_morshead']);
+  assert.deepEqual(PACIFICWAR_REF_FIGURES.map((r) => r.id), ['fig_jp_showa_emperor', 'fig_jp_tojo_hideki', 'fig_jp_yamamoto_isoroku', 'fig_ew_roosevelt', 'fig_ew_churchill', 'fig_ew_morshead', 'fig_ew_lemay']);
   const linked = LINKED_TOPICS.pacificwar.figures.find((f) => f.id === 'fig_jp_yamamoto_isoroku');
   assert.equal(linked.datasetId, 'japanAtlas');
   const pack = JSON.parse(built.files[catalog.packs[PACIFICWAR_PAGE_ID].file]);

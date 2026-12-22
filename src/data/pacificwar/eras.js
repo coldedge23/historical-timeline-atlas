@@ -40,7 +40,7 @@ export const PACIFICWAR_ERA_DEFS = [
     dateRangeDisplay: '1943 年 11 月 – 1944 年 10 月',
     shortEra: '1943–1944',
     tagline: '塔拉瓦・馬里亞納・帛琉',
-    description: '從塔拉瓦登陸到雷伊泰島登陸前夕。盟軍登陸新不列顛與阿德默勒爾蒂群島，孤立拉包爾；另一路沿新幾內亞北岸推進，以跳躍式登陸奪取荷蘭迪亞、比亞克島。',
+    description: '從塔拉瓦登陸到雷伊泰島登陸前夕。美軍在中太平洋攻下瓜加林與埃內韋塔克，並空襲特魯克。盟軍登陸新不列顛與阿德默勒爾蒂群島，孤立拉包爾；另一路沿新幾內亞北岸推進，以跳躍式登陸奪取荷蘭迪亞、比亞克島。',
     highlightFigures: [],
   },
   {
@@ -51,7 +51,7 @@ export const PACIFICWAR_ERA_DEFS = [
     dateRangeDisplay: '1944 年 10 月 – 1945 年 9 月',
     shortEra: '1944–1945',
     tagline: '雷伊泰・硫磺島・沖繩',
-    description: '從雷伊泰島登陸到在東京灣簽署投降書。',
+    description: '從雷伊泰島登陸到在東京灣簽署投降書。美軍收復菲律賓、攻佔硫磺島與沖繩，澳軍登陸婆羅洲；潛艦與水雷切斷日本的海上運輸。',
     highlightFigures: [],
   },
 ];

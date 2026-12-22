@@ -99,6 +99,11 @@ test('pacificwar: the known overlaps collapse into groups (handover item 3-18)',
   for (const id of ['bat_pw_southern_philippines_1945', 'bat_pw_tarakan_1945', 'bat_pw_brunei_bay_1945', 'bat_pw_balikpapan_1945']) {
     assert.deepEqual(groupOf('pwar_endgame', id), [id]);
   }
+  // 太平洋規劃 v23 第 15.7 節（4c）：潛艦破交戰在 4 個時期都各自一點；坊之岬一點；下關海峽與吳港和廣島、長崎收成一組。
+  for (const { era } of TOPICS.pacificwar) assert.deepEqual(groupOf(era.id, 'bat_pw_submarine_campaign_1941'), ['bat_pw_submarine_campaign_1941']);
+  assert.deepEqual(groupOf('pwar_endgame', 'bat_pw_bonomisaki_1945'), ['bat_pw_bonomisaki_1945']);
+  assert.deepEqual(groupOf('pwar_endgame', 'evt_pw_kure_raids_1945'),
+    ['evt_pw_hiroshima_1945', 'evt_pw_kure_raids_1945', 'evt_pw_nagasaki_1945', 'evt_pw_operation_starvation_1945']);
   assert.deepEqual(groupOf('pwar_endgame', 'bat_pw_manila_1945'), ['bat_pw_luzon_1945', 'bat_pw_manila_1945']);
   assert.deepEqual(groupOf('pwar_expansion', 'bat_pw_malaya_1941'), ['bat_pw_malaya_1941'], 'Malaya and Singapore stay apart');
 });

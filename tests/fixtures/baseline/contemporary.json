@@ -10262,6 +10262,66 @@
     0
    ]
   ],
+  "pacificWarAtlas>evt_pw_operation_starvation_1945": [
+   [
+    "china",
+    "近現代中華",
+    "republicModern:evt_1945_ww2_victory",
+    "republicModern",
+    0
+   ],
+   [
+    "taiwan",
+    "戰後臺灣與現代矽島",
+    "taiwanLens:evt_tw_taihoku_raid_1945",
+    "taiwanLens",
+    0
+   ],
+   [
+    "japan",
+    "明治維新・近代日本",
+    "japanAtlas:evt_jp_tokyo_air_raid_1945",
+    "japanAtlas",
+    0
+   ],
+   [
+    "europewar",
+    "第二次世界大戰（歐洲）",
+    "europeWarAtlas:evt_ew_liberation_of_auschwitz_1945",
+    "europeWarAtlas",
+    0
+   ]
+  ],
+  "pacificWarAtlas>evt_pw_kure_raids_1945": [
+   [
+    "china",
+    "近現代中華",
+    "republicModern:evt_1945_ww2_victory",
+    "republicModern",
+    0
+   ],
+   [
+    "taiwan",
+    "戰後臺灣與現代矽島",
+    "taiwanLens:evt_tw_taihoku_raid_1945",
+    "taiwanLens",
+    0
+   ],
+   [
+    "japan",
+    "明治維新・近代日本",
+    "japanAtlas:evt_jp_tokyo_air_raid_1945",
+    "japanAtlas",
+    0
+   ],
+   [
+    "europewar",
+    "第二次世界大戰（歐洲）",
+    "europeWarAtlas:evt_ew_liberation_of_auschwitz_1945",
+    "europeWarAtlas",
+    0
+   ]
+  ],
   "pacificWarAtlas>evt_pw_potsdam_declaration_1945": [
    [
     "china",

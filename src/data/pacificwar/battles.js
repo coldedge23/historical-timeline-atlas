@@ -741,6 +741,28 @@ const WP_BALIKPAPAN = wikipedia1222('Battle of Balikpapan (1945)', 1379245881,
 const JAWP_KAMADA = jaWikipedia1222('鎌田道章', 110170319, '1944 年 8 月任第 22 特別根據地隊司令官，1945 年 5 月升海軍中將，指揮巴厘巴板的日軍（含陸軍部隊）。只供核對漢字與職務');
 const WP_BORNEO = wikipedia1222('Borneo campaign (1945)', 1389548276, '資訊框指揮官：麥克阿瑟、莫斯黑德、金凱德，日方鎌田道章、馬場正郎', ['attacker.commanders']);
 
+// 第四批 4c（2026-12-22；太平洋規劃 v23 第 15 節）：封鎖與日本海軍的終結。
+const NHHC_LIB = 'https://www.history.navy.mil/content/history/nhhc/research/library/online-reading-room/title-list-alphabetically/';
+const NHHC_WDR58 = page1222('Naval History and Heritage Command: Submarine Report, War Damage Report No. 58 (Bureau of Ships, U.S. Navy)', `${NHHC_LIB}w/war-damage-reports/submarine-report-vol1-war-damage-report-no58.html`,
+  '統計期間 1941 年 12 月 7 日到 1945 年 8 月 15 日（美國日期）；海軍軍令部長 12 月 7 日下令對日無限制潛艦戰。陸海軍聯合評估委員會的統計：美國潛艦擊沉的噸位占美軍擊沉日本軍艦與商船總噸位的 54.6%，'
+  + '計軍艦 201 艘、540,192 噸，500 總噸以上商船 1,113 艘、4,779,902 總噸。各種原因損失潛艦 52 艘。這是損害統計報告，不是戰役專頁',
+  ['startDate', 'endDate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const NHHC_SUB_LOSSES = page1222('Naval History and Heritage Command: United States Submarine Losses, World War II—Introduction', `${NHHC_LIB}u/united-states-submarine-losses/introduction.html`,
+  '共損失潛艦 52 艘、軍官 374 人與士兵 3,131 人；其中 2 艘在大西洋，1 艘在巴拿馬外海碰撞沉沒，1 艘在珍珠港訓練時失事，其餘 48 艘直接或間接因敵方行動或作戰中觸礁而損失', ['attacker.casualtiesEstimate']);
+const NHHC_NAVY_AT_WAR = page1222('Naval History and Heritage Command: U.S. Navy at War, 1941–1945: Official Reports (Fleet Admiral Ernest J. King)', 'https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/us-navy-at-war-final-official-report.html',
+  '太平洋艦隊潛艦部隊 1943 年 2 月起由洛克伍德中將指揮；第 7 艦隊的潛艦由另一名指揮官統率，包括一些英國、荷蘭潛艦', ['attacker.commanders']);
+const WP_PACIFIC_SUBMARINES = wikipedia1222('Allied submarines in the Pacific War', 1386863530,
+  '資訊框：1941 – 1945。英國、荷蘭潛艦也參戰，數量比美國少；戰爭初期魚雷故障，Mark 14 魚雷的問題 1943 年 9 月才解決；稱對航運的作戰是日本經濟崩潰最具決定性的單一因素', []);
+const HGRAM_YAMATO = hgram1222('H-Gram 044-3, “Operation Heaven Number One” (Ten-ichi-go)—the Death of Yamato, 7 April 1945 (Samuel J. Cox)', 'h-gram-044/h-044-3.html',
+  '第 2 艦隊司令長官伊藤整一率大和號、輕巡洋艦矢矧號與 8 艘驅逐艦 1945 年 4 月 6 日出擊，計劃 8 日抵達沖繩西南外海。美軍截獲並破譯命令。米契爾指揮第 58 特遣艦隊攻擊，謝爾曼指揮 TG 58.3；投入艦載機 390 架。矢矧號 14 時 05 分、大和號 14 時 30 分沉沒，地點在沖繩以北 300 海里以上。'
+  + '大和號 3,332 人中 3,055 人死亡，日方合計約 4,242 人死亡；美方損失飛機 10 架、12 人。伊藤與艦長隨艦沉沒',
+  ['startDate', 'endDate', 'attacker.commanders', 'attacker.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.commanders', 'defender.forcesEstimate', 'defender.casualtiesEstimate']);
+const WP_YAMATO = wikipedia1222('Operation Kikusui I', 1392551725,
+  '資訊框：7 April 1945；座標 30.367°N 128.067°E；美方飛機 386 架；美方 97 人死亡、122 人受傷，含同日神風特攻擊中漢考克號等艦的損失；日方 4,137 人死亡，大和號、矢矧號與驅逐艦 4 艘沉沒',
+  ['startDate', 'endDate', 'attacker.commanders', 'attacker.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.commanders', 'defender.casualtiesEstimate']);
+const JAWP_YAMATO = jaWikipedia1222('坊ノ岬沖海戦', 110673699, '名稱「坊ノ岬沖海戦」；屬天一號作戰；指揮官伊藤整一（戰死）、古村啓蔵；日方戰死 4,044 人。只供核對名稱與日方指揮官的漢字');
+const JAWP_KOMURA = jaWikipedia1222('古村啓蔵', 111762931, '1945 年 1 月任第 2 水雷戰隊司令官，搭乘矢矧號參加坊之岬海戰，艦沉後獲救。只供核對漢字與職務');
+
 const side =(factionName, faction, commanders, forcesEstimate, casualtiesEstimate) => ({ factionName, faction, commanders, forcesEstimate, casualtiesEstimate });
 const cmd = (name, title) => ({ name, title });
 const pair = (attacker, defender) => ({
@@ -1530,7 +1552,7 @@ export const PACIFICWAR_BATTLES = [
     victor: 'attacker', victorStatement: '美軍佔領沖繩本島',
     strategicOutcome: '美軍取得進攻日本本土的前進基地，可以對日本本土進行戰略轟炸與封鎖（NHHC）',
     significance: 'NHHC 稱之為二戰最慘烈的戰役之一，也是美國海軍在二戰中代價最高的一戰；海軍陣亡人數首次超過受傷人數',
-    relatedBattleIds: [], sources: [NHHC_OKINAWA, NHHC_OKINAWA_OVERVIEW, HGRAM_OKINAWA_BACKGROUND, HGRAM_OKINAWA_VICTORY, WP_OKINAWA, USMCU_GEIGER],
+    relatedBattleIds: ['bat_pw_bonomisaki_1945'], sources: [NHHC_OKINAWA, NHHC_OKINAWA_OVERVIEW, HGRAM_OKINAWA_BACKGROUND, HGRAM_OKINAWA_VICTORY, WP_OKINAWA, USMCU_GEIGER],
   },
   // 第四批 4a（2026-12-22）：中太平洋推進。
   {
@@ -1645,5 +1667,45 @@ export const PACIFICWAR_BATTLES = [
     strategicOutcome: '盟軍取得市區、港口與兩座機場；不到兩個月後日本投降，對戰局影響有限',
     significance: '澳軍在二戰的最後一次大型地面作戰（澳洲戰爭紀念館），也是澳洲部隊最大規模的兩棲攻擊（澳洲人名辭典）；是否必要一直受到質疑',
     relatedBattleIds: ['bat_pw_tarakan_1945', 'bat_pw_brunei_bay_1945'], sources: [AWM_BALIKPAPAN, ADB_MILFORD, AWM_OBOE, AWM_MORSHEAD, WP_BALIKPAPAN, WP_BORNEO, JAWP_KAMADA],
+  },
+  // 第四批 4c（2026-12-22）：封鎖與日本海軍的終結。
+  {
+    // 跨 4 個時期；選入標準的例外（規劃 15.3，Q2），比照二戰歐洲的大西洋海戰。
+    id: 'bat_pw_submarine_campaign_1941', name: '美軍潛艦對日破交戰', year: 1941, startDate: '1941-12-08', endDate: '1945-08-15',
+    scale: 'campaign', modes: ['naval'], theaters: ['approaches', 'philippines', 'southeastasia', 'central', 'south'],
+    locationAncient: '西太平洋與日本近海', locationModern: '西太平洋與日本近海',
+    coordinates: [121, 20],
+    locationNote: '戰場遍及西太平洋；地圖座標取呂宋海峽一帶作代表位置',
+    summary: '珍珠港事件當天，美國海軍軍令部長下令對日本進行無限制潛艦戰，此後美國潛艦持續攻擊日本的軍艦與商船，直到戰爭結束。戰爭初期魚雷經常故障，問題到 1943 年 9 月才解決（英文維基百科）。'
+      + '1943 年 11 月起，潛艦也逐漸增加支援艦隊作戰的比重。命令的美國日期是 12 月 7 日，本筆依西太平洋當地日期記為 12 月 8 日。英國、荷蘭潛艦也參與作戰，本筆的數字只計美國潛艦。',
+    attacker: side('美國', 'allies', [cmd('洛克伍德', '太平洋艦隊潛艦部隊司令（1943 年 2 月起）')],
+      '待考', '潛艦 52 艘損失，軍官 374 人與士兵 3,131 人死亡（NHHC；含大西洋 2 艘與非戰鬥損失）'),
+    defender: side('日本', 'axis', [], '待考',
+      '軍艦 201 艘、540,192 噸，500 總噸以上商船 1,113 艘、4,779,902 總噸沉沒（美國海軍損害報告第 58 號）；人員傷亡待考'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美國潛艦重創日本的商船與軍艦',
+    strategicOutcome: '美國潛艦擊沉的噸位，占美軍擊沉日本軍艦與商船總噸位的 54.6%；只計商船為 60.4%（美國海軍損害報告第 58 號）',
+    significance: '英文維基百科稱，對航運的作戰是日本經濟崩潰最具決定性的單一因素',
+    relatedBattleIds: [], sources: [NHHC_WDR58, NHHC_SUB_LOSSES, NHHC_NAVY_AT_WAR, WP_PACIFIC_SUBMARINES],
+  },
+  {
+    id: 'bat_pw_bonomisaki_1945', name: '坊之岬海戰', year: 1945, startDate: '1945-04-07', endDate: '1945-04-07',
+    scale: 'battle', modes: ['air', 'naval'], theaters: ['approaches'],
+    locationAncient: '九州西南方的東海', locationModern: '日本鹿兒島縣坊之岬西南方的東海',
+    coordinates: [128.067, 30.367],
+    locationNote: '地圖座標取英文維基百科資訊框的位置',
+    summary: '日本戰艦大和號在此役沉沒，屬天一號作戰。為反擊美軍登陸沖繩，伊藤整一率大和號、輕巡洋艦矢矧號與 8 艘驅逐艦在 1945 年 4 月 6 日出擊，幾乎沒有空中掩護。美軍事先破譯命令，7 日以艦載機連續攻擊。'
+      + '矢矧號與大和號當天下午先後沉沒，距沖繩仍有 300 海里以上；驅逐艦 4 艘也損失（NHHC）。',
+    attacker: side('美國', 'allies', [cmd('米契爾', '第 58 特遣艦隊司令'), cmd('謝爾曼', '第 58.3 特遣支隊指揮官')],
+      '艦載機 390 架（NHHC）；英文維基百科：386 架',
+      '飛機 10 架、12 人（NHHC）；英文維基百科：97 人死亡、122 人受傷，含同日神風特攻擊中漢考克號等艦的損失'),
+    defender: side('日本', 'axis', [cmd('伊藤整一', '第 2 艦隊司令長官，戰死'), cmd('古村啟藏', '第 2 水雷戰隊司令官')],
+      '戰艦大和號、輕巡洋艦矢矧號、驅逐艦 8 艘',
+      '大和號、矢矧號與驅逐艦 4 艘沉沒，約 4,242 人死亡（NHHC）；英文維基百科：4,137 人死亡'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美軍擊沉大和號，日軍未能抵達沖繩',
+    strategicOutcome: '日軍水面部隊未能攻擊沖繩外海的美軍；英文維基百科稱此為日本海軍在戰爭中最後一次大型作戰',
+    significance: '英文維基百科指出，此役顯示水面艦艇缺少空中掩護時難以抵擋空中攻擊',
+    relatedBattleIds: ['bat_pw_okinawa_1945'], sources: [HGRAM_YAMATO, WP_YAMATO, JAWP_YAMATO, JAWP_KOMURA],
   },
 ];

@@ -2830,8 +2830,22 @@
   },
   "pacificWarAtlas>evt_pw_tokyo_air_raid_1945": {
    "東京大轟炸": null,
+   "李梅": "europeWarAtlas:fig_ew_lemay",
    "B-29": null,
    "燃燒彈": null
+  },
+  "pacificWarAtlas>evt_pw_operation_starvation_1945": {
+   "飢餓作戰": null,
+   "尼米茲": "pacificWarAtlas:fig_pw_nimitz",
+   "李梅": "europeWarAtlas:fig_ew_lemay",
+   "水雷": null,
+   "B-29": null
+  },
+  "pacificWarAtlas>evt_pw_kure_raids_1945": {
+   "吳港": null,
+   "海爾賽": "pacificWarAtlas:fig_pw_halsey",
+   "尼米茲": "pacificWarAtlas:fig_pw_nimitz",
+   "航空母艦": null
   },
   "pacificWarAtlas>evt_pw_potsdam_declaration_1945": {
    "波茨坦宣言": null,
