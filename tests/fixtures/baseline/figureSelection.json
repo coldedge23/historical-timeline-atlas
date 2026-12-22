@@ -8472,7 +8472,7 @@
     "pacificWarAtlas:fig_pw_nagumo_chuichi",
     "pacificwar",
     "pwar_expansion",
-    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+    "pacificWarAtlas:evt_pw_bombing_of_darwin_1942"
    ],
    "pacificWarAtlas:fig_pw_yamashita_tomoyuki": [
     "pacificWarAtlas:fig_pw_yamashita_tomoyuki",
@@ -8692,6 +8692,30 @@
    ],
    "pacificWarAtlas:fig_pw_adachi_hatazo": [
     "pacificWarAtlas:fig_pw_adachi_hatazo",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_mitscher": [
+    "pacificWarAtlas:fig_pw_mitscher",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_turner": [
+    "pacificWarAtlas:fig_pw_turner",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_fletcher": [
+    "pacificWarAtlas:fig_pw_fletcher",
+    "pacificwar",
+    "pwar_expansion",
+    "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"
+   ],
+   "pacificWarAtlas:fig_pw_rupertus": [
+    "pacificWarAtlas:fig_pw_rupertus",
     "pacificwar",
     "pwar_expansion",
     "pacificWarAtlas:evt_pw_us_declares_war_on_japan_1941"

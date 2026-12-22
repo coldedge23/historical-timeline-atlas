@@ -145,6 +145,41 @@ const NAGASAKI_CITY = {
   claims: [],
 };
 
+// 第四批 4a（2026-12-22 查閱；太平洋規劃 v21 第 15 節）。
+const REVIEWED_1222 = { externalReviewed: true, reviewedAt: '2026-12-22' };
+const wpEvent1222 = (article, oldid, claimScope) => ({ ...wpEvent(article, oldid, claimScope), ...REVIEWED_1222, accessedAt: '2026-12-22' });
+const NAA_DARWIN = {
+  title: 'National Archives of Australia: The bombing of Darwin (fact sheet)',
+  url: 'https://www.naa.gov.au/help-your-research/fact-sheets/bombing-darwin', ...REVIEWED_1222,
+  claimScope: '1942 年 2 月 19 日兩次空襲：第一次近 10 時開始，188 架飛機從帝汶海的 4 艘航艦起飛；第二次約 11 時 45 分，54 架陸基轟炸機。235 人死亡、300–400 人受傷，飛機 30 架、港內船 9 艘與港外 2 艘被毀，日方損失 4 架。'
+    + '攻擊不是登陸的前奏，日軍準備進攻帝汶，要使達爾文無法作為反攻基地；北澳的空襲持續到 1943 年 11 月',
+  claims: ['date'],
+};
+const AWM_DARWIN = {
+  title: 'Australian War Memorial: Bombing Darwin 1942 (Thomas J. Rogers, Wartime 90, 2020)',
+  url: 'https://wm.awm.gov.au/read/boming-darwin1942', ...REVIEWED_1222,
+  claimScope: '1942 年 2 月 19 日，4 艘航艦的 188 架飛機與安汶、西里伯斯的 54 架飛機先後空襲；官方調查認定 243 名盟軍人員與平民死亡、300 人以上受傷。此後 20 個月北澳共遭 97 次空襲，最後一次在 1943 年 11 月 12 日',
+  claims: ['date'],
+};
+const AWM_DARWIN_EVENT = {
+  title: 'Australian War Memorial: Bombing of Darwin (E84294)',
+  url: 'https://www.awm.gov.au/collection/E84294', ...REVIEWED_1222,
+  claimScope: '1942 年 2 月 19 日兩次空襲，252 人死亡；達爾文到 1943 年 11 月 12 日共遭 64 次空襲',
+  claims: ['date'],
+};
+const AF_SAUNDERS = {
+  title: 'U.S. Air Force: Brigadier General LaVerne G. Saunders (biography)',
+  url: 'https://www.af.mil/About-Us/Biographies/Display/Article/105711/laverne-g-saunders/', ...REVIEWED_1222,
+  claimScope: '1944 年 6 月 15 日桑德斯率 68 架 B-29 攻擊日本八幡的鋼鐵廠。頁面用出擊地日期，不支持本筆的當地日期',
+  claims: [],
+};
+const AFLCMC_YAWATA = {
+  title: 'Air Force Life Cycle Management Center: This Week in AFLCMC History, June 12–18, 2023',
+  url: 'https://www.aflcmc.af.mil/NEWS/Article-Display/Article/3426101/this-week-in-aflcmc-history-june-12-18-2023/', ...REVIEWED_1222,
+  claimScope: '1944 年 6 月 15 日 B-29 攻擊九州八幡的製鐵所，是杜立德空襲後首次攻擊日本本土，也是對日戰略轟炸的開始；損害輕微，約 20 架因故未能轟炸目標。頁面用出擊地日期，不支持本筆的當地日期',
+  claims: [],
+};
+
 export const PACIFICWAR_EVENTS = [
   {
     // 華夏（近現代中華）已有 evt_1943_cairo_conference「開羅會議宣告臺灣歸還中華民國」，依 P14 做法 B 另建；兩邊的時間與地點一致。
@@ -414,5 +449,42 @@ export const PACIFICWAR_EVENTS = [
     sources: [NDL_SURRENDER, NDL_CHRONOLOGY,
       nhhcVictory('9 月 2 日同盟國與日本政府代表在東京灣的密蘇里號上簽署投降書', ['date']),
       wpEvent('Japanese Instrument of Surrender', 1382009788, '資訊框：1945 年 9 月 2 日在東京灣簽署；座標 35.355°N 139.76°E')],
+  },
+  // 第四批 4a（2026-12-22）。
+  {
+    id: 'evt_pw_bombing_of_darwin_1942',
+    year: 1942,
+    date: '1942-02-19',
+    title: '達爾文空襲',
+    summary: '日軍艦載機與陸基轟炸機先後兩次空襲澳洲北部的達爾文，這是澳洲本土首次遭到攻擊。',
+    detail: '第一次空襲由 4 艘航艦的 188 架飛機進行，第二次由 54 架陸基轟炸機轟炸空軍基地。死亡人數各來源不同：澳洲國家檔案館 235 人，官方調查 243 人，澳洲戰爭紀念館館藏頁 252 人。'
+      + '日軍的目的是在進攻帝汶前使達爾文無法作為盟軍反攻基地，不是準備登陸澳洲。此後北澳持續遭到空襲，直到 1943 年 11 月。',
+    locationNameAncient: '澳洲北領地達爾文',
+    locationNameModern: '澳洲北領地達爾文',
+    coordinates: [130.85, -12.475],
+    faction: 'axis',
+    figureIds: ['fig_pw_nagumo_chuichi'],
+    tags: ['達爾文', '南雲忠一', '澳洲'],
+    sources: [NAA_DARWIN, AWM_DARWIN, AWM_DARWIN_EVENT,
+      wpEvent1222('Bombing of Darwin', 1391867743, '資訊框：19 February 1942；座標 12.475°S 130.85°E；日方指揮官南雲忠一、淵田美津雄；飛機 242 架；盟軍 236 人死亡')],
+  },
+  {
+    id: 'evt_pw_yawata_raid_1944',
+    year: 1944,
+    date: '1944-06-16',
+    title: 'B-29 首次轟炸日本本土',
+    summary: '美軍 B-29 從中國成都一帶的基地出擊，凌晨轟炸九州八幡的製鐵所，對日本本土的戰略轟炸由此開始。',
+    detail: '桑德斯准將率第 58 轟炸聯隊 6 月 15 日下午起飛，日本時間 6 月 16 日 0 時 38 分起抵達八幡上空，本筆依發生地記為 6 月 16 日；美國空軍資料用出擊地日期 6 月 15 日。'
+      + '出擊架數各來源不同：美國空軍傳記 68 架，維基百科 75 架，其中 47 架轟炸八幡一帶。製鐵所損害輕微，美方損失 7 架（維基百科）。這是 1942 年杜立德空襲後美軍首次攻擊日本本土。',
+    locationNameAncient: '福岡縣八幡市',
+    locationNameModern: '日本福岡縣北九州市',
+    coordinates: [130.883, 33.883],
+    locationNote: '地圖座標取維基百科資訊框的位置（八幡）',
+    faction: 'allies',
+    figureIds: [],
+    tags: ['B-29', '戰略轟炸', '八幡製鐵所'],
+    sources: [AF_SAUNDERS, AFLCMC_YAWATA,
+      { ...wpEvent1222('Bombing of Yawata (June 1944)', 1375716268, '資訊框：15–16 June 1944，33.883°N 130.883°E；75 架出擊，47 架轟炸目標一帶；6 月 15 日 16:16 起飛，日本時間 0:38 起抵達八幡；損失 7 架，機組員 57 人與記者 1 人死亡'), claims: ['date'] },
+      { ...wpEvent1222('Bombing of Yawata (June 1944)', 1375716268, '1944 年 6 月 16 日未明，75 架出擊、47 架轟炸八幡市等地；北九州五市 270 人以上死亡'), title: 'Wikipedia (日本語): 八幡空襲', url: `https://ja.wikipedia.org/w/index.php?title=${encodeURIComponent('八幡空襲')}&oldid=111498789`, claims: ['date'] }],
   },
 ];

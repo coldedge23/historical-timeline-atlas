@@ -660,6 +660,36 @@ const WP_ADMIRALTIES = wikipedia1212('Admiralty Islands campaign', 1385686077,
   + '兵力：盟軍 35,000 人，日方 4,000 人。損失：盟軍 326 人陣亡、1,189 人受傷、4 人失蹤；日方 3,280 人陣亡、75 人被俘',
   ['startDate', 'endDate', 'attacker.commanders', 'defender.commanders', 'attacker.forcesEstimate', 'defender.forcesEstimate']);
 
+// 第四批 4a（2026-12-22；太平洋規劃 v21 第 15 節）。
+const REVIEWED_1222 = { externalReviewed: true, reviewedAt: '2026-12-22' };
+const wikipedia1222 = (article, oldid, claimScope, claims) => ({ ...wikipedia(article, oldid, claimScope, claims), ...REVIEWED_1222, accessedAt: '2026-12-22' });
+const jaWikipedia1222 = (article, oldid, claimScope) => ({ ...jaWikipedia1211(article, oldid, claimScope), ...REVIEWED_1222, accessedAt: '2026-12-22' });
+const hgram1222 = (title, path, claimScope, claims) => ({ ...hgram(title, path, claimScope, claims), ...REVIEWED_1222 });
+const HGRAM_TRUK = hgram1222('H-Gram 026-3, Operation Hailstone—Carrier Raid on Truk Island, 17–18 February 1944 (Samuel J. Cox)', 'h-gram-026/H-026-3.html',
+  '1944 年 2 月 17–18 日，配合埃內韋塔克登陸。史普魯恩斯親自指揮第 50 特遣艦隊（旗艦新澤西號），米契爾指揮第 58 特遣艦隊，謝爾曼指揮其中的 TG 58.3；艦隊航艦 5、輕航艦 4、飛機 500 架以上、戰艦 6、巡洋艦 10、驅逐艦 28。'
+  + '特魯克當時有輕巡洋艦 2、驅逐艦 8、其他船艦約 50 艘，飛機約 365 架，守軍約 7,500 人與海軍後勤人員 3,000–4,000 人。出動 1,250 架次。日方損失飛機 250–275 架、島上 75% 補給，輕巡洋艦 2、驅逐艦 4 與多艘輔助艦、運輸船、油輪；'
+  + '美方航艦 1 艘受損、戰艦 1 艘輕傷、飛機 25 架、40 人死亡。日軍此後不再把特魯克當作主要艦隊錨地；3 月 12 日尼米茲決定繞過特魯克',
+  ['startDate', 'endDate', 'attacker.commanders', 'attacker.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.forcesEstimate', 'defender.casualtiesEstimate']);
+const WP_TRUK = wikipedia1222('Operation Hailstone', 1382433105,
+  '資訊框：17–18 February 1944；座標 7.3393°N 151.8846°E；指揮官米契爾、Masami Kobayashi；美方艦隊航艦 5、輕航艦 4、戰艦 6、巡洋艦 10、驅逐艦 28、潛艦 10、飛機 560；'
+  + '日方巡洋艦 5、驅逐艦 8、其他軍艦 5、商船 50、飛機 350；日方死亡 4,500 人以上、商船 32 艘沉沒、飛機 250 架以上', ['defender.commanders']);
+const JAWP_TRUK = jaWikipedia1222('トラック島空襲', 112013520, '連合艦隊司令長官離開後，特魯克地區的最高負責人是第 4 艦隊司令長官小林仁中將。只供核對日方指揮官的漢字與職務');
+const HGRAM_ENIWETOK = hgram1222('H-Gram 026-2, Operation Catchpole—The Invasion of Eniwetok, 17 February 1944 (Samuel J. Cox)', 'h-gram-026/H-026-2.html',
+  '1944 年 2 月 17 日 D 日；希爾指揮埃內韋塔克遠征群（TG 51.11），地面部隊為第 22 陸戰團與第 106 團級戰鬥隊的兩個營。18 日攻下恩格比島，19–21 日攻下埃內韋塔克島，22 日登陸帕里島並在當天結束前控制全島。'
+  + '守軍恩格比約 750 人、埃內韋塔克約 800 人、帕里約 1,350 人。美方：恩格比 85 死 166 傷、埃內韋塔克 37 死 94 傷、帕里 73 死或失蹤 261 傷；日方：恩格比 1,276 死 16 俘、埃內韋塔克 800 死 23 俘、帕里約 1,330 人中 105 俘、其餘戰死（含西田少將）。沒有日軍艦艇、潛艦或飛機抵抗登陸',
+  ['startDate', 'attacker.commanders', 'defender.forcesEstimate', 'defender.casualtiesEstimate']);
+const HYPERWAR_MARSHALLS = {
+  title: 'HyperWar: USMC Monograph—The Marshalls: Increasing the Tempo, Chapter 8',
+  url: 'https://www.ibiblio.org/hyperwar/USMC/USMC-M-Marshalls/USMC-M-Marshalls-8.html', ...REVIEWED_1222,
+  claimScope: '美國海軍陸戰隊官方專書（HyperWar 全文轉載）：突擊部隊陸戰隊 5,820 人、陸軍 4,556 人，合計 10,376 人；沃森與希爾同在旗艦坎布里亞號。2 月 22 日 19:30 沃克回報攻下帕里島，沃森隨即宣布取得整個環礁；22–23 日夜間仍有零星日軍。'
+    + '陸戰隊 254 死 555 傷，第 106 團級戰鬥隊（缺一個營）94 死 311 傷；約 3,400 名日軍被掩埋',
+  claims: ['attacker.commanders', 'attacker.forcesEstimate', 'attacker.casualtiesEstimate'],
+};
+const WP_ENIWETOK = wikipedia1222('Battle of Eniwetok', 1373065109,
+  '資訊框：17–23 February 1944；座標 11.465°N 162.189°E；指揮官 Harry W. Hill、John T. Walker、Thomas E. Watson、Yoshimi Nishida（戰死）；日軍 3,500 人；美方 313 死、77 失蹤、879 傷；日方 3,380 死、144 俘',
+  ['endDate', 'defender.commanders']);
+const JAWP_NISHIDA = jaWikipedia1222('西田祥実', 109422438, '1943 年任海上機動第 1 旅團長，該旅團是埃內韋塔克環礁的主要守備部隊；1944 年 2 月戰死。條目寫戰死於埃內韋塔克島，和 NHHC 的帕里島不同。只供核對日方指揮官的漢字與職務');
+
 const side =(factionName, faction, commanders, forcesEstimate, casualtiesEstimate) => ({ factionName, faction, commanders, forcesEstimate, casualtiesEstimate });
 const cmd = (name, title) => ({ name, title });
 const pair = (attacker, defender) => ({
@@ -1450,5 +1480,46 @@ export const PACIFICWAR_BATTLES = [
     strategicOutcome: '美軍取得進攻日本本土的前進基地，可以對日本本土進行戰略轟炸與封鎖（NHHC）',
     significance: 'NHHC 稱之為二戰最慘烈的戰役之一，也是美國海軍在二戰中代價最高的一戰；海軍陣亡人數首次超過受傷人數',
     relatedBattleIds: [], sources: [NHHC_OKINAWA, NHHC_OKINAWA_OVERVIEW, HGRAM_OKINAWA_BACKGROUND, HGRAM_OKINAWA_VICTORY, WP_OKINAWA, USMCU_GEIGER],
+  },
+  // 第四批 4a（2026-12-22）：中太平洋推進。
+  {
+    id: 'bat_pw_truk_raid_1944', name: '特魯克空襲', year: 1944, startDate: '1944-02-17', endDate: '1944-02-18',
+    scale: 'battle', modes: ['air', 'naval'], theaters: ['central'],
+    locationAncient: '加羅林群島特魯克環礁', locationModern: '密克羅尼西亞聯邦丘克環礁',
+    coordinates: [151.8846, 7.3393],
+    locationNote: '特魯克即今丘克；地圖座標取維基百科資訊框的位置',
+    summary: '特魯克是日本聯合艦隊開戰頭兩年的主要前進基地。為配合埃內韋塔克登陸，美軍航艦部隊在 1944 年 2 月 17–18 日連續兩天空襲（冰雹行動）。日軍 2 月 4 日發現美軍偵察機後，已把聯合艦隊主力撤走，港內多為輕巡洋艦、驅逐艦與商船。'
+      + '首波 72 架戰鬥機先奪取制空權，17 日下午起已沒有日軍戰鬥機升空迎戰；史普魯恩斯另率戰艦、巡洋艦繞行環礁，攔截逃出的日艦。17 日夜間美軍航艦首次對船艦進行夜間轟炸（NHHC）。',
+    attacker: side('美國', 'allies', [cmd('史普魯恩斯', '第 5 艦隊司令，親自指揮第 50 特遣艦隊'), cmd('米契爾', '第 58 特遣艦隊司令'), cmd('謝爾曼', '第 58.3 特遣支隊指揮官')],
+      '艦隊航艦 5、輕航艦 4、戰艦 6、巡洋艦 10、驅逐艦 28，飛機 500 架以上（NHHC）；英文維基百科另列潛艦 10 艘、飛機 560 架',
+      '40 人死亡，飛機 25 架損失，航艦 1 艘受損、戰艦 1 艘輕傷（NHHC）'),
+    defender: side('日本', 'axis', [cmd('小林仁', '第 4 艦隊司令長官')],
+      '輕巡洋艦 2、驅逐艦 8、其他船艦約 50 艘，飛機約 365 架，守軍約 7,500 人與海軍後勤人員 3,000–4,000 人（NHHC）',
+      '飛機損失 250–275 架，輕巡洋艦 2、驅逐艦 4 與多艘輔助艦、運輸船、油輪沉沒，島上 75% 補給被毀（NHHC）；英文維基百科：死亡 4,500 人以上、商船 32 艘沉沒'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美軍重創特魯克的日軍航空兵力與船運',
+    strategicOutcome: '日軍此後不再把特魯克當作主要艦隊錨地；1944 年 3 月 12 日尼米茲決定繞過特魯克，不登陸攻佔（NHHC）',
+    significance: 'NHHC 引述莫里森的評價：這次空襲顯示航空母艦已成為未來的主力艦',
+    relatedBattleIds: ['bat_pw_eniwetok_1944'], sources: [HGRAM_TRUK, WP_TRUK, JAWP_TRUK],
+  },
+  {
+    id: 'bat_pw_eniwetok_1944', name: '埃內韋塔克戰役', year: 1944, startDate: '1944-02-17', endDate: '1944-02-23',
+    scale: 'battle', modes: ['amphibious', 'land'], theaters: ['central'],
+    locationAncient: '馬紹爾群島埃內韋塔克環礁', locationModern: '馬紹爾群島埃內韋塔克環礁',
+    coordinates: [162.189, 11.465],
+    locationNote: '戰鬥分在環礁北端的恩格比島與南端的帕里島、埃內韋塔克島；地圖座標取維基百科資訊框的位置',
+    summary: '瓜加林攻佔順利，美軍把沒有用上的預備隊提前投入埃內韋塔克環礁（Catchpole 行動）。2 月 17 日艦隊進入潟湖，18 日陸戰隊攻下設有機場的恩格比島，19–21 日陸軍與陸戰隊攻下埃內韋塔克島，22 日陸戰隊登陸守軍最多的帕里島，當晚宣布攻下。'
+      + '同時進行的特魯克空襲使日軍無法從特魯克干擾登陸（NHHC）。結束日各來源不同：陸戰隊官方專書記 22 日 19:30 取得環礁、夜間仍有零星戰鬥，本筆依英文維基百科取 23 日。',
+    attacker: side('美國', 'allies', [cmd('希爾', '埃內韋塔克遠征群（第 51.11 特遣支隊）指揮官'), cmd('沃森', '登陸部隊指揮官，陸戰隊准將')],
+      '突擊部隊 10,376 人：陸戰隊 5,820 人、陸軍 4,556 人（陸戰隊官方專書）',
+      '陸戰隊官方專書：陸戰隊 254 人死亡、555 人受傷，陸軍第 106 團級戰鬥隊 94 人死亡、311 人受傷；NHHC 分島合計 195 人死亡或失蹤、521 人受傷；英文維基百科：313 人死亡、77 人失蹤、879 人受傷'),
+    defender: side('日本', 'axis', [cmd('西田祥實', '海上機動第 1 旅團長，戰死')],
+      'NHHC：恩格比約 750 人、埃內韋塔克約 800 人、帕里約 1,350 人；英文維基百科：3,500 人',
+      'NHHC：恩格比 1,276 人死亡、16 人被俘，埃內韋塔克 800 人死亡、23 人被俘，帕里約 1,330 人中 105 人被俘、其餘戰死；英文維基百科：3,380 人死亡、144 人被俘'),
+    ...pair('美國', '日本'),
+    victor: 'attacker', victorStatement: '美軍攻佔埃內韋塔克環礁',
+    strategicOutcome: '美軍取得馬朱羅、瓜加林與埃內韋塔克後，已有支持中太平洋推進所需的島嶼，其餘日軍據點被繞過（NHHC）',
+    significance: 'NHHC 指出日軍 1944 年 1 月才增援此地趕築工事，若再延後一週進攻，代價會更高',
+    relatedBattleIds: ['bat_pw_truk_raid_1944'], sources: [HGRAM_ENIWETOK, HYPERWAR_MARSHALLS, WP_ENIWETOK, JAWP_NISHIDA],
   },
 ];

@@ -2786,6 +2786,11 @@
    "山下奉文": "pacificWarAtlas:fig_pw_yamashita_tomoyuki",
    "白思華": "pacificWarAtlas:fig_pw_percival"
   },
+  "pacificWarAtlas>evt_pw_bombing_of_darwin_1942": {
+   "達爾文": null,
+   "南雲忠一": "pacificWarAtlas:fig_pw_nagumo_chuichi",
+   "澳洲": null
+  },
   "pacificWarAtlas>evt_pw_bataan_death_march_1942": {
    "巴丹": null,
    "戰俘": null
@@ -2807,6 +2812,11 @@
    "邱吉爾": "europeWarAtlas:fig_ew_churchill",
    "蔣中正": "republicModern:fig_chiang_kaishek",
    "開羅宣言": null
+  },
+  "pacificWarAtlas>evt_pw_yawata_raid_1944": {
+   "B-29": null,
+   "戰略轟炸": null,
+   "八幡製鐵所": null
   },
   "pacificWarAtlas>evt_pw_tojo_cabinet_resigns_1944": {
    "東條英機": "japanAtlas:fig_jp_tojo_hideki",

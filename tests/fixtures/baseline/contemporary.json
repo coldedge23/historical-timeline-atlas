@@ -8499,7 +8499,7 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_tojo_cabinet_resigns_1944",
+    "pacificWarAtlas:evt_pw_yawata_raid_1944",
     "pacificWarAtlas",
     0
    ]
@@ -8529,7 +8529,7 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_tojo_cabinet_resigns_1944",
+    "pacificWarAtlas:evt_pw_yawata_raid_1944",
     "pacificWarAtlas",
     0
    ]
@@ -9597,7 +9597,7 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_tojo_cabinet_resigns_1944",
+    "pacificWarAtlas:evt_pw_yawata_raid_1944",
     "pacificWarAtlas",
     0
    ]
@@ -9627,7 +9627,7 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_tojo_cabinet_resigns_1944",
+    "pacificWarAtlas:evt_pw_yawata_raid_1944",
     "pacificWarAtlas",
     0
    ]
@@ -9657,7 +9657,7 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_tojo_cabinet_resigns_1944",
+    "pacificWarAtlas:evt_pw_yawata_raid_1944",
     "pacificWarAtlas",
     0
    ]
@@ -9687,7 +9687,7 @@
    [
     "pacificwar",
     "第二次世界大戰（太平洋）",
-    "pacificWarAtlas:evt_pw_tojo_cabinet_resigns_1944",
+    "pacificWarAtlas:evt_pw_yawata_raid_1944",
     "pacificWarAtlas",
     0
    ]
@@ -9992,6 +9992,36 @@
     0
    ]
   ],
+  "pacificWarAtlas>evt_pw_bombing_of_darwin_1942": [
+   [
+    "china",
+    "近現代中華",
+    "republicModern:evt_1943_cairo_conference",
+    "republicModern",
+    1
+   ],
+   [
+    "taiwan",
+    "日治抗日與啟蒙時期",
+    "taiwanLens:evt_tw_taihoku_raid_1945",
+    "taiwanLens",
+    3
+   ],
+   [
+    "japan",
+    "明治維新・近代日本",
+    "japanAtlas:evt_jp_fall_of_singapore_1942",
+    "japanAtlas",
+    0
+   ],
+   [
+    "europewar",
+    "第二次世界大戰（歐洲）",
+    "europeWarAtlas:evt_ew_wannsee_conference_1942",
+    "europeWarAtlas",
+    0
+   ]
+  ],
   "pacificWarAtlas>evt_pw_bataan_death_march_1942": [
    [
     "china",
@@ -10108,6 +10138,36 @@
     "europewar",
     "第二次世界大戰（歐洲）",
     "europeWarAtlas:evt_ew_casablanca_conference_1943",
+    "europeWarAtlas",
+    0
+   ]
+  ],
+  "pacificWarAtlas>evt_pw_yawata_raid_1944": [
+   [
+    "china",
+    "近現代中華",
+    "republicModern:evt_1943_cairo_conference",
+    "republicModern",
+    1
+   ],
+   [
+    "taiwan",
+    "日治抗日與啟蒙時期",
+    "taiwanLens:evt_tw_taihoku_raid_1945",
+    "taiwanLens",
+    1
+   ],
+   [
+    "japan",
+    "明治維新・近代日本",
+    "japanAtlas:evt_jp_saipan_tojo_resigns_1944",
+    "japanAtlas",
+    0
+   ],
+   [
+    "europewar",
+    "第二次世界大戰（歐洲）",
+    "europeWarAtlas:evt_ew_v1_attacks_london_1944",
     "europeWarAtlas",
     0
    ]

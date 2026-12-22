@@ -339,4 +339,37 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     moreSources: [{ ...crossCheck('Wikipedia (日本語): 安達二十三', 'https://ja.wikipedia.org/w/index.php?title=%E5%AE%89%E9%81%94%E4%BA%8C%E5%8D%81%E4%B8%89&oldid=105209378',
       '1890 年（明治 23 年）6 月 17 日 – 1947 年（昭和 22 年）9 月 10 日，和英文維基百科一致；第 18 軍司令官的就任日期取自本條目', true), reviewedAt: '2026-12-12', accessedAt: '2026-12-12' }],
   }),
+  // 第四批 4a（2026-12-22；太平洋規劃 v21 第 15 節）。
+  figure({
+    id: 'fig_pw_mitscher', name: '米契爾', faction: 'allies', role: '美國海軍將領',
+    birth: '1887', death: '1947', birthDeathDisplay: '1887 年 1 月 26 日 – 1947 年 2 月 3 日', birthplace: '美國威斯康辛州希爾斯伯勒',
+    shortBio: '美國海軍將領，1944 年起指揮快速航艦部隊（第 58 特遣艦隊），2 月空襲特魯克時首創以大批戰鬥機先行掃蕩、夜間以航艦飛機轟炸船艦的做法（NHHC）。生於威斯康辛州希爾斯伯勒，1947 年 2 月 3 日在大西洋艦隊總司令任內去世（NHHC），死於維吉尼亞州諾福克（英文維基百科）。',
+    source: { ...wikipediaFigure('Marc Mitscher', 1388059596, 'Born January 26, 1887, Hillsboro, Wisconsin — Died February 3, 1947, Norfolk, Virginia'), reviewedAt: '2026-12-22', accessedAt: '2026-12-22' },
+    moreSources: [{ ...officialBirthDeath('Naval History and Heritage Command: Mitscher, Vice Admiral Marc A. Papers', 'https://www.history.navy.mil/research/archives/Collections/personal-donated-collections/pd-m/mitscher-marc-a.html',
+      'NHHC 個人文書目錄：1887 年 1 月 26 日生於威斯康辛州希爾斯伯勒；1946 年 9 月任大西洋艦隊總司令，任職到 1947 年 2 月 3 日去世'), reviewedAt: '2026-12-22' }],
+  }),
+  figure({
+    id: 'fig_pw_turner', name: '特納', faction: 'allies', role: '美國海軍將領',
+    birth: '1885', death: '1961', birthDeathDisplay: '1885 年 5 月 27 日 – 1961 年 2 月 12 日', birthplace: '美國奧勒岡州波特蘭',
+    shortBio: '美國海軍將領，太平洋戰爭中指揮兩棲部隊，參與瓜達康納爾、新喬治亞、瓜加林、塞班與天寧島等登陸作戰。1947 年 7 月退役（NHHC）。生於奧勒岡州波特蘭，1961 年 2 月 12 日死於加州蒙特雷。',
+    source: { ...wikipediaFigure('Richmond K. Turner', 1392219089, 'Born May 27, 1885, Portland, Oregon — Died February 12, 1961, Monterey, California'), reviewedAt: '2026-12-22', accessedAt: '2026-12-22' },
+    moreSources: [{ ...officialBirthDeath('Naval History and Heritage Command: Turner, Richmond K.', 'https://www.history.navy.mil/our-collections/photography/us-people/t/turner-richmond-k.html',
+      'NHHC 照片館人物說明：1885 年 5 月 27 日生於奧勒岡州波特蘭，1947 年 7 月退役，1961 年 2 月 12 日死於加州蒙特雷'), reviewedAt: '2026-12-22' }],
+  }),
+  figure({
+    id: 'fig_pw_fletcher', name: '弗萊徹', faction: 'allies', role: '美國海軍將領',
+    birth: '1885', death: '1973', birthDeathDisplay: '1885 年 4 月 29 日 – 1973 年 4 月 25 日', birthplace: '美國愛荷華州馬歇爾敦',
+    shortBio: '美國海軍將領，1942 年 5 月在珊瑚海海戰指揮美國海軍部隊，6 月以約克鎮號為旗艦率第 17 特遣艦隊參加中途島海戰（NHHC）。1947 年 5 月退役。生於愛荷華州馬歇爾敦，1973 年 4 月 25 日死於馬里蘭州貝塞斯達海軍醫院（NHHC）。',
+    source: { ...wikipediaFigure('Frank Jack Fletcher', 1391235766, 'Born April 29, 1885, Marshalltown, Iowa — Died April 25, 1973, Bethesda, Maryland'), reviewedAt: '2026-12-22', accessedAt: '2026-12-22' },
+    moreSources: [{ ...officialBirthDeath('Naval History and Heritage Command: Fletcher II (DD-992), Dictionary of American Naval Fighting Ships', 'https://www.history.navy.mil/research/histories/ship-histories/danfs/f/fletcher-dd-992.html',
+      '艦名由來：1885 年 4 月 29 日生於愛荷華州馬歇爾敦；珊瑚海海戰指揮美國海軍部隊，中途島海戰任第 17 特遣艦隊司令；1947 年 5 月 1 日退役，1973 年 4 月 25 日死於貝塞斯達海軍醫院'), reviewedAt: '2026-12-22' }],
+  }),
+  figure({
+    id: 'fig_pw_rupertus', name: '魯珀特斯', faction: 'allies', role: '美國海軍陸戰隊將領',
+    birth: '1889', death: '1945', birthDeathDisplay: '1889 年 11 月 14 日 – 1945 年 3 月 25 日', birthplace: '美國華盛頓特區',
+    shortBio: '美國海軍陸戰隊將領，1942 年任陸戰隊第 1 師副師長，指揮圖拉吉等島的登陸；1943 年 7 月接任師長，率師參加格洛斯特角與貝里琉戰役（陸戰隊大學）。生於華盛頓特區，1945 年 3 月 25 日在現役中因心臟病去世。',
+    source: { ...wikipediaFigure('William H. Rupertus', 1379847204, 'Born November 14, 1889, Washington, D.C. — Died March 25, 1945, Quantico, Virginia'), reviewedAt: '2026-12-22', accessedAt: '2026-12-22' },
+    moreSources: [{ ...officialBirthDeath('Marine Corps University, Marine Corps History Division: Major General William H. Rupertus', 'https://www.usmcu.edu/Research/Marine-Corps-History-Division/People/Whos-Who-in-Marine-Corps-History/Paige-Russell/Major-General-William-H-Rupertus/',
+      '1889 年 11 月 14 日生於華盛頓特區；1943 年 7 月接任陸戰隊第 1 師師長，參加格洛斯特角與貝里琉戰役；1945 年 3 月 25 日在現役中因心臟病去世'), reviewedAt: '2026-12-22' }],
+  }),
 ];
