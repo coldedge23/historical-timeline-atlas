@@ -372,4 +372,28 @@ export const PACIFICWAR_FIGURE_RECORDS = [
     moreSources: [{ ...officialBirthDeath('Marine Corps University, Marine Corps History Division: Major General William H. Rupertus', 'https://www.usmcu.edu/Research/Marine-Corps-History-Division/People/Whos-Who-in-Marine-Corps-History/Paige-Russell/Major-General-William-H-Rupertus/',
       '1889 年 11 月 14 日生於華盛頓特區；1943 年 7 月接任陸戰隊第 1 師師長，參加格洛斯特角與貝里琉戰役；1945 年 3 月 25 日在現役中因心臟病去世'), reviewedAt: '2026-12-22' }],
   }),
+  // 第四批 4b（2026-12-22；太平洋規劃 v22 第 15 節）。
+  figure({
+    id: 'fig_pw_kenney', name: '肯尼', faction: 'allies', role: '美國陸軍航空軍將領',
+    birth: '1889', death: '1977', birthDeathDisplay: '1889 年 8 月 6 日 – 1977 年 8 月 9 日', birthplace: '加拿大新斯科細亞省雅茅斯',
+    shortBio: '美國陸軍航空軍將領，1942 年 7 月奉派指揮西南太平洋盟軍航空部隊與第 5 航空隊，是麥克阿瑟的首席航空軍官，1943 年 3 月策劃並指揮俾斯麥海海戰的空中攻擊（美國空軍）。戰後任戰略空軍司令部司令，1951 年退役。生卒日期取自英文維基百科，死於佛羅里達州。',
+    source: { ...wikipediaFigure('George Kenney', 1379842119, 'Born August 6, 1889, Yarmouth, Nova Scotia, Canada — Died August 9, 1977, Bay Harbor Islands, Florida'), reviewedAt: '2026-12-22', accessedAt: '2026-12-22' },
+    moreSources: [{ ...crossCheck('U.S. Air Force: General George Churchill Kenney (biography)', 'https://www.af.mil/About-Us/Biographies/Display/Article/104770/general-george-churchill-kenney/',
+      '1889 年生於新斯科細亞省雅茅斯；1942 年 7 月奉派指揮西南太平洋盟軍航空部隊與第 5 航空隊；1946 年 4 月任戰略空軍司令部司令，1951 年 8 月 31 日退役。未寫生日與卒日'), reviewedAt: '2026-12-22' }],
+  }),
+  figure({
+    id: 'fig_pw_griswold', name: '格里斯沃爾德', faction: 'allies', role: '美國陸軍將領',
+    birth: '1886', death: '1959', birthDeathDisplay: '1886 年 10 月 22 日 – 1959 年 9 月 28 日', birthplace: '美國內華達州魯比谷',
+    shortBio: '美國陸軍將領，1943 年 4 月起任第 14 軍軍長，率部參加新喬治亞、布干維爾與呂宋的作戰，1945 年 2–3 月指揮攻佔馬尼拉。生於內華達州魯比谷，1959 年 9 月 28 日死於科羅拉多州科羅拉多泉（英文維基百科）。',
+    source: { ...wikipediaFigure('Oscar Griswold', 1379866472, 'Born October 22, 1886, Ruby Valley, Nevada — Died September 28, 1959, Colorado Springs, Colorado'), reviewedAt: '2026-12-22', accessedAt: '2026-12-22' },
+  }),
+  // 高木武雄的卒日各來源不同（7 月 6 日、7 月 8 日），比照栗林忠道、牛島滿只寫到月份。
+  figure({
+    id: 'fig_pw_takagi_takeo', name: '高木武雄', faction: 'axis', role: '日本海軍將領',
+    birth: '1892', death: '1944', birthDeathDisplay: '1892 年 1 月 25 日 – 1944 年 7 月', birthplace: '日本福島縣石城郡（今磐城市）',
+    shortBio: '日本海軍將領，1942 年 2 月任第 5 戰隊司令官，在爪哇海戰指揮日方艦隊；5 月在珊瑚海海戰指揮機動部隊。1943 年 6 月任第 6 艦隊司令長官，指揮潛艦部隊，1944 年 7 月死於塞班島。卒日各來源不同：日文維基百科記 7 月 6 日，英文維基百科記 7 月 8 日；死亡經過也有不同說法。',
+    source: { ...wikipediaFigure('Takeo Takagi', 1387579355, 'Born January 25, 1892, Iwaki, Fukushima, Japan — Died July 8, 1944, Saipan（卒日與日文維基百科不同）'), reviewedAt: '2026-12-22', accessedAt: '2026-12-22' },
+    moreSources: [{ ...crossCheck('Wikipedia (日本語): 高木武雄', `https://ja.wikipedia.org/w/index.php?title=${encodeURIComponent('高木武雄')}&oldid=110204230`,
+      '1892 年 1 月 25 日生於福島縣石城郡大野村（今磐城市）；1944 年 7 月 6 日在塞班島戰死；死亡經過有不同說法', true), reviewedAt: '2026-12-22', accessedAt: '2026-12-22' }],
+  }),
 ];

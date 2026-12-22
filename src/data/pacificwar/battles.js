@@ -690,6 +690,57 @@ const WP_ENIWETOK = wikipedia1222('Battle of Eniwetok', 1373065109,
   ['endDate', 'defender.commanders']);
 const JAWP_NISHIDA = jaWikipedia1222('西田祥実', 109422438, '1943 年任海上機動第 1 旅團長，該旅團是埃內韋塔克環礁的主要守備部隊；1944 年 2 月戰死。條目寫戰死於埃內韋塔克島，和 NHHC 的帕里島不同。只供核對日方指揮官的漢字與職務');
 
+// 第四批 4b（2026-12-22；太平洋規劃 v22 第 15 節）。HyperWar 轉載網站不是官方，沿用前例列為輔助來源。
+const page1222 = (title, url, claimScope, claims, auxiliary = false) => ({ title, url, ...REVIEWED_1222, ...(auxiliary ? { auxiliary: true, accessedAt: '2026-12-22' } : {}), claimScope, claims });
+const HYPERWAR_SPHIL = page1222('HyperWar (ibiblio): Southern Philippines, 27 February–4 July 1945（CMH Pub 72-40 的 HTML 轉載，Stephen J. Lofgren）',
+  'https://www.ibiblio.org/hyperwar/USA/USA-C-SPhilippines/index.html',
+  '2 月 28 日上午首波部隊在巴拉望島公主港登陸，艾克爾柏格在 B-17 上觀看。美國陸軍認定戰役結束於 7 月 4 日，實際持續到日本投降的消息傳來；東民答那峨的傷亡計到 8 月 15 日。'
+  + '第 8 軍團約 2,100 人死亡、6,990 人受傷。日軍不在灘頭防守，改在內陸縱深長期抵抗；菲律賓游擊隊在登陸前騷擾日軍、提供情報，登陸後與美軍並肩作戰',
+  ['startDate', 'attacker.commanders', 'attacker.casualtiesEstimate'], true);
+const HYPERWAR_TRIUMPH_SOUTH = page1222('HyperWar (ibiblio): Triumph in the Philippines, Chapter XXX 與 Appendix H（CMH Pub 5-10 的 HTML 轉載）',
+  'https://www.ibiblio.org/hyperwar/USA/USA-P-Triumph/USA-P-Triumph-H.html',
+  '第 30 章：第 8 軍團可用的主要部隊為第 10 軍軍部、亞美利加師、第 24、31、40、41 步兵師與第 503 傘兵團級戰鬥隊；南部島嶼的日軍屬鈴木宗作的第 35 軍，計劃以第 30、100 師團在民答那峨中東部長期固守，山下奉文無意也無力增援。'
+  + '附錄 H 菲律賓中部與南部小計（含民都洛與維薩亞斯航道，不含雷伊泰與薩馬主體）：美軍 2,070 人死亡、6,990 人受傷；日方原有 105,865 人（含平民約 14,780 人），被俘 2,695 人，8 月 15 日後投降 52,910 人，死亡 50,260 人（含病死、餓死）',
+  ['attacker.commanders', 'attacker.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.commanders', 'defender.forcesEstimate', 'defender.casualtiesEstimate'], true);
+const WP_MINDANAO = wikipedia1222('Battle of Mindanao', 1389575729,
+  '資訊框：March 10 – August 15, 1945；美方指揮官艾克爾柏格等。只用於民答那峨的起迄日，本筆的結束日取此', ['endDate']);
+const WP_PALAWAN = wikipedia1222('Invasion of Palawan', 1370624069, '資訊框：28 February – 22 April 1945；指揮官艾克爾柏格、金凱德等，日方鈴木宗作', ['startDate']);
+const WP_VISAYAS = wikipedia1222('Battle of the Visayas', 1389548342, '資訊框：March 18 – August 15, 1945；美方指揮官艾克爾柏格等，日方鈴木宗作等', ['endDate']);
+const JAWP_SUZUKI_SOSAKU = jaWikipedia1222('鈴木宗作', 110915321, '第 35 軍司令官，1945 年 4 月 19 日戰死。只供核對漢字與職務');
+const JAWP_MOROZUMI = jaWikipedia1222('両角業作', 110816222, '第 30 師團長，駐民答那峨。只供核對漢字與職務');
+const JAWP_HARADA = jaWikipedia1222('原田次郎', 111037560, '第 100 師團長，駐民答那峨，統一指揮當地海軍部隊。只供核對漢字與職務');
+const AWM_OBOE = page1222('Australian War Memorial: Australia’s OBOE operations (Allies in adversity)', 'https://www.awm.gov.au/visit/exhibitions/alliesinadversity/australia/oboe',
+  '麥克阿瑟 1944 年底開始規劃 OBOE 系列作戰，由澳軍第 7、第 9 師執行，最後只進行 1、2、6 號。5 月 1 日第 26 步兵旅登陸打拉根，兩個月後第 7 師進攻巴厘巴板；布萊梅反對巴厘巴板作戰。整個系列近 600 名澳洲人死亡，當時與事後都被批評為不必要的犧牲', ['startDate']);
+const AWM_MORSHEAD = page1222('Australian War Memorial: Lieutenant General Leslie James Morshead (P10676535)', 'https://www.awm.gov.au/collection/P10676535',
+  '莫斯黑德 1944 年 5 月接掌第 1 軍，率該軍打完婆羅洲的最後幾場戰役', ['attacker.commanders']);
+const AWM_TARAKAN = page1222('Australian War Memorial: Tarakan (PL1939)', 'https://www.awm.gov.au/collection/PL1939',
+  '以第 9 師第 26 旅為基礎的旅級部隊 1945 年 5 月 1 日登陸；戰鬥持續到 8 月；機場與石油設施到戰爭結束仍未恢復運作。澳軍 225 人死亡，日軍 1,500 人以上死亡；以兵力比例計是 OBOE 系列中代價最高的一場',
+  ['startDate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const ANZAC_BORNEO = page1222('Anzac Portal (Department of Veterans’ Affairs): Borneo 1942–1945', 'https://anzacportal.dva.gov.au/resources/borneo-1942-1945',
+  '打拉根登陸部隊為第 9 師第 26 旅級戰鬥群，旅長懷特黑德准將；原以為兩週內可攻下，最後的抵抗又過六週才結束。6 月 10 日第 9 師其餘部隊在汶萊灣一帶登陸，奪取納閩並解放汶萊。巴厘巴板約 230 名澳洲人死亡，作戰缺乏戰略目的',
+  ['startDate', 'attacker.commanders']);
+const WP_TARAKAN = wikipedia1222('Battle of Tarakan (1945)', 1370590565,
+  '資訊框：1 May – 21 June 1945；指揮官 David Whitehead、Tadao Tokoi；15,532 人對 2,200 人；盟軍 251 人以上死亡、669 人以上受傷；日軍 1,540 人死亡、252 人被俘（8 月 15 日前）。內文：6 月 19 日遭遇最後的有組織抵抗，21 日懷特黑德宣布全島已確保；日方守軍主力為第 455 獨立步兵大隊與第 2 警備隊。日方指揮官的漢字未能以日文維基百科核對，不寫進指揮官欄',
+  ['endDate', 'attacker.commanders', 'attacker.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.forcesEstimate', 'defender.casualtiesEstimate']);
+const AWM_NORTH_BORNEO = page1222('Australian War Memorial: North Borneo (PL1929)', 'https://www.awm.gov.au/collection/PL1929',
+  'OBOE 6：1945 年 6 月 10 日第 24 旅登陸納閩、第 20 旅登陸汶萊，登陸幾乎未遇抵抗；直接目的是取得汶萊灣供英國太平洋艦隊使用。澳軍作戰到 8 月 15 日戰爭結束，114 名澳洲人死亡，日軍約 1,400 人死亡；第 9 師 7 月起重建當地民生設施',
+  ['startDate', 'endDate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const WP_NORTH_BORNEO = wikipedia1222('Battle of North Borneo', 1383061179,
+  '資訊框：10 June – 15 August 1945；指揮官 George Wootten 等，日方 Masao Baba 等；盟軍投入 29,000–30,000 人，情報估計北婆羅洲日軍約 8,800 人；澳軍 114 人死亡、221 人受傷；日軍至少 1,234 人死亡、130 人被俘',
+  ['startDate', 'endDate', 'attacker.commanders', 'attacker.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.commanders', 'defender.forcesEstimate', 'defender.casualtiesEstimate']);
+const WP_LABUAN = wikipedia1222('Battle of Labuan', 1382218661, '資訊框座標 5.3203°N 115.2111°E；10–21 June 1945。只用於地圖位置與納閩的日期', ['startDate']);
+const JAWP_BABA = jaWikipedia1222('馬場正郎', 111548326, '1944 年 12 月起任第 37 軍司令官。只供核對漢字與職務');
+const AWM_BALIKPAPAN = page1222('Australian War Memorial: Balikpapan (PL1913)', 'https://www.awm.gov.au/collection/PL1913',
+  'OBOE 2，1945 年 7 月 1 日第 7 師登陸，是二戰澳軍最後一次大型地面作戰；有組織的抵抗持續三週，之後到戰爭結束每天仍有接觸。澳軍 229 人死亡，日軍約 1,800 人死亡；布萊梅建議撤回支持，政府支持麥克阿瑟',
+  ['startDate', 'attacker.casualtiesEstimate', 'defender.casualtiesEstimate']);
+const ADB_MILFORD = page1222('Australian Dictionary of Biography: Edward James Milford (S. N. Gower)', 'https://adb.anu.edu.au/biography/milford-edward-james-11121',
+  '1944 年 7 月接掌第 7 師，1945 年 5 月到莫羅泰完成巴厘巴板登陸的最後規劃，作戰 7 月 1 日開始，是澳洲部隊最大規模的兩棲攻擊', ['startDate', 'attacker.commanders']);
+const WP_BALIKPAPAN = wikipedia1222('Battle of Balikpapan (1945)', 1379245881,
+  '資訊框：1–21 July 1945；座標 1.2768°S 116.8277°E；指揮官 Edward Milford、Michiaki Kamada；盟軍 33,000 人；日方 8,400–10,000 人，其中戰鬥人員 3,100–3,900 人；澳軍 229 人死亡、634 人受傷；日軍 2,032 人死亡、63 人被俘',
+  ['endDate', 'attacker.commanders', 'attacker.forcesEstimate', 'attacker.casualtiesEstimate', 'defender.commanders', 'defender.forcesEstimate', 'defender.casualtiesEstimate']);
+const JAWP_KAMADA = jaWikipedia1222('鎌田道章', 110170319, '1944 年 8 月任第 22 特別根據地隊司令官，1945 年 5 月升海軍中將，指揮巴厘巴板的日軍（含陸軍部隊）。只供核對漢字與職務');
+const WP_BORNEO = wikipedia1222('Borneo campaign (1945)', 1389548276, '資訊框指揮官：麥克阿瑟、莫斯黑德、金凱德，日方鎌田道章、馬場正郎', ['attacker.commanders']);
+
 const side =(factionName, faction, commanders, forcesEstimate, casualtiesEstimate) => ({ factionName, faction, commanders, forcesEstimate, casualtiesEstimate });
 const cmd = (name, title) => ({ name, title });
 const pair = (attacker, defender) => ({
@@ -1521,5 +1572,78 @@ export const PACIFICWAR_BATTLES = [
     strategicOutcome: '美軍取得馬朱羅、瓜加林與埃內韋塔克後，已有支持中太平洋推進所需的島嶼，其餘日軍據點被繞過（NHHC）',
     significance: 'NHHC 指出日軍 1944 年 1 月才增援此地趕築工事，若再延後一週進攻，代價會更高',
     relatedBattleIds: ['bat_pw_truk_raid_1944'], sources: [HGRAM_ENIWETOK, HYPERWAR_MARSHALLS, WP_ENIWETOK, JAWP_NISHIDA],
+  },
+  // 第四批 4b（2026-12-22）：南方戰線。
+  {
+    id: 'bat_pw_southern_philippines_1945', name: '菲律賓南部戰役', year: 1945, startDate: '1945-02-28', endDate: '1945-08-15',
+    scale: 'campaign', modes: ['amphibious', 'land'], theaters: ['philippines'],
+    locationAncient: '菲律賓巴拉望、維薩亞斯群島、民答那峨與蘇祿群島', locationModern: '菲律賓巴拉望、維薩亞斯群島、民答那峨與蘇祿群島',
+    coordinates: [122.07, 6.91],
+    locationNote: '戰役分布在菲律賓中南部多個島嶼；地圖座標取三寶顏附近作代表位置',
+    summary: '呂宋仍在作戰時，艾克爾柏格的第 8 軍團以一連串兩棲登陸收復菲律賓中南部。1945 年 2 月 28 日登陸巴拉望，3 月起登陸三寶顏與維薩亞斯群島，4 月 17 日起進攻民答那峨東部。'
+      + '日軍放棄灘頭、退守內陸，菲律賓游擊隊在登陸前後都配合美軍作戰。日期各來源不同：美國陸軍的戰役期間是 2 月 27 日到 7 月 4 日，但戰鬥實際持續到日本投降，本筆取巴拉望登陸日到 8 月 15 日。',
+    attacker: side('美國、菲律賓', 'allies', [cmd('艾克爾柏格', '第 8 軍團司令')],
+      '第 8 軍團：第 10 軍軍部、亞美利加師、第 24、31、40、41 步兵師與第 503 傘兵團級戰鬥隊，另有菲律賓游擊隊；總人數待考',
+      '約 2,100 人死亡、6,990 人受傷（美國陸軍戰史小冊）；官方戰史附錄為 2,070 人死亡、6,990 人受傷，含民都洛與維薩亞斯航道'),
+    defender: side('日本', 'axis', [cmd('鈴木宗作', '第 35 軍司令官，1945 年 4 月 19 日戰死'), cmd('兩角業作', '第 30 師團長，民答那峨'), cmd('原田次郎', '第 100 師團長，民答那峨')],
+      '105,865 人，含平民約 14,780 人（官方戰史附錄；含民都洛與維薩亞斯航道）',
+      '死亡 50,260 人（含病死、餓死），被俘 2,695 人，8 月 15 日後投降 52,910 人（官方戰史附錄；含平民）'),
+    ...pair('美國、菲律賓', '日本'),
+    victor: 'attacker', victorStatement: '美軍與菲律賓游擊隊收復菲律賓中南部',
+    strategicOutcome: '日軍第 35 軍被分割擊潰，殘部退入山地叢林，戰爭結束後才投降',
+    significance: '美國陸軍戰史小冊認為，與太平洋其他戰役相比，這場戰役以較低的代價迅速達成目標，並肯定菲律賓游擊隊的貢獻',
+    relatedBattleIds: [], sources: [CMH_TRIUMPH, HYPERWAR_SPHIL, HYPERWAR_TRIUMPH_SOUTH, WP_PALAWAN, WP_VISAYAS, WP_MINDANAO, JAWP_SUZUKI_SOSAKU, JAWP_MOROZUMI, JAWP_HARADA],
+  },
+  {
+    id: 'bat_pw_tarakan_1945', name: '打拉根戰役', year: 1945, startDate: '1945-05-01', endDate: '1945-06-21',
+    scale: 'battle', modes: ['amphibious', 'land'], theaters: ['southeastasia'],
+    locationAncient: '荷屬東印度婆羅洲打拉根島', locationModern: '印尼北加里曼丹省打拉根島',
+    coordinates: [117.5667, 3.35],
+    summary: '澳軍在婆羅洲三次登陸作戰（Oboe 系列）的第一場，目標是奪取島上機場，支援後續登陸。1945 年 5 月 1 日第 9 師第 26 旅級戰鬥群登陸，原以為兩週內可攻下，日軍卻據守內陸山地頑抗。'
+      + '6 月 19 日遭遇最後的有組織抵抗，21 日懷特黑德宣布全島已確保，本筆以此為結束日；零星戰鬥持續到 8 月。',
+    attacker: side('澳洲、荷蘭、美國', 'allies', [cmd('莫斯黑德', '澳軍第 1 軍軍長'), cmd('懷特黑德', '澳軍第 26 旅旅長')],
+      '15,532 人（英文維基百科）', '澳軍 225 人死亡（澳洲戰爭紀念館）；英文維基百科：盟軍 251 人以上死亡、669 人以上受傷'),
+    defender: side('日本', 'axis', [], '約 2,200 人，含陸軍第 455 獨立步兵大隊與海軍第 2 警備隊（英文維基百科）',
+      '1,500 人以上死亡（澳洲戰爭紀念館）；英文維基百科：1,540 人死亡、252 人被俘（8 月 15 日前）'),
+    ...pair('澳洲、荷蘭、美國', '日本'),
+    victor: 'attacker', victorStatement: '澳軍攻佔打拉根島',
+    strategicOutcome: '機場損壞嚴重，未能及時用於後續登陸；機場與石油設施到戰爭結束仍未恢復運作（澳洲戰爭紀念館）',
+    significance: '以兵力比例計，是 Oboe 系列中代價最高的一場，戰略價值一直有爭議（澳洲戰爭紀念館）',
+    relatedBattleIds: ['bat_pw_brunei_bay_1945', 'bat_pw_balikpapan_1945'], sources: [AWM_TARAKAN, AWM_OBOE, AWM_MORSHEAD, ANZAC_BORNEO, WP_TARAKAN],
+  },
+  {
+    id: 'bat_pw_brunei_bay_1945', name: '汶萊灣戰役', year: 1945, startDate: '1945-06-10', endDate: '1945-08-15',
+    scale: 'battle', modes: ['amphibious', 'land'], theaters: ['southeastasia'],
+    locationAncient: '英屬北婆羅洲、納閩與汶萊', locationModern: '馬來西亞納閩、沙巴、砂拉越與汶萊',
+    coordinates: [115.2111, 5.3203],
+    locationNote: '戰鬥分布在汶萊灣兩岸與北婆羅洲沿海；地圖座標取納閩島',
+    summary: '又稱北婆羅洲戰役，是澳軍第 9 師在二戰的最後一次作戰（Oboe 6）。1945 年 6 月 10 日第 24 旅登陸納閩、第 20 旅登陸汶萊，灘頭幾乎未遇抵抗；日軍退守內陸，納閩的戰鬥到 6 月 21 日結束。'
+      + '之後澳軍沿海岸推進，與日軍後衛交戰，作戰持續到 8 月 15 日戰爭結束。',
+    attacker: side('澳洲、美國', 'allies', [cmd('莫斯黑德', '澳軍第 1 軍軍長'), cmd('伍滕', '澳軍第 9 師師長')],
+      '29,000–30,000 人（英文維基百科）', '澳軍 114 人死亡（澳洲戰爭紀念館）、221 人受傷（英文維基百科）'),
+    defender: side('日本', 'axis', [cmd('馬場正郎', '第 37 軍司令官')],
+      '北婆羅洲約 8,800 人（盟軍情報估計，英文維基百科）', '約 1,400 人死亡（澳洲戰爭紀念館）；英文維基百科：至少 1,234 人死亡、130 人被俘'),
+    ...pair('澳洲、美國', '日本'),
+    victor: 'attacker', victorStatement: '澳軍控制汶萊灣與北婆羅洲沿海',
+    strategicOutcome: '直接目的是取得汶萊灣供英國太平洋艦隊使用；戰爭隨即結束，多數戰略利益未能發揮（英文維基百科）',
+    significance: '第 9 師 7 月起協助重建北婆羅洲的民生設施，與當地居民建立良好關係（澳洲戰爭紀念館）',
+    relatedBattleIds: ['bat_pw_tarakan_1945', 'bat_pw_balikpapan_1945'], sources: [AWM_NORTH_BORNEO, AWM_MORSHEAD, ANZAC_BORNEO, WP_NORTH_BORNEO, WP_LABUAN, JAWP_BABA],
+  },
+  {
+    id: 'bat_pw_balikpapan_1945', name: '巴厘巴板戰役', year: 1945, startDate: '1945-07-01', endDate: '1945-07-21',
+    scale: 'battle', modes: ['amphibious', 'land'], theaters: ['southeastasia'],
+    locationAncient: '荷屬東印度婆羅洲巴厘巴板', locationModern: '印尼東加里曼丹省巴厘巴板',
+    coordinates: [116.8277, -1.2768],
+    summary: '巴厘巴板又譯峇里巴板，是婆羅洲東岸的石油重鎮。1945 年 7 月 1 日澳軍第 7 師在猛烈的海空轟擊後登陸（Oboe 2），奪取市區、港口與機場，再向內陸推進。'
+      + '有組織的抵抗約三週後結束，本筆依英文維基百科取 7 月 21 日；之後到戰爭結束仍有接觸。澳軍總司令布萊梅曾建議撤回對這場作戰的支持，澳洲政府則支持麥克阿瑟。',
+    attacker: side('澳洲、荷蘭、美國', 'allies', [cmd('麥克阿瑟', '西南太平洋戰區總司令'), cmd('莫斯黑德', '澳軍第 1 軍軍長'), cmd('米爾福德', '澳軍第 7 師師長')],
+      '33,000 人（英文維基百科）', '澳軍 229 人死亡（澳洲戰爭紀念館）、634 人受傷（英文維基百科）'),
+    defender: side('日本', 'axis', [cmd('鎌田道章', '海軍第 22 特別根據地隊司令官')],
+      '8,400–10,000 人，其中戰鬥人員 3,100–3,900 人（英文維基百科）', '約 1,800 人死亡（澳洲戰爭紀念館）；英文維基百科：2,032 人死亡、63 人被俘'),
+    ...pair('澳洲、荷蘭、美國', '日本'),
+    victor: 'attacker', victorStatement: '澳軍攻佔巴厘巴板',
+    strategicOutcome: '盟軍取得市區、港口與兩座機場；不到兩個月後日本投降，對戰局影響有限',
+    significance: '澳軍在二戰的最後一次大型地面作戰（澳洲戰爭紀念館），也是澳洲部隊最大規模的兩棲攻擊（澳洲人名辭典）；是否必要一直受到質疑',
+    relatedBattleIds: ['bat_pw_tarakan_1945', 'bat_pw_brunei_bay_1945'], sources: [AWM_BALIKPAPAN, ADB_MILFORD, AWM_OBOE, AWM_MORSHEAD, WP_BALIKPAPAN, WP_BORNEO, JAWP_KAMADA],
   },
 ];

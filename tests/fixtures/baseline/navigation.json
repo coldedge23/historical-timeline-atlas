@@ -2422,11 +2422,15 @@
   "#civ=pacificwar&figure=fig_pw_turner": "64a65681c9be97a5",
   "#civ=pacificwar&figure=fig_pw_fletcher": "fd485d371602d4a4",
   "#civ=pacificwar&figure=fig_pw_rupertus": "49c76b8ef142a19c",
+  "#civ=pacificwar&figure=fig_pw_kenney": "33ca5fb28c0a8be8",
+  "#civ=pacificwar&figure=fig_pw_griswold": "01fa16021bf2212c",
+  "#civ=pacificwar&figure=fig_pw_takagi_takeo": "edb064283332b8d3",
   "#civ=pacificwar&figure=fig_jp_showa_emperor": "9ac881637bd4b652",
   "#civ=pacificwar&figure=fig_jp_tojo_hideki": "5bd62dfa8da94f87",
   "#civ=pacificwar&figure=fig_jp_yamamoto_isoroku": "ea31e0341cca691a",
   "#civ=pacificwar&figure=fig_ew_roosevelt": "d4dfd381525b1e75",
   "#civ=pacificwar&figure=fig_ew_churchill": "18a25c2e31a03cd8",
+  "#civ=pacificwar&figure=fig_ew_morshead": "13cdb905a6ef4edd",
   "#civ=pacificwar&battle=bat_pw_pearl_harbor_1941": "e795848760c7eb4f",
   "#civ=pacificwar&battle=bat_pw_malaya_1941": "4a5918bc3c60a981",
   "#civ=pacificwar&battle=bat_pw_philippines_1941": "3f0d1b78c40fa2a3",
@@ -2466,6 +2470,10 @@
   "#civ=pacificwar&battle=bat_pw_luzon_1945": "095f51e50fcb8e4b",
   "#civ=pacificwar&battle=bat_pw_manila_1945": "294809ab6fa61827",
   "#civ=pacificwar&battle=bat_pw_iwo_jima_1945": "ea5b8f4022c593bd",
-  "#civ=pacificwar&battle=bat_pw_okinawa_1945": "04b3a909b9fde3d6"
+  "#civ=pacificwar&battle=bat_pw_southern_philippines_1945": "4b8fd57b8dbb3c14",
+  "#civ=pacificwar&battle=bat_pw_okinawa_1945": "04b3a909b9fde3d6",
+  "#civ=pacificwar&battle=bat_pw_tarakan_1945": "a0caa9113bc2001f",
+  "#civ=pacificwar&battle=bat_pw_brunei_bay_1945": "2f4e70864ff02f51",
+  "#civ=pacificwar&battle=bat_pw_balikpapan_1945": "534d87f7bf96e42c"
  }
 }

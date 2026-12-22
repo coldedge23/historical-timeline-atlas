@@ -95,6 +95,10 @@ test('pacificwar: the known overlaps collapse into groups (handover item 3-18)',
   for (const [eraId, id] of [['pwar_advance', 'bat_pw_truk_raid_1944'], ['pwar_advance', 'bat_pw_eniwetok_1944'], ['pwar_advance', 'evt_pw_yawata_raid_1944'], ['pwar_expansion', 'evt_pw_bombing_of_darwin_1942']]) {
     assert.deepEqual(groupOf(eraId, id), [id]);
   }
+  // 太平洋規劃 v22 第 15.7 節（4b）：菲律賓南部與婆羅洲三場各自一點。
+  for (const id of ['bat_pw_southern_philippines_1945', 'bat_pw_tarakan_1945', 'bat_pw_brunei_bay_1945', 'bat_pw_balikpapan_1945']) {
+    assert.deepEqual(groupOf('pwar_endgame', id), [id]);
+  }
   assert.deepEqual(groupOf('pwar_endgame', 'bat_pw_manila_1945'), ['bat_pw_luzon_1945', 'bat_pw_manila_1945']);
   assert.deepEqual(groupOf('pwar_expansion', 'bat_pw_malaya_1941'), ['bat_pw_malaya_1941'], 'Malaya and Singapore stay apart');
 });

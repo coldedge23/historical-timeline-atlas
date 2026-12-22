@@ -3325,6 +3325,14 @@
     ],
     [
      "battle",
+     "pacificWarAtlas",
+     "bat_pw_balikpapan_1945",
+     "巴厘巴板戰役",
+     "1945 年 7 月 1 日 – 7 月 21 日 · 荷屬東印度婆羅洲巴厘巴板",
+     30
+    ],
+    [
+     "battle",
      "europeWarAtlas",
      "bat_ew_balkans_campaign_1941",
      "巴爾幹戰役",
@@ -3382,6 +3390,14 @@
     [
      "battle",
      "pacificWarAtlas",
+     "bat_pw_tarakan_1945",
+     "打拉根戰役",
+     "1945 年 5 月 1 日 – 6 月 21 日 · 荷屬東印度婆羅洲打拉根島",
+     30
+    ],
+    [
+     "battle",
+     "pacificWarAtlas",
      "bat_pw_kwajalein_1944",
      "瓜加林戰役",
      "1944 年 1 月 31 日 – 2 月 6 日 · 馬紹爾群島瓜加林環礁",
@@ -3417,22 +3433,6 @@
      "bat_ew_battle_of_crete_1941",
      "克里特島戰役",
      "1941 年 5 月 20 日 – 6 月 1 日 · 克里特島",
-     30
-    ],
-    [
-     "battle",
-     "pacificWarAtlas",
-     "bat_pw_luzon_1945",
-     "呂宋島戰役",
-     "1945 年 1 月 9 日 – 8 月 15 日 · 菲律賓呂宋島",
-     30
-    ],
-    [
-     "battle",
-     "pacificWarAtlas",
-     "bat_pw_okinawa_1945",
-     "沖繩戰役",
-     "1945 年 4 月 1 日 – 6 月 22 日 · 琉球群島沖繩本島",
      30
     ]
    ],
@@ -8066,6 +8066,14 @@
     ],
     [
      "battle",
+     "pacificWarAtlas",
+     "bat_pw_balikpapan_1945",
+     "巴厘巴板戰役",
+     "1945 年 7 月 1 日 – 7 月 21 日 · 荷屬東印度婆羅洲巴厘巴板",
+     30
+    ],
+    [
+     "battle",
      "europeWarAtlas",
      "bat_ew_balkans_campaign_1941",
      "巴爾幹戰役",
@@ -8123,6 +8131,14 @@
     [
      "battle",
      "pacificWarAtlas",
+     "bat_pw_tarakan_1945",
+     "打拉根戰役",
+     "1945 年 5 月 1 日 – 6 月 21 日 · 荷屬東印度婆羅洲打拉根島",
+     30
+    ],
+    [
+     "battle",
+     "pacificWarAtlas",
      "bat_pw_kwajalein_1944",
      "瓜加林戰役",
      "1944 年 1 月 31 日 – 2 月 6 日 · 馬紹爾群島瓜加林環礁",
@@ -8134,22 +8150,6 @@
      "bat_pw_guadalcanal_1942",
      "瓜達康納爾島戰役",
      "1942 年 8 月 7 日 – 1943 年 2 月 7 日 · 英屬所羅門群島瓜達康納爾島",
-     30
-    ],
-    [
-     "battle",
-     "japanAtlas",
-     "bat_jp_guadalcanal_1942",
-     "瓜達康納爾島戰役 (南太平洋的消耗戰)",
-     "1942 · 英屬所羅門群島瓜達康納爾島",
-     30
-    ],
-    [
-     "battle",
-     "europeWarAtlas",
-     "bat_ew_dodecanese_campaign_1943",
-     "多德卡尼斯群島戰役",
-     "1943 年 9 月 8 日 – 11 月 22 日 · 多德卡尼斯群島",
      30
     ]
    ],
@@ -12783,6 +12783,14 @@
     ],
     [
      "battle",
+     "pacificWarAtlas",
+     "bat_pw_balikpapan_1945",
+     "巴厘巴板戰役",
+     "1945 年 7 月 1 日 – 7 月 21 日 · 荷屬東印度婆羅洲巴厘巴板",
+     30
+    ],
+    [
+     "battle",
      "europeWarAtlas",
      "bat_ew_balkans_campaign_1941",
      "巴爾幹戰役",
@@ -12840,6 +12848,14 @@
     [
      "battle",
      "pacificWarAtlas",
+     "bat_pw_tarakan_1945",
+     "打拉根戰役",
+     "1945 年 5 月 1 日 – 6 月 21 日 · 荷屬東印度婆羅洲打拉根島",
+     30
+    ],
+    [
+     "battle",
+     "pacificWarAtlas",
      "bat_pw_kwajalein_1944",
      "瓜加林戰役",
      "1944 年 1 月 31 日 – 2 月 6 日 · 馬紹爾群島瓜加林環礁",
@@ -12851,22 +12867,6 @@
      "bat_pw_guadalcanal_1942",
      "瓜達康納爾島戰役",
      "1942 年 8 月 7 日 – 1943 年 2 月 7 日 · 英屬所羅門群島瓜達康納爾島",
-     30
-    ],
-    [
-     "battle",
-     "europeWarAtlas",
-     "bat_ew_dodecanese_campaign_1943",
-     "多德卡尼斯群島戰役",
-     "1943 年 9 月 8 日 – 11 月 22 日 · 多德卡尼斯群島",
-     30
-    ],
-    [
-     "battle",
-     "europeWarAtlas",
-     "bat_ew_battle_of_crete_1941",
-     "克里特島戰役",
-     "1941 年 5 月 20 日 – 6 月 1 日 · 克里特島",
      30
     ]
    ],

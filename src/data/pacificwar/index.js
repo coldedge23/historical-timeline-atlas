@@ -44,6 +44,8 @@ export const PACIFICWAR_REF_FIGURES = [
   { datasetId: 'japanAtlas', id: 'fig_jp_yamamoto_isoroku', faction: 'axis' },
   { datasetId: 'europeWarAtlas', id: 'fig_ew_roosevelt', faction: 'allies' },
   { datasetId: 'europeWarAtlas', id: 'fig_ew_churchill', faction: 'allies' },
+  // 第四批 4b：莫斯黑德指揮澳軍第 1 軍，掛婆羅洲三場戰役。
+  { datasetId: 'europeWarAtlas', id: 'fig_ew_morshead', faction: 'allies' },
 ];
 
 // 本模組在專題資料集清單（src/data/topicDatasets.js）裡的描述。
